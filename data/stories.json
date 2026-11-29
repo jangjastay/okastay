@@ -161,6 +161,10 @@
    [
     "오카키즈 이용권은 시간대별로 어떻게 나뉘나요?",
     "오후권 15,000원, 오후종일권 20,000원, 야간권 10,000원 세 가지예요. 아이가 놀 시간에 맞춰 고르시면 되고, 시간대별 운영 시간은 방문 전에 010-7369-1855로 확인해 주세요."
+   ],
+   [
+    "실컷 놀고 저녁까지 먹고 가려면 따로 챙길 게 있나요?",
+    "고기와 그릴 장비를 꼭 챙겨 오지 않아도 돼요. 실내 바베큐장은 10,000원, 야외 바베큐장은 30,000원이고, 간편 고기세트(65,000원)와 바베큐 장비 대여(10,000원)를 함께 신청할 수 있어요. 아이 음료나 물티슈처럼 빠뜨리기 쉬운 물건은 단지 안 24시 무인 편의점에서 살 수 있어요."
    ]
   ],
   "links": [
@@ -169,7 +173,9 @@
    "/day/deck.html",
    "/story/okhwa-gugok-family-trip.html",
    "/story/daejeon-near-pet-kids-pension.html",
-   "/cheongju/osong-kids-pension.html"
+   "/cheongju/osong-kids-pension.html",
+   "/story/kids-and-dog-travel.html",
+   "/story/year-end-family-pension.html"
   ],
   "date": "2026-11-17"
  },
@@ -319,6 +325,10 @@
    [
     "아이가 놀 곳은 따로 있나요?",
     "오카키즈는 오후권 15,000원, 오후종일권 20,000원, 야간권 10,000원으로 이용할 수 있어요. 대형 야외수영장은 1인 10,000원(24개월 미만 무료, 현장결제)이에요."
+   ],
+   [
+    "오전에 옥화구곡을 돌고 오면 바로 객실에 들어갈 수 있나요?",
+    "객실 입실은 15:00부터라 점심을 먹고 천천히 오시면 시간이 잘 맞아요. 다음 날 퇴실은 11:00예요. 내비게이션에는 충청북도 청주시 상당구 미원면 운암옥화길 186-16을 입력하시고, 도착 시간이 달라지면 010-7369-1855로 미리 알려 주세요."
    ]
   ],
   "links": [
@@ -326,7 +336,9 @@
    "/rooms/",
    "/guide.html",
    "/story/okhwa-9-pet-trip.html",
-   "/story/kids-pension-checklist.html"
+   "/story/kids-pension-checklist.html",
+   "/story/dog-1night-schedule.html",
+   "/story/pension-bbq-checklist.html"
   ],
   "date": "2026-11-17"
  },
@@ -450,6 +462,10 @@
    [
     "대형 야외수영장에 강아지도 들어갈 수 있나요?",
     "대형 야외수영장은 반려견 입수가 안 돼요. 강아지는 구명조끼를 대여해 주는 반려견 전용 수영장을 이용해 주세요."
+   ],
+   [
+    "대전에서 아이·강아지와 가면 숙박비 말고 어떤 요금이 더 드나요?",
+    "선택한 것만 추가돼요. 소형견은 1마리 20,000원(대형견은 301호 50,000원, 사전 문의), 대형 야외수영장은 1인 10,000원으로 24개월 미만은 무료이고 현장에서 결제해요. 아이 놀이는 오카키즈 오후권 15,000원·오후종일권 20,000원·야간권 10,000원 중에 고르면 되고, 가족끼리 쓰는 온수풀은 회차당 60,000원이에요."
    ]
   ],
   "links": [
@@ -458,7 +474,9 @@
    "/reviews.html",
    "/story/two-dogs-travel.html",
    "/story/large-dog-stay-guide.html",
-   "/cheongju/daejeon-near-kids-pension.html"
+   "/cheongju/daejeon-near-kids-pension.html",
+   "/story/pet-pension-extra-fees.html",
+   "/story/kids-and-dog-travel.html"
   ],
   "date": "2026-11-17"
  },
