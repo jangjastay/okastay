@@ -534,6 +534,10 @@
    [
     "휴양림 산책 뒤 반려견이 숙소에서 더 뛰어놀 곳이 있나요?",
     "오카맨션에는 어질리티 기구를 둔 인조잔디 애견운동장이 있어 목줄 산책과는 다른 방식으로 에너지를 풀 수 있어요. 반려견 전용 수영장에서는 구명조끼를 빌려 쓸 수 있고, 301호에 묵으면 객실에 딸린 단독 루프탑 애견운동장도 이용할 수 있어요."
+   ],
+   [
+    "휴양림 산책과 오카맨션 숙박, 시간은 어떻게 맞추면 좋을까요?",
+    "오카맨션 입실은 15:00, 퇴실은 11:00예요. 첫날은 휴양림 숲길을 먼저 걷고 오후에 체크인해 애견운동장에서 마저 놀게 하고, 둘째 날은 퇴실 전 오전 시간을 여유 있게 쓰는 흐름이 무리가 적어요. 휴양림 이용 시간과 반려견 출입 여부는 휴양림에 먼저 확인해 주세요."
    ]
   ],
   "links": [
@@ -541,7 +545,9 @@
    "/day/bbq.html",
    "/guide.html",
    "/story/dog-car-travel-tips.html",
-   "/story/dog-travel-checklist.html"
+   "/story/dog-travel-checklist.html",
+   "/story/dog-park-first-visit.html",
+   "/story/dog-1night-schedule.html"
   ],
   "sources": [
    [
@@ -1076,6 +1082,10 @@
    [
     "강아지 겨울 여행, 옷은 몇 벌 챙기면 될까요?",
     "바깥용 옷 1벌에 젖었을 때 갈아입힐 여벌 1벌이면 충분해요. 실내에서는 벗겨 체온이 너무 오르지 않게 해 주세요."
+   ],
+   [
+    "겨울 저녁, 강아지가 추위에 오래 떨지 않게 식사할 수 있나요?",
+    "바람 부는 날에는 실내 바베큐장(10,000원)을 이용하면 강아지가 찬 바깥에 오래 머물지 않아도 돼요. 간편 고기세트(65,000원)를 미리 주문하면 장보기 짐도 줄어들고, 바베큐 장비 대여(10,000원)도 있어요. 고기 굽는 동안에는 강아지를 그릴과 떨어진 자리에 두세요."
    ]
   ],
   "links": [
@@ -1084,7 +1094,9 @@
    "/rooms/301.html",
    "/story/senior-dog-travel.html",
    "/story/dog-campfire-safety.html",
-   "/dog/japanese-spitz.html"
+   "/dog/japanese-spitz.html",
+   "/story/christmas-dog-pension.html",
+   "/story/rainy-day-pet-pension.html"
   ],
   "sources": [],
   "date": "2026-11-19"
@@ -1228,13 +1240,19 @@
    [
     "밤에 짖으면 어떻게 하죠?",
     "혼내기보다 곁에서 차분히 달래 주시고, 낮에 충분히 운동시키면 도움이 돼요. 다른 손님을 위해 늦은 시간에는 객실 안에서 함께 지내 주세요."
+   ],
+   [
+    "강아지 두 마리를 데려가면 한 마리가 짖을 때 다른 아이도 따라 짖지 않을까요?",
+    "한 아이가 소리에 반응하면 다른 아이도 함께 짖는 경우가 많아요. 객실 안에 각자 쉴 자리를 따로 마련하고, 더 예민한 아이를 먼저 달래 주면 금방 가라앉기 쉬워요. 12kg 미만 소형견은 2마리까지 함께 묵을 수 있고 1마리당 20,000원이에요."
    ]
   ],
   "links": [
    "/story/dog-car-travel-tips.html",
    "/story/pet-pension-manners.html",
    "/rooms/301.html",
-   "/story/miwon-pet-pension.html"
+   "/story/miwon-pet-pension.html",
+   "/story/two-dogs-travel.html",
+   "/story/dog-marking-new-place.html"
   ],
   "sources": [],
   "date": "2026-11-20"
