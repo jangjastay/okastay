@@ -614,6 +614,10 @@
    [
     "옥화9경을 걷고 나서 강아지랑 더 놀 곳이 있나요?",
     "같은 운암리에 있는 오카맨션에 입실(15:00)하면 인조잔디 애견운동장과 어질리티에서 마저 뛰어놀 수 있어요. 더운 날엔 반려견 전용 수영장에서 열을 식혀 주세요. 구명조끼는 대여할 수 있어요."
+   ],
+   [
+    "비 오는 날이나 추운 날에도 옥화9경을 강아지와 걸어도 될까요?",
+    "달천 물가와 청석굴 주변은 돌길이 많아 비가 온 뒤에는 미끄럽기 쉬워요. 그런 날은 경관지 한두 곳만 짧게 보고 숙소에서 쉬는 쪽을 추천해요. 겨울엔 길에 뿌린 제설제가 발바닥에 묻을 수 있으니 산책 뒤 미지근한 물로 발을 닦아 주세요. 오카맨션은 실내 바베큐장(10,000원)이 있어 날씨가 궂어도 저녁을 실내에서 해결할 수 있어요."
    ]
   ],
   "links": [
@@ -621,6 +625,8 @@
    "/rooms/",
    "/story/dog-after-trip-care.html",
    "/reviews/pet.html",
+   "/story/rainy-day-pet-pension.html",
+   "/story/dog-deicer-paw-care.html",
    "/reserve.html"
   ],
   "sources": [
@@ -776,6 +782,10 @@
    [
     "대형견도 수영장에 들어갈 수 있나요?",
     "오카맨션의 대형 야외수영장은 사람 전용이라 반려견 입수가 안 돼요. 강아지 물놀이는 따로 마련된 반려견 전용 수영장에서 하실 수 있고 구명조끼를 빌려드려요. 대형견 동반은 301호 예약 시 이용 방법까지 함께 문의해 주세요."
+   ],
+   [
+    "대형견 숙소에 문의할 때 무엇을 알려 주면 좋나요?",
+    "최근에 잰 정확한 몸무게, 견종, 마리 수, 나이를 먼저 알려 주세요. '중형견 정도'처럼 말하면 숙소마다 기준이 달라 착오가 생기기 쉬워요. 오카맨션은 12kg 미만 소형견이면 전 객실(2마리까지, 1마리 20,000원), 그보다 크면 301호에서만 50,000원에 받고 있어 전화 010-7369-1855로 미리 확인해 주시면 돼요."
    ]
   ],
   "links": [
@@ -784,7 +794,9 @@
    "/dog/labrador-retriever.html",
    "/story/two-dogs-travel.html",
    "/story/senior-dog-travel.html",
-   "/reviews/pet.html"
+   "/reviews/pet.html",
+   "/story/pet-pension-weight-limit.html",
+   "/story/pet-pension-extra-fees.html"
   ],
   "sources": [],
   "date": "2026-11-18"
@@ -1675,12 +1687,18 @@
    [
     "오카맨션 애견운동장은 따로 요금이 있나요?",
     "반려견 동반 요금(1마리 20,000원, 12kg 미만 소형견 2마리까지)으로 숙박하시면 공용 애견운동장을 이용할 수 있어요. 대형견은 301호만 가능하고 50,000원이며 사전 문의가 필요해요."
+   ],
+   [
+    "어질리티 하기 전에 몸을 풀어 줘야 하나요?",
+    "바로 허들부터 시키기보다 운동장을 몇 바퀴 천천히 걷고 냄새를 맡게 하며 몸을 데워 주는 게 좋아요. 차를 오래 타고 막 도착했다면 특히 그래요. 슬개골이 약한 소형견은 점프 대신 콘 사이를 걷는 슬라럼 위주로 하고, 끝난 뒤에도 잠깐 걸으며 마무리해 주세요."
    ]
   ],
   "links": [
    "/space/dog-agility-yard.html",
    "/rooms/301.html",
-   "/story/dog-pool-first-time.html"
+   "/story/dog-pool-first-time.html",
+   "/story/dog-park-first-visit.html",
+   "/story/small-dog-patella-travel.html"
   ],
   "sources": [],
   "date": "2026-11-23"
@@ -2580,7 +2598,8 @@
   "links": [
    "/rooms/301.html",
    "/story/pension-bbq-checklist.html",
-   "/story/pet-pension-weight-limit.html"
+   "/story/pet-pension-weight-limit.html",
+   "/story/large-dog-stay-guide.html"
   ],
   "sources": [],
   "date": "2026-11-27"
@@ -3233,7 +3252,8 @@
    "/space/2f-room-with-dog.html",
    "/dog/maltese.html",
    "/story/dog-pool-first-time.html",
-   "/story/senior-dog-travel.html"
+   "/story/senior-dog-travel.html",
+   "/story/dog-agility-beginner.html"
   ],
   "sources": [],
   "date": "2026-11-30"
@@ -3485,7 +3505,8 @@
   "links": [
    "/story/dog-winter-travel.html",
    "/story/dog-after-trip-care.html",
-   "/story/dog-park-first-visit.html"
+   "/story/dog-park-first-visit.html",
+   "/story/okhwa-9-pet-trip.html"
   ],
   "sources": [],
   "date": "2026-12-01"
