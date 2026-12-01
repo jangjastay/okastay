@@ -557,6 +557,32 @@ def build_landings():
     layout("/cheongju/", f"청주 애견펜션·키즈펜션·수영장 펜션 찾기 | {S['name']}", "청주 애견펜션, 충북 애견펜션, 청주 키즈펜션, 청주 수영장 펜션, 청주 대형견 펜션, 청주 독채 펜션, 청주 캠핑 — 조건별 오카맨션 안내.", body)
 
 
+HOME_ORDER = ["hero", "trust", "오늘은 무엇을 하러 오세요?", "반려견과 함께 자는 방", "숙박 없이, 하루만", "다녀간 가족들의 이야기",
+              "새로 올라온 실제 사진", "영상으로 먼저 보기", "준비하지 마세요", "홈페이지 직접 예약은 이렇게", "자주 묻는 질문", "오시는 길",
+              "옥화에서 놀고", "여행 전에 읽어보세요", "이런 곳이에요"]
+HOME_DROP = ["@stay_oka", "사진으로 둘러보기"]
+
+
+def reorder_home(body):
+    """메인 섹션 순서 정리 — 예약에 필요한 정보(평점·할 거리·객실·당일·후기·사진)를 먼저, 읽을거리는 아래로."""
+    import re as _re
+    parts = _re.split(r"(?m)^(?=<section )", body)
+    head, secs = parts[0], [x for x in parts[1:] if x.strip()]
+
+    def rank(sec):
+        tag = sec[:200]
+        for n, key in enumerate(HOME_ORDER):
+            if key in ("hero", "trust"):
+                if f'class="{key}' in tag:
+                    return n
+            elif key in sec[:1500]:
+                return n
+        return len(HOME_ORDER)
+    secs = [x for x in secs if not any(d in x[:1500] for d in HOME_DROP)]
+    secs.sort(key=rank)
+    return head + "".join(x if x.endswith("\n") else x + "\n" for x in secs)
+
+
 def build_index():
     cats = [("반려견과 함께", "pet/insta-dogpool-swim", "반려견", "/rooms/301.html", "애견운동장 · 반려견 수영장 · 포토존", "pet"),
             ("아이와 물놀이", "kids/overview", "아이 · 키즈", "/day/kids.html", "물놀이장 · 정글짐 · 에어바운스", "kids"),
@@ -687,7 +713,8 @@ def build_index():
 <section class="sec"><div class="wrap">
   <div class="h-head row"><div><p class="eyebrow dark">GUIDE · {len(STORIES) + len(BREEDS)}</p><h2>여행 전에 읽어보세요</h2></div><a class="more" href="{BASE}/story/">이야기 전체 ›</a></div>
   {story_cards(STORIES[:6])}
-  <div class="breed-chips"><span>조건별로 찾기</span>{"".join(f'<a class="chip-link" href="{BASE}/cheongju/{x["slug"]}.html">{e(x["kw"])}</a>' for x in LANDINGS)}</div>
+  <div class="breed-chips"><span>조건별로 찾기</span>{"".join(f'<a class="chip-link" href="{BASE}/cheongju/{x["slug"]}.html">{e(x["kw"])}</a>' for x in LANDINGS[:10])}</div>
+  <details class="more-chips"><summary>지역 · 조건별 안내 {len(LANDINGS) - 10}개 더보기</summary><div class="breed-chips">{"".join(f'<a class="chip-link" href="{BASE}/cheongju/{x["slug"]}.html">{e(x["kw"])}</a>' for x in LANDINGS[10:])}</div></details>
   <div class="breed-chips"><span>견종별 여행 가이드</span>{"".join(f'<a class="chip-link" href="{BASE}/dog/{x["slug"]}.html">{e(x["name"])}</a>' for x in BREEDS[:12])}<a class="chip-link more-chip" href="{BASE}/dog/">+{max(len(BREEDS) - 12, 0)}종 더보기</a></div>
 </div></section>
 
@@ -724,6 +751,7 @@ def build_index():
   <div>{img('site/front', '오카맨션 입구', 'rounded')}</div>
 </div></section>
 """
+    body = reorder_home(body)
     layout("/", f"{S['name']} | 청주 애견동반 펜션 · 키즈 수영장 · 당일 바베큐 — {S['slogan']}", S["description"], body,
            jsonld=faq_ld)
 
