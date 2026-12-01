@@ -231,10 +231,29 @@ def gallery_strip(keys, label):
     return swipe(keys, label)
 
 
+ALT_KW = {"2층 객실": "청주 애견동반 객실", "301호": "청주 대형견 가능 객실", "독채 1호": "청주 독채 펜션", "캠핑스테이": "청주 캠핑스테이",
+          "애견운동장": "청주 애견운동장", "애견운동장 야경": "청주 애견운동장 야경", "301호 단독 애견운동장": "청주 루프탑 애견운동장",
+          "반려견 수영장": "청주 강아지 수영장", "반려견 포토존": "애견펜션 포토존", "반려견 어메니티": "반려견 어메니티",
+          "반려견과 함께": "청주 강아지랑 여행", "반려견과 바베큐": "청주 애견동반 바베큐", "키즈 놀이터": "청주 키즈 놀이터",
+          "키즈 물놀이장": "청주 아이랑 물놀이", "짚라인": "청주 키즈 짚라인", "에어바운스": "청주 에어바운스 수영장",
+          "슬라이드 풀": "청주 키즈 슬라이드 풀", "모래놀이": "청주 아이랑 모래놀이", "물감놀이": "청주 아이랑 물감놀이",
+          "대형수영장": "청주 야외 수영장 펜션", "온수풀": "청주 온수풀", "파라솔존": "청주 당일 수영장 파라솔존",
+          "데크존": "청주 당일 바베큐 데크존", "데크존 야경": "청주 펜션 야경", "바베큐": "청주 바베큐 펜션",
+          "야외 바베큐": "청주 야외 바베큐", "실내 바베큐장": "청주 실내 바베큐장", "독채 전용 바베큐": "청주 독채 바베큐",
+          "불멍존": "청주 불멍 펜션", "로비": "오카맨션 로비 라운지", "카페·편의점": "오카맨션 카페 · 무인 편의점",
+          "전경": "청주 미원 오카맨션 전경", "캠핑장": "청주 캠핑장", "캠핑장 야경": "청주 캠핑장 야경",
+          "바람개비길": "오카키즈 바람개비길", "주변 풍경": "미원 · 옥화구곡 풍경", "입구": "오카맨션 · 오카키즈 입구"}
+
+
+def alt_text(label, i):
+    kw = ALT_KW.get(label)
+    return f"{label} - {kw} 오카맨션 실제 사진 {i + 1}" if kw else f"{label} - 청주 애견펜션 오카맨션 실제 사진 {i + 1}"
+
+
 def swipe(keys, label, captions=None):
     slides = "".join(
         f'<button class="sw-item" data-full="{BASE}/assets/img/{k}.jpg" aria-label="{e(label)} 사진 {i + 1} 크게 보기">'
-        f'{img(k, (captions[i] if captions else label) + f" - 청주 애견펜션 오카맨션 실제 사진 {i + 1}", eager=(i == 0), sizes="(max-width:760px) 85vw, 420px")}'
+        f'{img(k, alt_text(captions[i] if captions else label, i), eager=(i == 0), sizes="(max-width:760px) 85vw, 420px")}'
         f'{f"<span>{e(captions[i])}</span>" if captions else ""}</button>'
         for i, k in enumerate(keys))
     return (f'<div class="sw" data-group><div class="sw-track">{slides}</div>'
@@ -576,10 +595,9 @@ def build_index():
 </section>
 
 <section class="sec dark-sec"><div class="wrap">
-  <div class="h-head row"><div><p class="eyebrow">VIDEO</p><h2>영상으로 먼저 보기</h2></div><a class="more light" href="{BASE}/gallery.html#videos">영상 {len(S.get('instagram_reels', [])) + 1}개 전체 ›</a></div>
-  <div class="vid-grid">
+  <div class="h-head row"><div><p class="eyebrow">VIDEO</p><h2>영상으로 먼저 보기</h2></div><a class="more light" href="{BASE}/gallery.html">사진 {len(D['gallery'])}장 전체 ›</a></div>
+  <div class="vid-grid solo">
     <div class="video" data-yt="{e(S['youtube_video'])}"><img src="https://i.ytimg.com/vi/{e(S['youtube_video'])}/hqdefault.jpg" alt="오카맨션 애견동반 펜션 소개 영상" loading="lazy"><button class="play" aria-label="오카맨션 소개 영상 재생">▶</button></div>
-    {reel_grid(S.get("instagram_reels", [])[:2])}
   </div>
 </div></section>
 
@@ -907,11 +925,11 @@ def reel_grid(items, kind="reel"):
 
 GALLERY_CATS = [("객실", ["2층 객실", "301호", "독채 1호", "캠핑스테이"]),
                 ("반려견", ["애견운동장", "애견운동장 야경", "301호 단독 애견운동장", "반려견 수영장", "반려견 포토존", "반려견 어메니티", "반려견과 함께", "반려견과 바베큐", "반려견과 바베큐룸"]),
-                ("아이 · 키즈", ["키즈 놀이터", "짚라인", "에어바운스", "슬라이드 풀", "모래놀이", "물감놀이"]),
-                ("수영장 · 데크", ["대형수영장", "온수풀", "파라솔존", "데크존"]),
-                ("바베큐 · 불멍", ["바베큐", "야외 바베큐", "실내 바베큐장", "불멍존", "실내 벽난로"]),
+                ("아이 · 키즈", ["키즈 놀이터", "키즈 물놀이장", "짚라인", "에어바운스", "슬라이드 풀", "모래놀이", "물감놀이"]),
+                ("수영장 · 데크", ["대형수영장", "온수풀", "파라솔존", "데크존", "데크존 야경"]),
+                ("바베큐 · 불멍", ["바베큐", "야외 바베큐", "실내 바베큐장", "독채 전용 바베큐", "불멍존", "실내 벽난로"]),
                 ("카페 · 공용 공간", ["로비", "카페·편의점", "슬러시", "보드게임"]),
-                ("전경 · 입구", ["전경", "입구", "캠핑장"])]
+                ("전경 · 캠핑장 · 주변", ["전경", "입구", "캠핑장", "캠핑장 야경", "바람개비길", "주변 풍경"])]
 
 
 def build_gallery():
@@ -1131,11 +1149,22 @@ def build_misc():
     open(os.path.join(ROOT, "assets/js/config.js"), "w", encoding="utf-8").write(
         "/* tools/build.py 가 data/site.json 으로 자동 생성 — 직접 고치지 마세요 */\nwindow.OKA=" + json.dumps(cfg, ensure_ascii=False) + ";\n")
 
+    page_imgs = {"/gallery.html": [k for _, k in D["gallery"]]}
+    for r in D["rooms"]:
+        page_imgs[f"/rooms/{r['slug']}.html"] = r["photos"]
+    for p in D["day_products"]:
+        page_imgs[f"/day/{p['slug']}.html"] = p.get("photos", [])
+    for x in LANDINGS:
+        page_imgs[f"/cheongju/{x['slug']}.html"] = x["photos"]
+
+    def sm_imgs(p):
+        return "".join(f"<image:image><image:loc>{S['url']}/assets/img/{k}.jpg</image:loc></image:image>" for k in list(dict.fromkeys(page_imgs.get(p, [])))[:1000] if k)
+
     urls = "".join(
-        f"<url><loc>{S['url']}{p}</loc><lastmod>{TODAY}</lastmod><priority>{'1.0' if p == '/' else '0.8' if p.count('/') == 2 and p.endswith('/') else '0.7'}</priority></url>\n"
+        f"<url><loc>{S['url']}{p}</loc><lastmod>{TODAY}</lastmod><priority>{'1.0' if p == '/' else '0.8' if p.count('/') == 2 and p.endswith('/') else '0.7'}</priority>{sm_imgs(p)}</url>\n"
         for p in PAGES)
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
-        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n{urls}</urlset>\n')
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /tools/\nDisallow: /apps-script/\nDisallow: /docs/\nDisallow: /data/\nDisallow: /admin/\n\nSitemap: {S['url']}/sitemap.xml\n" + (f"\n{S['daum_webmaster']}\n" if S.get("daum_webmaster") else ""))
     open(os.path.join(ROOT, "CNAME"), "w").write(S["domain"] + "\n")
     if S.get("indexnow_key"):

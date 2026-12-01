@@ -489,3 +489,4 @@ p{margin:0 0 1em}
 .breed-chips a:not(.chip-link){padding:6px 12px;border-radius:999px;background:var(--sky);text-decoration:none;font-size:.9rem;font-weight:600}
 
 .about-oka p{font-size:1.02rem;line-height:1.85;margin:0 0 1em}.about-oka a{color:var(--forest,#2f5d46);font-weight:600}
+.vid-grid.solo{grid-template-columns:1fr;max-width:960px;margin:0 auto}.vid-grid.solo .video{min-height:0;aspect-ratio:16/9!important;height:auto}.vid-grid.solo .video img{height:100%}

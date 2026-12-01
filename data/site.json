@@ -279,7 +279,10 @@
     "rooms/ig-room-2",
     "rooms/ig-room-3",
     "rooms/ig-room-5",
-    "rooms/ig-amenity"
+    "rooms/ig-amenity",
+    "g/cheongju-pet-pension-room-01",
+    "g/cheongju-pet-pension-room-02",
+    "g/cheongju-pet-pension-room-03"
    ]
   },
   {
@@ -314,7 +317,10 @@
     "rooms/ig-room-2",
     "rooms/ig-room-3",
     "rooms/ig-room-5",
-    "rooms/ig-amenity"
+    "rooms/ig-amenity",
+    "g/cheongju-pet-pension-room-01",
+    "g/cheongju-pet-pension-room-02",
+    "g/cheongju-pet-pension-room-03"
    ]
   },
   {
@@ -349,7 +355,10 @@
     "rooms/ig-room-2",
     "rooms/ig-room-3",
     "rooms/ig-room-5",
-    "rooms/ig-amenity"
+    "rooms/ig-amenity",
+    "g/cheongju-pet-pension-room-01",
+    "g/cheongju-pet-pension-room-02",
+    "g/cheongju-pet-pension-room-03"
    ]
   },
   {
@@ -384,7 +393,10 @@
     "rooms/ig-room-2",
     "rooms/ig-room-3",
     "rooms/ig-room-5",
-    "rooms/ig-amenity"
+    "rooms/ig-amenity",
+    "g/cheongju-pet-pension-room-01",
+    "g/cheongju-pet-pension-room-02",
+    "g/cheongju-pet-pension-room-03"
    ]
   },
   {
@@ -419,7 +431,10 @@
     "rooms/ig-room-2",
     "rooms/ig-room-3",
     "rooms/ig-room-5",
-    "rooms/ig-amenity"
+    "rooms/ig-amenity",
+    "g/cheongju-pet-pension-room-01",
+    "g/cheongju-pet-pension-room-02",
+    "g/cheongju-pet-pension-room-03"
    ]
   },
   {
@@ -454,7 +469,10 @@
     "rooms/ig-room-2",
     "rooms/ig-room-3",
     "rooms/ig-room-5",
-    "rooms/ig-amenity"
+    "rooms/ig-amenity",
+    "g/cheongju-pet-pension-room-01",
+    "g/cheongju-pet-pension-room-02",
+    "g/cheongju-pet-pension-room-03"
    ]
   },
   {
@@ -489,7 +507,10 @@
     "rooms/ig-room-2",
     "rooms/ig-room-3",
     "rooms/ig-room-5",
-    "rooms/ig-amenity"
+    "rooms/ig-amenity",
+    "g/cheongju-pet-pension-room-01",
+    "g/cheongju-pet-pension-room-02",
+    "g/cheongju-pet-pension-room-03"
    ]
   },
   {
@@ -524,7 +545,11 @@
     "pet/agility",
     "pet/poodles",
     "nv/rv-35",
-    "nv/rv-36"
+    "nv/rv-36",
+    "g/cheongju-large-dog-pension-301-01",
+    "g/rooftop-dog-yard-301-01",
+    "g/rooftop-dog-yard-301-02",
+    "g/rooftop-dog-yard-301-03"
    ]
   },
   {
@@ -555,7 +580,9 @@
    ],
    "photos": [
     "rooms/dokchae1-room",
-    "rooms/dokchae1-bbq"
+    "rooms/dokchae1-bbq",
+    "g/cheongju-private-pension-dokchae-01",
+    "g/private-bbq-dokchae-01"
    ]
   },
   {
@@ -613,7 +640,10 @@
    ],
    "photos": [
     "rooms/campstay1-room",
-    "rooms/campstay1-terrace"
+    "rooms/campstay1-terrace",
+    "g/cheongju-campsite-01",
+    "g/cheongju-campsite-02",
+    "g/cheongju-campsite-03"
    ]
   },
   {
@@ -643,7 +673,10 @@
    ],
    "photos": [
     "rooms/campstay2-room",
-    "rooms/campstay2-terrace"
+    "rooms/campstay2-terrace",
+    "g/cheongju-campsite-01",
+    "g/cheongju-campsite-02",
+    "g/cheongju-campsite-03"
    ]
   }
  ],
@@ -669,7 +702,12 @@
    "bookable": true,
    "photos": [
     "day/warm-pool",
-    "day/warm-pool2"
+    "day/warm-pool2",
+    "g/cheongju-warm-pool-01",
+    "g/cheongju-warm-pool-02",
+    "g/cheongju-warm-pool-03",
+    "g/cheongju-warm-pool-04",
+    "g/cheongju-warm-pool-05"
    ]
   },
   {
@@ -701,7 +739,15 @@
     "kids/paint",
     "kids/zipline-sunset",
     "kids/pinwheel",
-    "kids/aerial"
+    "kids/aerial",
+    "g/cheongju-kids-playground-01",
+    "g/kids-zipline-01",
+    "g/cheongju-air-bounce-pool-01",
+    "g/kids-sand-play-01",
+    "g/kids-paint-play-01",
+    "g/cheongju-kids-water-park-01",
+    "g/cheongju-kids-playground-02",
+    "g/kids-zipline-02"
    ]
   },
   {
@@ -729,7 +775,15 @@
     "day/pool3",
     "day/pool2",
     "kids/kids-pool",
-    "kids/shark-slide"
+    "kids/shark-slide",
+    "g/cheongju-outdoor-pool-01",
+    "g/kids-slide-pool-01",
+    "g/cheongju-air-bounce-pool-01",
+    "g/cheongju-outdoor-pool-02",
+    "g/kids-slide-pool-02",
+    "g/cheongju-air-bounce-pool-02",
+    "g/cheongju-outdoor-pool-03",
+    "g/kids-slide-pool-03"
    ]
   },
   {
@@ -758,7 +812,15 @@
     "day/deck-b",
     "day/deck",
     "day/deck-night2",
-    "day/parasol"
+    "day/parasol",
+    "g/deck-zone-01",
+    "g/parasol-zone-01",
+    "g/deck-zone-night-01",
+    "g/deck-zone-02",
+    "g/parasol-zone-02",
+    "g/deck-zone-03",
+    "g/parasol-zone-03",
+    "g/deck-zone-04"
    ]
   },
   {
@@ -787,7 +849,15 @@
     "day/bbq-outdoor2",
     "day/bbq-indoor",
     "day/bbq-tools",
-    "pet/dog-bbq"
+    "pet/dog-bbq",
+    "g/cheongju-bbq-01",
+    "g/cheongju-outdoor-bbq-01",
+    "g/indoor-bbq-01",
+    "g/private-bbq-dokchae-01",
+    "g/cheongju-bbq-02",
+    "g/cheongju-outdoor-bbq-02",
+    "g/cheongju-bbq-03",
+    "g/cheongju-outdoor-bbq-03"
    ]
   },
   {
@@ -812,7 +882,12 @@
     "day/fire4",
     "day/fire-indoor",
     "day/fire2",
-    "day/fire3"
+    "day/fire3",
+    "g/campfire-zone-01",
+    "g/cheongju-campsite-night-01",
+    "g/campfire-zone-02",
+    "g/cheongju-campsite-night-02",
+    "g/campfire-zone-03"
    ]
   },
   {
@@ -839,7 +914,15 @@
     "cafe/slush",
     "cafe/naengmyeon",
     "cafe/shelf",
-    "cafe/boardgame"
+    "cafe/boardgame",
+    "g/cafe-store-01",
+    "g/lobby-lounge-01",
+    "g/board-game-01",
+    "g/cafe-store-02",
+    "g/lobby-lounge-02",
+    "g/cafe-store-03",
+    "g/lobby-lounge-03",
+    "g/cafe-store-04"
    ]
   }
  ],
@@ -4145,6 +4228,758 @@
   [
    "에어바운스",
    "nv/rv2-43"
+  ],
+  [
+   "반려견 포토존",
+   "g/pet-photozone-01"
+  ],
+  [
+   "바람개비길",
+   "g/pinwheel-path-01"
+  ],
+  [
+   "불멍존",
+   "g/campfire-zone-01"
+  ],
+  [
+   "전경",
+   "g/okamansion-aerial-view-01"
+  ],
+  [
+   "물감놀이",
+   "g/kids-paint-play-01"
+  ],
+  [
+   "바람개비길",
+   "g/pinwheel-path-02"
+  ],
+  [
+   "물감놀이",
+   "g/kids-paint-play-02"
+  ],
+  [
+   "반려견과 함께",
+   "g/cheongju-dog-friendly-pension-01"
+  ],
+  [
+   "모래놀이",
+   "g/kids-sand-play-02"
+  ],
+  [
+   "전경",
+   "g/okamansion-aerial-view-02"
+  ],
+  [
+   "입구",
+   "g/okamansion-entrance-01"
+  ],
+  [
+   "야외 바베큐",
+   "g/cheongju-outdoor-bbq-01"
+  ],
+  [
+   "캠핑장",
+   "g/cheongju-campsite-01"
+  ],
+  [
+   "2층 객실",
+   "g/cheongju-pet-pension-room-01"
+  ],
+  [
+   "2층 객실",
+   "g/cheongju-pet-pension-room-02"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-01"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-02"
+  ],
+  [
+   "카페·편의점",
+   "g/cafe-store-01"
+  ],
+  [
+   "보드게임",
+   "g/board-game-01"
+  ],
+  [
+   "카페·편의점",
+   "g/cafe-store-02"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-03"
+  ],
+  [
+   "반려견 포토존",
+   "g/pet-photozone-03"
+  ],
+  [
+   "모래놀이",
+   "g/kids-sand-play-03"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-01"
+  ],
+  [
+   "애견운동장",
+   "g/cheongju-dog-playground-01"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-01"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-02"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-03"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-02"
+  ],
+  [
+   "바람개비길",
+   "g/pinwheel-path-03"
+  ],
+  [
+   "애견운동장",
+   "g/cheongju-dog-playground-02"
+  ],
+  [
+   "애견운동장",
+   "g/cheongju-dog-playground-03"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-03"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-04"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-04"
+  ],
+  [
+   "물감놀이",
+   "g/kids-paint-play-03"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-05"
+  ],
+  [
+   "물감놀이",
+   "g/kids-paint-play-04"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-04"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-05"
+  ],
+  [
+   "애견운동장",
+   "g/cheongju-dog-playground-04"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-06"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-07"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-08"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-09"
+  ],
+  [
+   "짚라인",
+   "g/kids-zipline-01"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-10"
+  ],
+  [
+   "데크존",
+   "g/deck-zone-01"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-01"
+  ],
+  [
+   "데크존",
+   "g/deck-zone-02"
+  ],
+  [
+   "데크존",
+   "g/deck-zone-03"
+  ],
+  [
+   "데크존",
+   "g/deck-zone-04"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-11"
+  ],
+  [
+   "짚라인",
+   "g/kids-zipline-02"
+  ],
+  [
+   "온수풀",
+   "g/cheongju-warm-pool-01"
+  ],
+  [
+   "짚라인",
+   "g/kids-zipline-03"
+  ],
+  [
+   "반려견 포토존",
+   "g/pet-photozone-04"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-01"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-12"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-13"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-06"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-14"
+  ],
+  [
+   "슬라이드 풀",
+   "g/kids-slide-pool-01"
+  ],
+  [
+   "캠핑장 야경",
+   "g/cheongju-campsite-night-01"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-15"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-02"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-01"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-02"
+  ],
+  [
+   "온수풀",
+   "g/cheongju-warm-pool-02"
+  ],
+  [
+   "데크존",
+   "g/deck-zone-05"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-03"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-16"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-04"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-17"
+  ],
+  [
+   "301호 단독 애견운동장",
+   "g/rooftop-dog-yard-301-01"
+  ],
+  [
+   "온수풀",
+   "g/cheongju-warm-pool-04"
+  ],
+  [
+   "온수풀",
+   "g/cheongju-warm-pool-05"
+  ],
+  [
+   "애견운동장",
+   "g/cheongju-dog-playground-06"
+  ],
+  [
+   "주변 풍경",
+   "g/miwon-okhwa-scenery-01"
+  ],
+  [
+   "주변 풍경",
+   "g/miwon-okhwa-scenery-02"
+  ],
+  [
+   "물감놀이",
+   "g/kids-paint-play-05"
+  ],
+  [
+   "모래놀이",
+   "g/kids-sand-play-04"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-07"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-08"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-18"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-09"
+  ],
+  [
+   "모래놀이",
+   "g/kids-sand-play-05"
+  ],
+  [
+   "데크존",
+   "g/deck-zone-06"
+  ],
+  [
+   "바베큐",
+   "g/cheongju-bbq-01"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-03"
+  ],
+  [
+   "캠핑장 야경",
+   "g/cheongju-campsite-night-02"
+  ],
+  [
+   "캠핑장",
+   "g/cheongju-campsite-02"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-04"
+  ],
+  [
+   "캠핑장",
+   "g/cheongju-campsite-03"
+  ],
+  [
+   "반려견과 함께",
+   "g/cheongju-dog-friendly-pension-02"
+  ],
+  [
+   "데크존",
+   "g/deck-zone-07"
+  ],
+  [
+   "301호 단독 애견운동장",
+   "g/rooftop-dog-yard-301-02"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-05"
+  ],
+  [
+   "야외 바베큐",
+   "g/cheongju-outdoor-bbq-02"
+  ],
+  [
+   "전경",
+   "g/okamansion-aerial-view-04"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-10"
+  ],
+  [
+   "전경",
+   "g/okamansion-aerial-view-05"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-11"
+  ],
+  [
+   "전경",
+   "g/okamansion-aerial-view-06"
+  ],
+  [
+   "반려견 어메니티",
+   "g/pet-amenity-01"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-06"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-20"
+  ],
+  [
+   "캠핑장",
+   "g/cheongju-campsite-04"
+  ],
+  [
+   "슬라이드 풀",
+   "g/kids-slide-pool-02"
+  ],
+  [
+   "캠핑장",
+   "g/cheongju-campsite-05"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-02"
+  ],
+  [
+   "애견운동장",
+   "g/cheongju-dog-playground-07"
+  ],
+  [
+   "애견운동장",
+   "g/cheongju-dog-playground-08"
+  ],
+  [
+   "애견운동장 야경",
+   "g/cheongju-dog-playground-night-01"
+  ],
+  [
+   "301호 단독 애견운동장",
+   "g/rooftop-dog-yard-301-03"
+  ],
+  [
+   "카페·편의점",
+   "g/cafe-store-03"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-12"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-05"
+  ],
+  [
+   "애견운동장 야경",
+   "g/cheongju-dog-playground-night-02"
+  ],
+  [
+   "불멍존",
+   "g/campfire-zone-02"
+  ],
+  [
+   "애견운동장 야경",
+   "g/cheongju-dog-playground-night-03"
+  ],
+  [
+   "카페·편의점",
+   "g/cafe-store-04"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-06"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-07"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-21"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-22"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-01"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-07"
+  ],
+  [
+   "바베큐",
+   "g/cheongju-bbq-02"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-08"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-23"
+  ],
+  [
+   "반려견 수영장",
+   "g/cheongju-dog-swimming-pool-01"
+  ],
+  [
+   "전경",
+   "g/okamansion-aerial-view-07"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-13"
+  ],
+  [
+   "슬라이드 풀",
+   "g/kids-slide-pool-03"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-03"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-05"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-04"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-06"
+  ],
+  [
+   "애견운동장",
+   "g/cheongju-dog-playground-09"
+  ],
+  [
+   "야외 바베큐",
+   "g/cheongju-outdoor-bbq-03"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-07"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-09"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-08"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-24"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-25"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-10"
+  ],
+  [
+   "바베큐",
+   "g/cheongju-bbq-04"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-26"
+  ],
+  [
+   "슬라이드 풀",
+   "g/kids-slide-pool-04"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-11"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-12"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-09"
+  ],
+  [
+   "반려견 어메니티",
+   "g/pet-amenity-02"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-10"
+  ],
+  [
+   "모래놀이",
+   "g/kids-sand-play-06"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-14"
+  ],
+  [
+   "실내 바베큐장",
+   "g/indoor-bbq-01"
+  ],
+  [
+   "카페·편의점",
+   "g/cafe-store-05"
+  ],
+  [
+   "카페·편의점",
+   "g/cafe-store-06"
+  ],
+  [
+   "카페·편의점",
+   "g/cafe-store-07"
+  ],
+  [
+   "카페·편의점",
+   "g/cafe-store-08"
+  ],
+  [
+   "주변 풍경",
+   "g/miwon-okhwa-scenery-03"
+  ],
+  [
+   "2층 객실",
+   "g/cheongju-pet-pension-room-03"
+  ],
+  [
+   "301호",
+   "g/cheongju-large-dog-pension-301-01"
+  ],
+  [
+   "독채 1호",
+   "g/cheongju-private-pension-dokchae-01"
+  ],
+  [
+   "독채 전용 바베큐",
+   "g/private-bbq-dokchae-01"
+  ],
+  [
+   "애견운동장 야경",
+   "g/cheongju-dog-playground-night-04"
+  ],
+  [
+   "애견운동장 야경",
+   "g/cheongju-dog-playground-night-05"
+  ],
+  [
+   "반려견 포토존",
+   "g/pet-photozone-05"
+  ],
+  [
+   "주변 풍경",
+   "g/miwon-okhwa-scenery-04"
+  ],
+  [
+   "캠핑장",
+   "g/cheongju-campsite-06"
+  ],
+  [
+   "입구",
+   "g/okamansion-entrance-02"
+  ],
+  [
+   "주변 풍경",
+   "g/miwon-okhwa-scenery-05"
+  ],
+  [
+   "주변 풍경",
+   "g/miwon-okhwa-scenery-06"
+  ],
+  [
+   "반려견과 함께",
+   "g/cheongju-dog-friendly-pension-04"
+  ],
+  [
+   "주변 풍경",
+   "g/miwon-okhwa-scenery-07"
+  ],
+  [
+   "전경",
+   "g/okamansion-aerial-view-03"
+  ],
+  [
+   "온수풀",
+   "g/cheongju-warm-pool-03"
+  ],
+  [
+   "모래놀이",
+   "g/kids-sand-play-01"
+  ],
+  [
+   "불멍존",
+   "g/campfire-zone-03"
+  ],
+  [
+   "반려견 포토존",
+   "g/pet-photozone-02"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-05"
+  ],
+  [
+   "애견운동장",
+   "g/cheongju-dog-playground-05"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-08"
+  ],
+  [
+   "바베큐",
+   "g/cheongju-bbq-03"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-19"
+  ],
+  [
+   "반려견과 함께",
+   "g/cheongju-dog-friendly-pension-03"
   ]
  ],
  "review_total": 358
