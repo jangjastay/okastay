@@ -420,3 +420,16 @@ function kakaoIds() {
   }
   Logger.log('채움: ' + done.join(', '));
 }
+
+/** 자동알림 켜기 + 사장님·직원 번호로 '새 예약 알림' 시험 발송 (결과는 실행 로그에) */
+function kakaoOn() {
+  var sh = book_().getSheetByName(SHEET_SET), v = sh.getDataRange().getValues();
+  for (var i = 1; i < v.length; i++) if (String(v[i][0]).trim() === '자동알림 사용') sh.getRange(i + 1, 2).setValue('Y');
+  SpreadsheetApp.flush();
+  var S = settings_(), tid = String(S['템플릿ID_사장님알림']).trim();
+  String(S['새 예약 알림 받을 번호'] || '').split(/[,\s]+/).map(function (x) { return x.replace(/[^0-9]/g, ''); })
+    .filter(function (x) { return /^01\d{8,9}$/.test(x); }).forEach(function (n) {
+      Logger.log(n.slice(0, 3) + '-****-' + n.slice(-4) + ' → ' + JSON.stringify(solapiSend_(S, n, tid,
+        { '#{상품}': '시험 발송', '#{날짜}': '알림 연결 확인용', '#{이름}': '테스트', '#{연락처}': '-', '#{인원}': '-' })));
+    });
+}
