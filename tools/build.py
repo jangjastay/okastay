@@ -78,6 +78,10 @@ def jsonld_business():
     pr = [v for r in D["rooms"] for v in (r["price"].get("weekday"), r["price"].get("weekend")) if v]
     if pr:
         j["priceRange"] = f"₩{min(pr):,}~₩{max(pr):,}"
+    if S.get("biz_no"):
+        j["legalName"] = S["company"]; j["taxID"] = S["biz_no"]
+        if S.get("ceo"):
+            j["founder"] = {"@type": "Person", "name": S["ceo"]}
     if S["phone"]:
         j["telephone"] = S["phone"]
     if S["lat"] and S["lng"]:
