@@ -75,6 +75,9 @@ def jsonld_business():
         "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True}
                            for n in ["애견운동장", "온수풀", "대형 야외수영장", "바베큐", "불멍존", "키즈 놀이시설"]],
     }
+    pr = [v for r in D["rooms"] for v in (r["price"].get("weekday"), r["price"].get("weekend")) if v]
+    if pr:
+        j["priceRange"] = f"₩{min(pr):,}~₩{max(pr):,}"
     if S["phone"]:
         j["telephone"] = S["phone"]
     if S["lat"] and S["lng"]:
@@ -933,6 +936,11 @@ def room_detail(r):
           "url": f"{S['url']}/rooms/{r['slug']}.html", "petsAllowed": True,
           "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": t, "value": True} for _, t in am],
           "containedInPlace": {"@type": "LodgingBusiness", "name": S["name"], "url": S["url"]}}
+    if p.get("weekday"):
+        ld["offers"] = {"@type": "Offer", "priceCurrency": "KRW", "price": p["weekday"],
+                        "priceSpecification": [{"@type": "UnitPriceSpecification", "price": p[k], "priceCurrency": "KRW", "unitText": "1박", "name": n}
+                                               for k, n in [("weekday", "평일"), ("weekend", "주말·공휴일 전날"), ("peak", "성수기")] if p.get(k)],
+                        "url": f"{S['url']}/reserve.html?type=stay&room={r['slug']}"}
     if r.get("max"):
         ld["occupancy"] = {"@type": "QuantitativeValue", "maxValue": r["max"]}
     if r["photos"]:
