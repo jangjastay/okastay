@@ -503,6 +503,8 @@ def build_spaces():
 
 # ---------- 검색어 랜딩 페이지 ----------
 LANDINGS = json.load(open(os.path.join(ROOT, "data", "landings.json"), encoding="utf-8"))
+_rp = os.path.join(ROOT, "data", "landing_redirects.json")
+REDIRECTS = json.load(open(_rp, encoding="utf-8")) if os.path.exists(_rp) else {}
 
 
 def build_landings():
@@ -517,6 +519,10 @@ def build_landings():
         faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in L["faq"])
         others = "".join(f'<a href="{BASE}/cheongju/{o["slug"]}.html">{e(o["kw"])}</a>' for o in LANDINGS if o["slug"] != L["slug"])
         rel = [o for o in STORIES if L["topic"] in (o.get("topic"),) or any(w in o["title"] for w in L["kw"].split()[-1:])][:3]
+        mg = L.get("merged") or []
+        merged_html = (f'<h2>이렇게 찾아오셔도 오카맨션이에요</h2><div class="faq">'
+                       + "".join(f"<details><summary>{e(m['kw'])}</summary><p>{e(m['intro'])}</p></details>" for m in mg)
+                       + "</div>") if mg else ""
         body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">{e(L['kw'])}</p><h1>{e(L['h1'])}</h1><p class="lp-intro">{e(L['intro'])}</p>
 <div class="hero-cta"><a class="btn lg" href="{BASE}/reserve.html">예약 문의</a><a class="btn lg ghost" href="tel:{e(S['phone'])}">☎ 전화 예약 {e(S['phone'])}</a></div></div></section>
 <section class="sec pt0"><div class="wrap">{swipe(L['photos'], L['kw'])}
@@ -528,6 +534,7 @@ def build_landings():
 <section class="sec"><div class="wrap narrow"><h2>자주 묻는 질문</h2><div class="faq">{faq}</div>
 <h2>위치</h2><p>{e(S['address'])} · <a href="https://map.naver.com/p/search/{e(S['name'])}" target="_blank" rel="noopener">네이버 지도</a> · <a href="https://www.google.com/maps/search/?api=1&query={(str(S['lat'])+','+str(S['lng'])) if S.get('lat') and S.get('lng') else urllib.parse.quote(S['address'])}" target="_blank" rel="noopener">구글 지도</a></p>
 {f'<h2>함께 읽어보세요</h2>{story_cards(rel)}' if rel else ''}
+{merged_html}
 <h2>다른 검색어로 보기</h2><div class="breed-chips">{others}</div></div></section>"""
         ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": L["title"], "description": L["desc"], "url": f"{S['url']}/cheongju/{L['slug']}.html",
                "about": {"@type": "LodgingBusiness", "name": S["name"], "url": S["url"]}, "keywords": L["kw"], "dateModified": TODAY},
@@ -535,6 +542,14 @@ def build_landings():
                   {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in L["faq"]]},
               breadcrumb([("홈", "/"), ("청주 여행 키워드", "/cheongju/"), (L["kw"], f"/cheongju/{L['slug']}.html")])]
         layout(f"/cheongju/{L['slug']}.html", L["title"], L["desc"], body, og_img=L["photos"][0], jsonld=ld)
+    # 합쳐진 예전 검색어 페이지 → 대표 페이지로 이동 (사이트맵에는 넣지 않음)
+    for old, new in REDIRECTS.items():
+        to = f"{S['url']}/cheongju/{new}.html"
+        fp = os.path.join(ROOT, "cheongju", old + ".html")
+        open(fp, "w", encoding="utf-8").write(
+            f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>{e(S["name"])}</title>'
+            f'<link rel="canonical" href="{to}"><meta http-equiv="refresh" content="0; url={to}">'
+            f'<script>location.replace("{to}")</script></head><body><a href="{to}">이동하기</a></body></html>\n')
     cards = "".join(f'<a class="sp-card" href="{BASE}/cheongju/{o["slug"]}.html">{img(o["photos"][0], o["h1"], sizes="240px")}<b>{e(o["kw"])}</b><span>{e(o["h1"])}</span></a>' for o in LANDINGS)
     body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">SEARCH GUIDE</p><h1>청주 애견펜션 · 키즈펜션 · 수영장 펜션 한눈에</h1>
 <p>찾는 조건별로 오카맨션을 정리했어요.</p></div></section>
@@ -714,6 +729,25 @@ def build_index():
 
 
 # ---------- 객실 ----------
+def price_table():
+    rows, seen = [], {}
+    for r in D["rooms"]:
+        p = r["price"]
+        if not (p.get("weekday") or p.get("weekend")):
+            continue
+        key = (p.get("weekday"), p.get("weekend"))
+        if key in seen and r["group"] == "standard":
+            seen[key].append(r["name"]); continue
+        seen[key] = [r["name"]]; rows.append((seen[key], p))
+    if not rows:
+        return ""
+    def nm(names):
+        return f"{names[0]}~{names[-1]}" if len(names) > 2 else ", ".join(names)
+    tr = "".join(f"<tr><th>{e(nm(n))}</th><td>{won(p.get('weekday'))}</td><td>{won(p.get('weekend'))}</td></tr>" for n, p in rows)
+    return (f'<div class="box" id="price"><h3>객실 요금표 (1박)</h3><table class="ptable"><thead><tr><th>객실</th><th>평일</th><th>주말·공휴일 전날</th></tr></thead>'
+            f'<tbody>{tr}</tbody></table><p class="note">독채·캠핑스테이 요금은 문의해 주세요. 반려견·인원 추가 요금은 현장결제예요.</p></div>')
+
+
 def build_rooms():
     cards = "".join(room_card(r) for r in D["rooms"])
     body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">ROOMS</p><h1>청주 애견동반 펜션 객실 안내</h1>
@@ -727,8 +761,9 @@ def build_rooms():
 <li>입실 {POL['checkin']} · 퇴실 {POL['checkout']} (독채 2호 입실 17:00 · 캠핑스테이 입실 18:00 / 퇴실 09:00)</li>
 <li>{e(POL['pet_rule'])} · {e(POL['large_dog_rule'])}</li>
 <li>기준 인원 초과 시 1인 {won(POL['extra_person_fee'])} · {e(POL['infant_rule'])}</li></ul></div>
+{price_table()}
 </div></section>"""
-    layout("/rooms/", f"객실 안내 | {S['name']} 청주 애견동반 펜션", "오카맨션 객실 12개 — 2층 애견동반 객실, 대형견 가능한 301호(단독 애견운동장), 독채, 개별 수영장 독채, 캠핑스테이.", body,
+    layout("/rooms/", f"객실 요금·안내 | {S['name']} 청주 애견동반 펜션", "오카맨션 객실 요금표와 안내 — 2층 애견동반 객실 평일 100,000원부터, 대형견 가능한 301호(단독 애견운동장), 독채, 캠핑스테이.", body,
            jsonld=breadcrumb([("홈", "/"), ("객실", "/rooms/")]))
 
     for r in D["rooms"]:

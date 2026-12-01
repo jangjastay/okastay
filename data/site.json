@@ -171,8 +171,8 @@
  "policy": {
   "checkin": "15:00",
   "checkout": "11:00",
-  "pet_fee": 20000,
-  "pet_rule": "반려견 1마리 20,000원 (12kg 미만은 2마리까지)",
+  "pet_fee": 30000,
+  "pet_rule": "반려견 1마리 30,000원 (12kg 미만은 2마리까지)",
   "large_dog_fee": 50000,
   "large_dog_rule": "대형견 50,000원 · 301호만 가능, 사전 문의 필수",
   "extra_person_fee": 20000,
@@ -264,8 +264,8 @@
    "base": null,
    "max": null,
    "price": {
-    "weekday": null,
-    "weekend": null,
+    "weekday": 100000,
+    "weekend": 130000,
     "peak": null
    },
    "features": [],
@@ -302,8 +302,8 @@
    "base": null,
    "max": null,
    "price": {
-    "weekday": null,
-    "weekend": null,
+    "weekday": 100000,
+    "weekend": 130000,
     "peak": null
    },
    "features": [],
@@ -340,8 +340,8 @@
    "base": null,
    "max": null,
    "price": {
-    "weekday": null,
-    "weekend": null,
+    "weekday": 100000,
+    "weekend": 130000,
     "peak": null
    },
    "features": [],
@@ -378,8 +378,8 @@
    "base": null,
    "max": null,
    "price": {
-    "weekday": null,
-    "weekend": null,
+    "weekday": 100000,
+    "weekend": 130000,
     "peak": null
    },
    "features": [],
@@ -416,8 +416,8 @@
    "base": null,
    "max": null,
    "price": {
-    "weekday": null,
-    "weekend": null,
+    "weekday": 100000,
+    "weekend": 130000,
     "peak": null
    },
    "features": [],
@@ -454,8 +454,8 @@
    "base": null,
    "max": null,
    "price": {
-    "weekday": null,
-    "weekend": null,
+    "weekday": 100000,
+    "weekend": 130000,
     "peak": null
    },
    "features": [],
@@ -492,8 +492,8 @@
    "base": null,
    "max": null,
    "price": {
-    "weekday": null,
-    "weekend": null,
+    "weekday": 110000,
+    "weekend": 140000,
     "peak": null
    },
    "features": [],
@@ -531,8 +531,8 @@
    "base": null,
    "max": null,
    "price": {
-    "weekday": null,
-    "weekend": null,
+    "weekday": 180000,
+    "weekend": 230000,
     "peak": null
    },
    "features": [
@@ -759,7 +759,7 @@
    "unit": "인",
    "detail": [
     "여름 시즌 운영 (운영 기간은 문의)",
-    "수심 1.3m, 유아·아동은 보호자 동반 필수",
+    "수심 1m, 유아·아동은 보호자 동반 필수",
     "평일(일~목) 숙박 손님 무료",
     "반려견은 대형 수영장 이용 불가 — 반려견 전용 수영장을 이용해 주세요"
    ],
@@ -3501,7 +3501,7 @@
  "faq": [
   [
    "반려견은 몇 마리까지 함께 갈 수 있나요?",
-   "12kg 미만 소형견은 2마리까지 가능하며 1마리당 20,000원입니다. 대형견은 301호에서만 가능하며 50,000원, 사전 문의가 필요합니다."
+   "12kg 미만 소형견은 2마리까지 가능하며 1마리당 30,000원입니다. 대형견은 301호에서만 가능하며 50,000원, 사전 문의가 필요합니다."
   ],
   [
    "숙박하지 않고 당일만 이용할 수 있나요?",
