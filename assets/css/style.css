@@ -510,3 +510,33 @@ p{margin:0 0 1em}
   .h-head h2{font-size:1.45rem}
   .lead,.h-sub{font-size:.98rem}
 }
+/* 댕댕이 놀이터 */
+.fun-nav{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:4px;scrollbar-width:none}.fun-nav a{flex:0 0 auto}.fun-nav a.on{background:var(--ink);color:#fff}
+.fun-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.fun-card{display:flex;flex-direction:column;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.fun-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.fun-card i{font-style:normal;font-size:2rem}.fun-card b{font-size:1.1rem}.fun-card span{color:var(--sub);font-size:.92rem}
+.fun-box{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin:6px 0 24px}
+.fun-box label{display:block;font-weight:700;font-size:.9rem;margin-bottom:10px}
+.fun-box input:not([type=checkbox]),.fun-box select{display:block;width:100%;margin-top:6px;font:500 1rem var(--font);padding:.7em .85em;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.fun-box .row2{display:flex;gap:10px}.fun-box .row2>*{flex:1}
+.fun-result{margin-top:8px;padding:16px;border-radius:12px;background:#f4f8f2}
+.fun-result .big,.fun-box .big{font-size:1.2rem;margin:0 0 6px}.fun-result .big b{font-size:1.8rem;color:var(--forest,#2f5d46)}
+.fun-result .ok{color:#2f8f5b}.fun-result .warn{color:#b8641f}
+.tbl-wrap{overflow-x:auto}.fun-table{width:100%;border-collapse:collapse;font-size:.95rem}.fun-table th,.fun-table td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:center}.fun-table th{background:#f4f1ea}
+.q-prog{height:6px;background:var(--line);border-radius:99px;overflow:hidden}.q-prog i{display:block;height:100%;background:var(--accent,#d9703a)}
+.q-title{font-size:1.3rem;margin:10px 0 14px}.q-opts{display:grid;gap:10px}
+.q-opt{font:600 1rem var(--font);text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}.q-opt:hover{border-color:var(--accent,#d9703a);background:#fff7f1}
+.type-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.type-list a{display:flex;flex-direction:column;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none;color:var(--ink)}.type-list i{font-style:normal;font-size:1.6rem}.type-list span{color:var(--sub);font-size:.88rem}
+.type-emoji{font-size:4rem;line-height:1.1}
+.share-bar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.idx{margin:14px 0}.idx-h{display:flex;justify-content:space-between;font-weight:700}.idx-bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}.idx-bar i{display:block;height:100%;background:linear-gradient(90deg,#f3b08a,#2f8f5b)}
+.fc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.fc div{display:flex;flex-direction:column;gap:2px;background:#f4f1ea;border-radius:10px;padding:10px;font-size:.88rem}
+.pk-bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.pk-bar i{display:block;height:100%;width:0;background:#2f8f5b;transition:width .2s}
+.pk-group{border:0;padding:0;margin:16px 0}.pk-group legend{font-weight:800;margin-bottom:6px}
+.pk-item{display:flex!important;align-items:flex-start;gap:10px;font-weight:500!important;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}.pk-item input{width:20px;height:20px;margin-top:2px;flex:0 0 20px}
+.pk-item input:checked+span{text-decoration:line-through;color:var(--sub)}
+.hof-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.hof{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}.hof img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.hof figcaption{padding:10px 12px}.hof figcaption span{color:var(--sub);font-size:.85rem}.hof figcaption p{margin:4px 0;font-size:.92rem}.hof small{color:var(--sub)}
+.home-fun{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:760px){.home-fun{grid-template-columns:repeat(2,1fr)}.fc div{font-size:.8rem;padding:8px}}
+@media print{.top,.foot,.fun-nav,.share-bar,.call-fab,.nav{display:none!important}}

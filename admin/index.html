@@ -76,15 +76,16 @@ function load(first){
   }).catch(function(){busy=false;toast('연결 실패 — 잠시 후 다시')});
 }
 
-var TABS=[['신청','새 신청'],['입금대기','입금대기'],['확정','확정'],['soon','다가오는 일정'],['취소','취소'],['all','전체'],['block','날짜 막기']];
+var TABS=[['신청','새 신청'],['입금대기','입금대기'],['확정','확정'],['soon','다가오는 일정'],['취소','취소'],['all','전체'],['dogs','댕댕이'],['block','날짜 막기']];
 function today(){var d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10)}
 
 function render(){
   var cnt={}; data.items.forEach(function(x){cnt[x.status]=(cnt[x.status]||0)+1});
   document.title=(cnt['신청']?'('+cnt['신청']+') ':'')+'오카맨션 예약 관리';
-  var tabs=TABS.filter(function(t){return !(data.role==='보기'&&t[0]==='block')}).map(function(t){var n=(t[0]==='신청'||t[0]==='입금대기')&&cnt[t[0]]?'<i>'+cnt[t[0]]+'</i>':'';return '<button data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+n+'</button>'}).join('');
+  var tabs=TABS.filter(function(t){return !(data.role==='보기'&&(t[0]==='block'||t[0]==='dogs'))}).map(function(t){var dn=(data.dogs||[]).filter(function(x){return x.ok!=='Y'}).length;var n=t[0]==='dogs'&&dn?'<i>'+dn+'</i>':(t[0]==='신청'||t[0]==='입금대기')&&cnt[t[0]]?'<i>'+cnt[t[0]]+'</i>':'';return '<button data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+n+'</button>'}).join('');
   var body='';
   if(tab==='block') body=blockView();
+  else if(tab==='dogs') body=dogView();
   else{
     var list=data.items.filter(function(x){
       if(tab==='all') return true;
@@ -101,6 +102,7 @@ function render(){
   document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){act(+b.dataset.row,b.dataset.go)}});
   document.querySelectorAll('[data-note]').forEach(function(b){b.onclick=function(){note(+b.dataset.note)}});
   var f=$('#blkgo'); if(f) f.onclick=addBlock;
+  document.querySelectorAll('[data-dog]').forEach(function(b){b.onclick=function(){dogSet(+b.dataset.dog,b.dataset.fid,b.dataset.v)}});
   document.querySelectorAll('[data-unblk]').forEach(function(b){b.onclick=function(){unblock(+b.dataset.unblk,b.dataset.id)}});
 }
 
@@ -151,6 +153,16 @@ function blockView(){
    '<p style="color:#66706a;font-size:.8rem">숙박은 끝 날짜에 체크아웃일을 넣어요. 하루만 막으려면 끝 날짜는 비워 두세요.</p></div>'+
    '<div class="card"><h3 style="margin:0 0 6px">막아둔 날짜</h3>'+(list||'<p class="empty" style="padding:10px 0">없어요</p>')+'</div>';
 }
+function dogView(){
+  var L=data.dogs||[]; if(!L.length) return '<p class="empty">올라온 사진이 없어요</p>';
+  return '<p style="color:#66706a;font-size:.88rem">사람 얼굴이 보이거나 오카맨션과 관계없는 사진은 승인하지 마세요. 승인하면 okastay.kr/fun/hall-of-fame.html 에 바로 올라가요.</p>'+L.map(function(x){
+    return '<div class="card"><div class="top"><span class="badge '+(x.ok==='Y'?'b-확정':'b-신청')+'">'+(x.ok==='Y'?'게시 중':'승인 대기')+'</span><span class="name">'+esc(x.dog)+'</span><span class="at">'+esc(x.at)+'</span></div>'+
+    '<img src="'+esc(x.img)+'" alt="" style="width:100%;border-radius:10px;margin-top:8px;max-height:360px;object-fit:cover">'+
+    '<div class="meta">'+esc(x.breed||'')+(x.msg?' · '+esc(x.msg):'')+'<br>보호자: '+esc(x.owner)+'</div><div class="acts">'+
+    (x.ok==='Y'?'<button class="ghost" data-dog="'+x.row+'" data-fid="'+esc(x.fid)+'" data-v="N">게시 내리기</button>':'<button class="go-확정" data-dog="'+x.row+'" data-fid="'+esc(x.fid)+'" data-v="Y">승인 · 게시</button>')+
+    '<button class="go-취소" data-dog="'+x.row+'" data-fid="'+esc(x.fid)+'" data-v="삭제">삭제</button></div></div>';}).join('');
+}
+function dogSet(row,fid,v){ if(v==='삭제'&&!confirm('이 사진을 삭제할까요?'))return; api({admin:'dog_set',row:row,fid:fid,value:v}).then(function(j){toast(j.ok?'처리됐어요':(j.message||'실패'));load()}); }
 function addBlock(){
   var b={admin:'block',id:$('#bid').value,from:$('#bfrom').value,to:$('#bto').value,why:$('#bwhy').value};
   if(!b.from) return toast('시작 날짜를 고르세요');

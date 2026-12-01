@@ -18,6 +18,7 @@ var HEAD_REQ = ['접수시각', '상태', '구분', '객실/상품', 'ID', '체�
   '소형견', '대형견', '옵션', '이름', '연락처', '요청사항', '예상금액', '관리메모', '문자발송'];
 var SHEET_SET = '설정';
 var SHEET_STAFF = '직원';
+var SHEET_DOGS = '댕댕이';
 var STATUS = ['신청', '입금대기', '확정', '취소'];
 
 /** 시트 찾기: 시트에서 연 스크립트면 그 시트, 따로 만든 스크립트면 '오카맨션 예약' 시트를 새로 만들어 기억 */
@@ -38,6 +39,7 @@ function setup() {
   ensure_(ss, SHEET_BLOCK, ['ID(객실/상품)', '시작일', '종료일(체크아웃일, 비우면 하루)', '사유(야놀자·여기어때·네이버·전화 등)']);
   ensure_(ss, SHEET_ICAL, ['ID(객실)', '에어비앤비 iCal 주소']);
   ensure_(ss, SHEET_ICAL_CACHE, ['ID', '날짜', '가져온 시각']);
+  ensure_(ss, SHEET_DOGS, ['접수시각', '승인(Y/N)', '강아지 이름', '견종', '한마디', '보호자', '사진 ID']);
   ensure_(ss, SHEET_STAFF, ['이름', '비밀번호(8자 이상)', '권한(전체/보기)', '사용(Y/N)']);
   var set = ensure_(ss, SHEET_SET, ['항목', '값', '설명']);
   var old = set.getDataRange().getValues();
@@ -98,6 +100,7 @@ function blocked_() {
 function doGet(e) {
   var a = (e && e.parameter.action) || 'avail';
   if (a === 'ical') return icalOut_(e.parameter.room);
+  if (a === 'dogs') return json_({ dogs: dogsPublic_() });
   return json_(blocked_());
 }
 
@@ -106,6 +109,7 @@ function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
     if (d.admin) return json_(admin_(d));
+    if (d.dog_submit) return json_(dogSubmit_(d));
     if (!d.name || !d.phone || !d.checkin) return json_({ ok: false, message: '필수 항목이 비었어요.' });
     var sh = book_().getSheetByName(SHEET_REQ);
     // 같은 사람이 10분 안에 같은 날짜로 다시 보낸 것은 한 번만 저장
@@ -299,7 +303,7 @@ function admin_(d) {
     }
     var blocks = ss.getSheetByName(SHEET_BLOCK).getDataRange().getValues().slice(1).map(function (r, i) {
       return { row: i + 2, id: r[0], from: r[1] ? d_(r[1]) : '', to: r[2] ? d_(r[2]) : '', why: r[3] }; }).filter(function (b) { return b.id; });
-    return { ok: true, items: out, blocks: blocks, who: au.who, role: au.role, now: Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm') };
+    return { ok: true, items: out, blocks: blocks, dogs: dogsAll_(), who: au.who, role: au.role, now: Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm') };
   }
   { // doPost가 이미 잠금을 잡고 있음
     if (d.admin === 'status') {
@@ -320,6 +324,13 @@ function admin_(d) {
     if (d.admin === 'block') {
       if (!d.id || !/^\d{4}-\d{2}-\d{2}$/.test(d.from)) return { ok: false, message: '객실과 날짜를 확인하세요.' };
       ss.getSheetByName(SHEET_BLOCK).appendRow([d.id, d.from, d.to || '', (String(d.why || '관리자 화면') + ' (' + au.who + ')').slice(0, 120)]);
+      return { ok: true };
+    }
+    if (d.admin === 'dog_set') {
+      var ds = ss.getSheetByName(SHEET_DOGS), dr = Number(d.row);
+      if (dr < 2 || String(ds.getRange(dr, 7).getValue()) !== String(d.fid)) return { ok: false, message: '새로고침 후 다시 해 주세요.' };
+      if (d.value === '삭제') { try { DriveApp.getFileById(d.fid).setTrashed(true); } catch (x) { } ds.deleteRow(dr); }
+      else ds.getRange(dr, 2).setValue(d.value === 'Y' ? 'Y' : 'N');
       return { ok: true };
     }
     if (d.admin === 'unblock') {
@@ -343,4 +354,51 @@ function notifyOwner_(d) {
   var vars = { '#{상품}': (d.type || '') + ' ' + (d.item || ''), '#{날짜}': d.checkin + (d.checkout ? ' ~ ' + d.checkout : '') + (d.time ? ' ' + d.time : ''),
     '#{이름}': d.name, '#{연락처}': d.phone, '#{인원}': ppl };
   nums.forEach(function (n) { solapiSend_(S, n, tid, vars); });
+}
+
+/* ===================== 이달의 오카 댕댕이 (사진 명예의 전당) ===================== */
+
+function dogFolder_() {
+  var props = PropertiesService.getScriptProperties(), id = props.getProperty('DOG_FOLDER');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) { } }
+  var f = DriveApp.createFolder('오카맨션 댕댕이 사진');
+  props.setProperty('DOG_FOLDER', f.getId());
+  return f;
+}
+
+function dogSubmit_(d) {
+  var cache = CacheService.getScriptCache(), n = Number(cache.get('dog_n') || 0);
+  if (n >= 30) return { ok: false, message: '지금은 사진이 많이 들어와서 잠시 후 다시 올려 주세요.' };
+  var dog = String(d.dog || '').trim().slice(0, 20), owner = String(d.owner || '').trim().slice(0, 20);
+  var m = String(d.image || '').match(/^data:image\/(jpeg|png|webp);base64,(.+)$/);
+  if (!dog || !owner || !m) return { ok: false, message: '사진, 강아지 이름, 보호자 이름을 확인해 주세요.' };
+  if (m[2].length > 4500000) return { ok: false, message: '사진이 너무 커요. 다른 사진으로 해 주세요.' };
+  var blob = Utilities.newBlob(Utilities.base64Decode(m[2]), 'image/' + m[1], 'dog-' + Date.now() + '.' + (m[1] === 'jpeg' ? 'jpg' : m[1]));
+  var file = dogFolder_().createFile(blob);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  book_().getSheetByName(SHEET_DOGS).appendRow([new Date(), 'N', dog, String(d.breed || '').slice(0, 20), String(d.msg || '').slice(0, 60), owner, file.getId()]);
+  cache.put('dog_n', String(n + 1), 3600);
+  try {
+    var to = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
+    if (to) MailApp.sendEmail(to, '[오카맨션] 댕댕이 사진이 올라왔어요 — ' + dog, '관리자 화면 > 댕댕이 탭에서 확인 후 승인해 주세요.\nhttps://okastay.kr/admin/');
+  } catch (e) { }
+  return { ok: true };
+}
+
+function dogImg_(id) { return 'https://lh3.googleusercontent.com/d/' + id + '=w800'; }
+
+function dogsAll_() {
+  var sh = book_().getSheetByName(SHEET_DOGS); if (!sh) return [];
+  return sh.getDataRange().getValues().slice(1).map(function (r, i) {
+    return { row: i + 2, at: r[0] instanceof Date ? Utilities.formatDate(r[0], 'Asia/Seoul', 'M/d HH:mm') : String(r[0]), ok: String(r[1]).toUpperCase(),
+      dog: r[2], breed: r[3], msg: r[4], owner: r[5], fid: r[6], img: dogImg_(r[6]) };
+  }).filter(function (x) { return x.fid; }).reverse();
+}
+
+function dogsPublic_() {
+  var sh = book_().getSheetByName(SHEET_DOGS); if (!sh) return [];
+  return sh.getDataRange().getValues().slice(1).filter(function (r) { return String(r[1]).toUpperCase() === 'Y' && r[6]; }).reverse().slice(0, 60).map(function (r) {
+    var o = String(r[5] || ''), when = r[0] instanceof Date ? Utilities.formatDate(r[0], 'Asia/Seoul', 'yyyy년 M월') : '';
+    return { dog: r[2], breed: r[3], msg: r[4], owner: (o.charAt(0) || '') + '**', month: when, img: dogImg_(r[6]) };
+  });
 }

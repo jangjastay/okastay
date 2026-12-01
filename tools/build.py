@@ -148,7 +148,7 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
       {f'<p>대표전화 <a href="tel:{e(S["phone"])}">{e(S["phone"])}</a></p>' if S["phone"] else ""}
     </div>
     <div class="foot-links">
-      <a href="{BASE}/rooms/">객실</a><a href="{BASE}/day/">당일 이용</a><a href="{BASE}/guide.html#refund">환불규정</a><a href="{BASE}/cheongju/">청주 펜션 찾기</a><a href="{BASE}/story/">여행 가이드</a>
+      <a href="{BASE}/rooms/">객실</a><a href="{BASE}/day/">당일 이용</a><a href="{BASE}/guide.html#refund">환불규정</a><a href="{BASE}/cheongju/">청주 펜션 찾기</a><a href="{BASE}/fun/">댕댕이 놀이터</a><a href="{BASE}/story/">여행 가이드</a>
       {f'<a href="{e(S["instagram"])}" target="_blank" rel="noopener">인스타그램</a>' if S["instagram"] else ""}
       {f'<a href="{e(S["youtube_channel"])}" target="_blank" rel="noopener">유튜브</a>' if S.get("youtube_channel") else ""}
     </div>
@@ -718,6 +718,11 @@ def build_index():
   <div class="breed-chips"><span>견종별 여행 가이드</span>{"".join(f'<a class="chip-link" href="{BASE}/dog/{x["slug"]}.html">{e(x["name"])}</a>' for x in BREEDS[:12])}<a class="chip-link more-chip" href="{BASE}/dog/">+{max(len(BREEDS) - 12, 0)}종 더보기</a></div>
 </div></section>
 
+<section class="sec tint"><div class="wrap">
+  <div class="h-head row"><div><p class="eyebrow dark">DOG PLAYGROUND</p><h2>댕댕이 놀이터</h2><p class="h-sub">보호자를 위한 무료 도구 — 나이 계산, 여행 타입 테스트, 오늘의 산책 지수</p></div><a class="more" href="{BASE}/fun/">전체 보기 ›</a></div>
+  <div class="home-fun">{"".join(f'<a class="fun-card" href="{BASE}/fun/{p}"><i>{ic}</i><b>{e(t)}</b><span>{e(d)}</span></a>' for p, ic, t, d in FUN_PAGES)}</div>
+</div></section>
+
 <section class="sec"><div class="wrap narrow about-oka">
   <div class="h-head"><p class="eyebrow dark">ABOUT</p><h2>청주 애견펜션 · 키즈펜션 오카맨션은 이런 곳이에요</h2></div>
   <p><b>오카맨션(오카멘션, OKA MANSION)</b>은 충청북도 청주시 상당구 미원면 운암옥화길, 옥화구곡과 옥화자연휴양림으로 이어지는 길에 있는 <a href="{BASE}/cheongju/cheongju-aegyeon-pension.html">애견동반 펜션</a>이에요. 12개 객실 모두 반려견과 함께 묵을 수 있고, 12kg 미만 소형견은 2마리까지 들어갈 수 있어요(1마리 20,000원). 대형견은 단독 루프탑 애견운동장이 딸린 <a href="{BASE}/rooms/301.html">301호</a>에서 사전 문의 후 묵을 수 있어요.</p>
@@ -1200,6 +1205,135 @@ def build_review_topics():
         layout(f"/reviews/{slug}.html", f"{h1.split(' — ')[0]} {len(items)}개 | {S['name']}", f"{h1.split(' — ')[0]}: {intro} 실제 후기 {len(items)}개.", body, jsonld=ld)
 
 
+# ---------- 댕댕이 놀이터 (재미·재방문 기능) ----------
+FUN = json.load(open(os.path.join(ROOT, "data", "fun.json"), encoding="utf-8"))
+FUN_PAGES = [
+    ("dog-age.html", "🎂", "강아지 나이 계산기", "우리 강아지, 사람 나이로 몇 살일까?"),
+    ("dog-type/", "🧪", "우리 개 여행 타입 테스트", "8문항으로 알아보는 여행 성향 · 결과 공유"),
+    ("today.html", "🌤️", "오늘의 댕댕 지수", "청주 미원 날씨로 보는 산책·물놀이·불멍 지수"),
+    ("breed-check.html", "🐕", "우리 개 입실 가능할까?", "견종·몸무게로 바로 확인하는 객실·요금"),
+    ("packing.html", "🎒", "강아지 여행 짐싸기 체크리스트", "체크하면 이 휴대폰에 저장돼요"),
+    ("hall-of-fame.html", "🏆", "이달의 오카 댕댕이", "다녀간 강아지 사진 명예의 전당"),
+]
+
+
+def fun_nav(cur=""):
+    return '<div class="fun-nav">' + "".join(
+        f'<a class="chip-link{" on" if p == cur else ""}" href="{BASE}/fun/{p}">{ic} {e(t)}</a>' for p, ic, t, _ in FUN_PAGES) + "</div>"
+
+
+def fun_data_tag(obj):
+    return '<script type="application/json" id="fun-data">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def build_fun():
+    cards = "".join(f'<a class="fun-card" href="{BASE}/fun/{p}"><i>{ic}</i><b>{e(t)}</b><span>{e(d)}</span></a>' for p, ic, t, d in FUN_PAGES)
+    body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">DOG PLAYGROUND</p><h1>댕댕이 놀이터 — 강아지 보호자를 위한 재미있는 도구</h1>
+<p>강아지 나이 계산, 여행 타입 테스트, 오늘의 산책 지수까지. 오카맨션이 보호자들을 위해 만든 무료 도구예요.</p></div></section>
+<section class="sec pt0"><div class="wrap"><div class="fun-grid">{cards}</div></div></section>"""
+    layout("/fun/", f"댕댕이 놀이터 — 강아지 나이 계산기·여행 타입 테스트 | {S['name']}",
+           "강아지 나이 계산기, 우리 개 여행 타입 테스트, 오늘의 댕댕 산책 지수, 견종별 펜션 입실 확인, 강아지 여행 준비물 체크리스트. 청주 애견펜션 오카맨션.", body)
+
+    # 1. 나이 계산기
+    rows = "".join(f"<tr><td>{i + 1}살</td><td>{FUN['age']['small'][i]}</td><td>{FUN['age']['medium'][i]}</td><td>{FUN['age']['large'][i]}</td></tr>" for i in range(16))
+    body = f"""<section class="page-head"><div class="wrap narrow"><p class="eyebrow dark">DOG AGE</p><h1>강아지 나이 계산기 — 사람 나이로 몇 살일까?</h1>
+<p>몸무게(크기)와 나이를 넣으면 사람 나이로 대략 바꿔 드려요. 강아지는 크기에 따라 나이 드는 속도가 달라요.</p>{fun_nav("dog-age.html")}</div></section>
+<section class="sec pt0"><div class="wrap narrow"><div class="fun-box" id="age-app">
+<label>강아지 몸무게<select id="age-size"><option value="small">소형견 (약 9kg 이하)</option><option value="medium">중형견 (약 10~22kg)</option><option value="large">대형견 (약 23kg 이상)</option></select></label>
+<div class="row2"><label>나이 (살)<input id="age-y" type="number" min="0" max="20" value="3" inputmode="numeric"></label><label>개월<input id="age-m" type="number" min="0" max="11" value="0" inputmode="numeric"></label></div>
+<div class="fun-result" id="age-out" aria-live="polite"></div></div>
+<h2>크기별 강아지 나이 환산표</h2>
+<div class="tbl-wrap"><table class="fun-table"><thead><tr><th>강아지 나이</th><th>소형견</th><th>중형견</th><th>대형견</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="note">널리 쓰이는 크기별 환산표를 바탕으로 한 대략적인 값이에요. 실제 건강 상태는 견종과 개체마다 달라요.</p>
+<h2>나이별 여행 팁</h2>
+<div class="faq"><details><summary>1살 이하 강아지도 여행 가도 되나요?</summary><p>예방접종을 마친 뒤 짧은 거리부터 시작하는 게 좋아요. 낯선 곳에서 쉽게 지치니 쉬는 시간을 자주 주세요.</p></details>
+<details><summary>노견(사람 나이 60살 이상)과 여행할 때는요?</summary><p>미끄러운 바닥과 계단을 조심하고, 평소 먹는 약과 익숙한 담요를 꼭 챙겨 주세요. 물놀이는 짧게, 체온 관리를 신경 써 주세요.</p></details></div>
+<p><a class="btn" href="{BASE}/fun/packing.html">여행 짐싸기 체크리스트 ›</a> <a class="btn ghost" href="{BASE}/cheongju/cheongju-aegyeon-pension.html">청주 애견펜션 오카맨션 ›</a></p></div></section>
+{fun_data_tag({"age": FUN["age"]})}"""
+    ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "강아지 나이 계산기", "applicationCategory": "UtilityApplication",
+           "operatingSystem": "Web", "url": f"{S['url']}/fun/dog-age.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}},
+          breadcrumb([("홈", "/"), ("댕댕이 놀이터", "/fun/"), ("강아지 나이 계산기", "/fun/dog-age.html")])]
+    layout("/fun/dog-age.html", "강아지 나이 계산기 — 사람 나이 환산표 (소형·중형·대형견) | 오카맨션",
+           "강아지 나이를 사람 나이로 바꿔 보는 계산기와 소형견·중형견·대형견 나이 환산표. 나이별 여행 팁까지.", body, jsonld=ld, scripts=("fun.js",))
+
+    # 2. 여행 타입 테스트 + 결과 페이지
+    tmap = {t["slug"]: t for t in FUN["types"]}
+    body = f"""<section class="page-head"><div class="wrap narrow"><p class="eyebrow dark">DOG TYPE TEST</p><h1>우리 개 여행 타입 테스트</h1>
+<p>8문항에 답하면 우리 강아지의 여행 성향과 잘 맞는 여행 방법을 알려 드려요. 결과는 친구에게 공유할 수 있어요.</p>{fun_nav("dog-type/")}</div></section>
+<section class="sec pt0"><div class="wrap narrow"><div class="fun-box" id="type-app"></div>
+<h2>6가지 여행 타입</h2><div class="type-list">{"".join(f'<a href="{BASE}/fun/dog-type/{t["slug"]}.html"><i>{t["emoji"]}</i><b>{e(t["name"])}</b><span>{e(t["short"])}</span></a>' for t in FUN["types"])}</div></div></section>
+{fun_data_tag({"questions": FUN["questions"], "types": {k: {"name": v["name"], "emoji": v["emoji"]} for k, v in tmap.items()}})}"""
+    layout("/fun/dog-type/", "우리 개 여행 타입 테스트 — 강아지 성격 테스트 | 오카맨션",
+           "8문항으로 알아보는 우리 강아지 여행 타입. 물놀이 천재형, 운동장 질주형, 침대 지킴이형 등 6가지 결과와 맞춤 여행 팁.", body, scripts=("fun.js",))
+    for t in FUN["types"]:
+        spots = "".join(f'<a class="sp-card" href="{BASE}{u}">{img(k, n + " - 청주 애견펜션 오카맨션", sizes="240px")}<b>{e(n)}</b></a>' for n, k, u in t["spots"])
+        tips = "".join(f"<li>{e(x)}</li>" for x in t["tips"])
+        others = "".join(f'<a class="chip-link" href="{BASE}/fun/dog-type/{o["slug"]}.html">{o["emoji"]} {e(o["name"])}</a>' for o in FUN["types"] if o["slug"] != t["slug"])
+        body = f"""<section class="page-head"><div class="wrap narrow center"><p class="eyebrow dark">우리 개 여행 타입</p><div class="type-emoji">{t["emoji"]}</div><h1>{e(t["name"])}</h1>
+<p class="lp-intro">{e(t["short"])}</p></div></section>
+<section class="sec pt0"><div class="wrap narrow"><p>{e(t["desc"])}</p>
+<h2>{e(t["name"])} 강아지 여행 팁</h2><ul class="dots">{tips}</ul>
+<h2>오카맨션에서 {e(t["name"])}에게 맞는 곳</h2><div class="lp-grid">{spots}</div>
+<div class="share-bar"><button class="btn" data-share="{e(t["name"])} — 우리 개 여행 타입 테스트">결과 공유하기</button><a class="btn ghost" href="{BASE}/fun/dog-type/">나도 테스트하기</a></div>
+<h2>다른 타입 보기</h2><div class="breed-chips">{others}</div>
+<p><a href="{BASE}{t["story"]}">관련 글 읽기 ›</a> · <a href="{BASE}/reserve.html">오카맨션 예약 문의 ›</a></p></div></section>"""
+        layout(f"/fun/dog-type/{t['slug']}.html", f"{t['name']} — 우리 개 여행 타입 테스트 결과 | 오카맨션",
+               f"우리 개 여행 타입 테스트 결과: {t['name']}. {t['short']}. 맞춤 여행 팁과 추천 공간.", body,
+               og_img=t["spots"][0][1], scripts=("fun.js",))
+
+    # 3. 오늘의 댕댕 지수
+    body = f"""<section class="page-head"><div class="wrap narrow"><p class="eyebrow dark">TODAY</p><h1>오늘의 댕댕 지수 — 청주 미원 산책·물놀이·불멍</h1>
+<p>오카맨션이 있는 청주 미원면 날씨로 오늘 강아지와 무엇을 하기 좋은지 알려 드려요. 매일 바뀌어요.</p>{fun_nav("today.html")}</div></section>
+<section class="sec pt0"><div class="wrap narrow"><div class="fun-box" id="today-app" data-lat="{S['lat']}" data-lng="{S['lng']}"><p class="note">날씨를 불러오는 중…</p></div>
+<p class="note">날씨 정보: Open-Meteo (open-meteo.com). 지수는 기온·비·바람으로 계산한 참고값이에요. 수영장은 여름 시즌에 운영하니 운영 기간은 문의해 주세요.</p>
+<h2>지수 보는 법</h2><ul class="dots"><li><b>산책 지수</b> — 기온이 너무 덥거나 춥지 않고, 비·바람이 적을수록 높아요. 한여름 뜨거운 바닥은 발바닥 화상을 조심하세요.</li>
+<li><b>물놀이 지수</b> — 기온이 높고 맑을수록 높아요.</li><li><b>불멍 지수</b> — 선선하고 바람이 약하며 비가 없는 저녁일수록 높아요.</li></ul>
+<p><a class="btn" href="{BASE}/cheongju/cheongju-dog-playground.html">애견운동장 보기 ›</a> <a class="btn ghost" href="{BASE}/cheongju/cheongju-winter-fire.html">불멍 보기 ›</a></p></div></section>"""
+    layout("/fun/today.html", "오늘의 댕댕 지수 — 청주 강아지 산책 날씨·물놀이·불멍 지수 | 오카맨션",
+           "청주 미원 오늘 날씨로 보는 강아지 산책 지수, 물놀이 지수, 불멍 지수. 3일 예보까지 매일 업데이트.", body, scripts=("fun.js",))
+
+    # 4. 입실 확인
+    bl = [{"n": b["name"], "kg": b["kg"], "slug": b["slug"]} for b in BREEDS]
+    body = f"""<section class="page-head"><div class="wrap narrow"><p class="eyebrow dark">CHECK</p><h1>우리 개 오카맨션 입실 가능할까? — 견종·몸무게로 확인</h1>
+<p>견종이나 몸무게, 마릿수를 고르면 묵을 수 있는 객실과 반려견 요금을 바로 알려 드려요.</p>{fun_nav("breed-check.html")}</div></section>
+<section class="sec pt0"><div class="wrap narrow"><div class="fun-box" id="check-app">
+<label>견종 (선택)<select id="ck-breed"><option value="">직접 몸무게 입력</option>{"".join(f'<option value="{e(b["slug"])}">{e(b["name"])}</option>' for b in BREEDS)}</select></label>
+<div class="row2"><label>몸무게 (kg)<input id="ck-kg" type="number" min="0.5" max="90" step="0.5" value="5" inputmode="decimal"></label><label>마릿수<input id="ck-n" type="number" min="1" max="5" value="1" inputmode="numeric"></label></div>
+<div class="fun-result" id="ck-out" aria-live="polite"></div></div>
+<h2>반려견 입실 기준</h2><ul class="dots"><li>{e(POL['pet_rule'])}</li><li>{e(POL['large_dog_rule'])}</li></ul>
+<p class="note">견종 평균 몸무게는 참고값이에요. 실제 우리 강아지 몸무게 기준으로 안내드려요.</p></div></section>
+{fun_data_tag({"breeds": bl, "pet_fee": POL["pet_fee"], "large_fee": POL["large_dog_fee"]})}"""
+    layout("/fun/breed-check.html", "견종별 애견펜션 입실 확인 — 소형견·대형견 가능 객실 | 오카맨션",
+           "견종·몸무게·마릿수로 오카맨션 입실 가능 여부와 반려견 요금 확인. 12kg 미만 소형견 2마리 전 객실, 대형견 301호.", body, scripts=("fun.js",))
+
+    # 5. 짐싸기 체크리스트
+    groups = "".join(f'<fieldset class="pk-group"><legend>{e(g)}</legend>' + "".join(
+        f'<label class="pk-item"><input type="checkbox" data-pk="{gi}-{ii}"><span>{e(it)}</span></label>' for ii, it in enumerate(items)) + "</fieldset>"
+        for gi, (g, items) in enumerate(FUN["packing"]))
+    body = f"""<section class="page-head"><div class="wrap narrow"><p class="eyebrow dark">PACKING</p><h1>강아지 여행 준비물 체크리스트 — 1박 2일 짐싸기</h1>
+<p>체크한 항목은 이 휴대폰(브라우저)에 저장돼요. 여행 전날 다시 열어 빠진 것만 확인하세요.</p>{fun_nav("packing.html")}</div></section>
+<section class="sec pt0"><div class="wrap narrow"><div class="fun-box" id="pack-app"><div class="pk-bar"><i id="pk-fill"></i></div><p id="pk-count" class="note"></p>{groups}
+<div class="share-bar"><button class="btn ghost" id="pk-reset" type="button">모두 지우기</button><button class="btn ghost" type="button" onclick="window.print()">인쇄하기</button></div></div>
+<p>오카맨션에는 반려견 구명조끼 대여와 반려견 어메니티가 있어요. <a href="{BASE}/story/dog-travel-checklist.html">준비물 자세히 읽기 ›</a></p></div></section>"""
+    layout("/fun/packing.html", "강아지 여행 준비물 체크리스트 — 애견펜션 1박2일 짐싸기 | 오카맨션",
+           "강아지와 1박 2일 여행 준비물 체크리스트. 사료·리드줄·배변봉투·담요·구명조끼까지 체크하면 저장돼요.", body, scripts=("fun.js",))
+
+    # 6. 명예의 전당
+    body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">HALL OF FAME</p><h1>이달의 오카 댕댕이 — 오카맨션에 다녀간 강아지들</h1>
+<p>오카맨션에서 찍은 우리 강아지 사진을 올려 주세요. 확인 후 명예의 전당에 올려 드려요.</p>{fun_nav("hall-of-fame.html")}</div></section>
+<section class="sec pt0"><div class="wrap"><div id="hof-list" class="hof-grid"><p class="note">불러오는 중…</p></div></div></section>
+<section class="sec tint"><div class="wrap narrow"><h2>우리 강아지 사진 올리기</h2>
+<form class="fun-box" id="hof-form">
+<label>사진 (오카맨션에서 찍은 강아지 사진)<input type="file" id="hof-file" accept="image/*" required></label>
+<div class="row2"><label>강아지 이름<input id="hof-dog" maxlength="20" required></label><label>견종<input id="hof-breed" maxlength="20" placeholder="예: 말티즈"></label></div>
+<label>한마디 (선택)<input id="hof-msg" maxlength="60" placeholder="예: 운동장에서 제일 신났어요"></label>
+<label>보호자 이름 (사이트에는 가려서 표시)<input id="hof-owner" maxlength="20" required></label>
+<label class="pk-item"><input type="checkbox" id="hof-ok" required><span>사람 얼굴이 나오지 않은 강아지 사진이며, 오카맨션 홈페이지·SNS에 게시하는 데 동의합니다.</span></label>
+<button class="btn lg block" id="hof-send" type="submit">사진 보내기</button><p class="note" id="hof-msgout" aria-live="polite"></p></form></div></section>"""
+    layout("/fun/hall-of-fame.html", "이달의 오카 댕댕이 — 오카맨션 방문 강아지 명예의 전당 | 오카맨션",
+           "청주 애견펜션 오카맨션에 다녀간 강아지들의 사진 명예의 전당. 우리 강아지 사진을 올려 주세요.", body, scripts=("fun.js",))
+
+
 def build_misc():
     body = f"""<section class="page-head"><div class="wrap narrow center"><h1>페이지를 찾을 수 없어요</h1>
 <p>주소가 바뀌었거나 없는 페이지입니다.</p><div class="btn-row center"><a class="btn" href="{BASE}/">처음으로</a><a class="btn ghost" href="{BASE}/reserve.html">예약 신청</a></div></div></section>"""
@@ -1248,5 +1382,5 @@ def build_misc():
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "assets/js"), exist_ok=True)
-    build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_misc()
+    build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_misc()
     print(f"{len(PAGES)} pages built")
