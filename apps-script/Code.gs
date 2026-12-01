@@ -402,3 +402,21 @@ function dogsPublic_() {
     return { dog: r[2], breed: r[3], msg: r[4], owner: (o.charAt(0) || '') + '**', month: when, img: dogImg_(r[6]) };
   });
 }
+
+/** 솔라피 알림톡 심사 통과 후 채널·템플릿 ID를 설정 탭에 채워 넣음 (항목 이름으로 찾아서 빈칸만 채움) */
+function kakaoIds() {
+  var ids = {
+    '카카오 채널 ID(pfId)': 'KA01PF261120123013082G5anpRx7avR',
+    '템플릿ID_신청': 'KA01TP2611201231459043iSCb2gxHC7',
+    '템플릿ID_입금대기': 'KA01TP261120123255272nGr2x6V7OnF',
+    '템플릿ID_확정': 'KA01TP261120123338642xbrPZAl7QVy',
+    '템플릿ID_취소': 'KA01TP2611201234186624C951WQLKJf',
+    '템플릿ID_사장님알림': 'KA01TP261120130409778OnP0o1dj5Tp'
+  };
+  var sh = book_().getSheetByName(SHEET_SET), v = sh.getDataRange().getValues(), done = [];
+  for (var i = 1; i < v.length; i++) {
+    var k = String(v[i][0]).trim();
+    if (ids[k] && !String(v[i][1]).trim()) { sh.getRange(i + 1, 2).setValue(ids[k]); done.push(k); }
+  }
+  Logger.log('채움: ' + done.join(', '));
+}
