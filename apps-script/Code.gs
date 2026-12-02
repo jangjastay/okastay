@@ -101,6 +101,7 @@ function doGet(e) {
   var a = (e && e.parameter.action) || 'avail';
   if (a === 'ical') return icalOut_(e.parameter.room);
   if (a === 'dogs') return json_({ dogs: dogsPublic_() });
+  if (a === 'igmedia') return json_(igMedia_());
   return json_(blocked_());
 }
 
@@ -595,4 +596,24 @@ function stats_(d) {
     if (x[0] instanceof Date) { var dd = Utilities.formatDate(x[0], 'Asia/Seoul', 'yyyy-MM-dd'); if (dd >= since) reqs.push(dd); }
   });
   return { ok: true, since: since, visits: out, igPosts: igN, requests: reqs };
+}
+
+
+/** 인스타 게시물 전체 목록 (공개 게시물만) — GitHub Action이 받아 홈페이지 사진·영상으로 저장 */
+function igMedia_() {
+  var c = CacheService.getScriptCache(), hit = c.get('igmedia');
+  if (hit) return JSON.parse(hit);
+  var S = settings_(), tok = String(S['인스타 토큰'] || '').trim(), uid = String(S['인스타 계정ID'] || '').trim() || IG_USER_DEFAULT;
+  if (!tok) return { ok: false, message: 'no token' };
+  var f = 'id,media_type,media_url,thumbnail_url,permalink,caption,timestamp,children{id,media_type,media_url,thumbnail_url}';
+  var url = IG_API + uid + '/media?fields=' + encodeURIComponent(f) + '&limit=50&access_token=' + encodeURIComponent(tok), out = [], guard = 0;
+  while (url && guard++ < 40) {
+    var j = JSON.parse(UrlFetchApp.fetch(url, { muteHttpExceptions: true }).getContentText());
+    if (j.error) return { ok: false, message: j.error.message };
+    (j.data || []).forEach(function (m) { out.push(m); });
+    url = j.paging && j.paging.next;
+  }
+  var res = { ok: true, count: out.length, media: out };
+  try { c.put('igmedia', JSON.stringify(res), 1800); } catch (x) { }
+  return res;
 }

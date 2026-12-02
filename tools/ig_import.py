@@ -1,0 +1,61 @@
+"""인스타그램(@stay_oka) 게시물의 사진·영상 썸네일을 홈페이지 저장소로 가져온다 (GitHub Action에서 실행).
+- Apps Script ?action=igmedia 에서 목록을 받아, 새 게시물만 내려받음
+- 사진: assets/img/ig/<id>.jpg (1600px) + -s.jpg (720px)
+- 영상: 썸네일만 저장하고 게시물 주소로 영상 재생(인스타 임베드)
+- data/instagram.json 에 목록 저장. 이미 있는 파일은 덮어쓰지 않음(모자이크본 보존)
+"""
+import json, os, re, io, urllib.request
+from PIL import Image, ImageOps
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+cfg = open(os.path.join(ROOT, "assets", "js", "config.js"), encoding="utf-8").read()
+api = re.search(r'"appsScriptUrl":\s*"([^"]+)"', cfg).group(1)
+data = json.load(urllib.request.urlopen(api + "?action=igmedia", timeout=120))
+if not data.get("ok"):
+    raise SystemExit("igmedia failed: " + str(data.get("message")))
+out_dir = os.path.join(ROOT, "assets", "img", "ig")
+os.makedirs(out_dir, exist_ok=True)
+dbp = os.path.join(ROOT, "data", "instagram.json")
+db = json.load(open(dbp, encoding="utf-8")) if os.path.exists(dbp) else {"posts": []}
+have = {p["id"]: p for p in db["posts"]}
+
+
+def save(mid, url):
+    key = f"ig/{mid}"
+    fp = os.path.join(out_dir, f"{mid}.jpg")
+    if os.path.exists(fp):
+        return key
+    try:
+        raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read()
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
+    except Exception as e:
+        print("skip", mid, e); return None
+    if im.width > 1600:
+        im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+    im.save(fp, quality=82, optimize=True, progressive=True)
+    s = im.resize((720, round(im.height * 720 / im.width)), Image.LANCZOS) if im.width > 720 else im
+    s.save(os.path.join(out_dir, f"{mid}-s.jpg"), quality=78, optimize=True, progressive=True)
+    return key
+
+
+new = 0
+for m in data["media"]:
+    if m["id"] in have and have[m["id"]].get("items"):
+        continue
+    items = []
+    kids = (m.get("children") or {}).get("data") or [m]
+    for c in kids:
+        t = c.get("media_type")
+        u = c.get("thumbnail_url") if t == "VIDEO" else c.get("media_url")
+        if not u:
+            continue
+        k = save(c["id"], u)
+        if k:
+            items.append({"key": k, "video": t == "VIDEO"})
+    have[m["id"]] = {"id": m["id"], "type": m.get("media_type"), "permalink": m.get("permalink"), "caption": (m.get("caption") or "")[:2000],
+                     "date": (m.get("timestamp") or "")[:10], "items": items}
+    new += 1
+db["posts"] = sorted(have.values(), key=lambda p: p["date"], reverse=True)
+db["updated"] = max([p["date"] for p in db["posts"]] or [""])
+json.dump(db, open(dbp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("posts", len(db["posts"]), "new", new)

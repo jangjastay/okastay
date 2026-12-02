@@ -1,0 +1,24 @@
+name: Instagram media import
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 18 * * *"   # 매일 03:17 KST
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow==10.4.0
+      - name: Download new Instagram photos/videos
+        run: python3 tools/ig_import.py
+      - name: Commit
+        run: |
+          git config user.name jangjastay
+          git config user.email jangjastay@users.noreply.github.com
+          git add -A assets/img/ig data/instagram.json
+          git diff --cached --quiet && exit 0
+          git commit -m "인스타그램 사진·영상 가져오기"
+          git pull --rebase origin main
+          git push origin HEAD:main
