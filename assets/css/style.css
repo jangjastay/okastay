@@ -294,7 +294,7 @@ p{margin:0 0 1em}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:28px}.rules h3{font-size:1rem;margin-top:10px}
 .bk-bar{display:none}
 @media(max-width:900px){
-  .room-grid{grid-template-columns:1fr;gap:0}
+  .room-grid{grid-template-columns:minmax(0,1fr);gap:0}
   .room-side{position:static;margin-top:10px}
   .rules{grid-template-columns:1fr}
 }
@@ -641,3 +641,8 @@ p{margin:0 0 1em}
 .nr-ph a{flex:0 0 auto}.nr-ph img{height:180px;width:auto;max-width:none;border-radius:8px;display:block;object-fit:cover;aspect-ratio:auto}
 .nr-tx{white-space:pre-line;margin:0;line-height:1.7;font-size:15px}
 @media(max-width:720px){.nr-ph img{height:150px}.nr{padding:14px}}
+/* 모바일 가로 넘침 방지 */
+.room-grid>*,.grid>*,.cards>*,[class*="-grid"]>*{min-width:0}
+html,body{max-width:100%;overflow-x:clip}
+img{max-width:100%}
+.nr-ph img{max-width:none}
