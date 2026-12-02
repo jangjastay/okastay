@@ -562,3 +562,4 @@ p{margin:0 0 1em}
 .top-call,.top .btn{white-space:nowrap;flex:0 0 auto}
 @media(max-width:760px){.nav a,.nav-dd summary{font-size:.8rem;padding:6px 3px;letter-spacing:-.02em}}
 @media(max-width:380px){.nav a,.nav-dd summary{font-size:.74rem;padding:6px 2px}}
+@media(min-width:761px) and (max-width:960px){.top-call span{display:none}}
