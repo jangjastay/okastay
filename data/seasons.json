@@ -1,0 +1,14 @@
+{
+ "_설명": "사계절 오카. override에 spring/summer/autumn/winter 중 하나를 넣으면 날짜와 상관없이 그 계절로 표시. picks는 data/site.json day_products slug(운영 확정 상품만).",
+ "override": null,
+ "seasons": [
+  {"key": "spring", "name": "봄", "months": [3,4,5], "title": "숲으로 떠나는 봄소풍", "sub": "벚꽃과 유채꽃 피는 미원·옥화에서 피크닉하고, 아이는 자연에서 놀고, 강아지는 잔디에서 뛰어요.",
+   "photo": "g/miwon-okhwa-scenery-03", "bg": "#E6EDDD", "accent": "#64804D", "picks": ["deck", "kids", "bbq", "cafe"]},
+  {"key": "summer", "name": "여름", "months": [6,7,8], "title": "숲에서 만나는 시원한 하루", "sub": "대형 야외수영장과 키즈 물놀이장, 그늘 아래 데크에서 하루 종일 놀다 저녁엔 바베큐.",
+   "photo": "site/okamansion-aerial-pool", "bg": "#E0EFF1", "accent": "#31758A", "picks": ["pool", "kids", "deck", "bbq"]},
+  {"key": "autumn", "name": "가을", "months": [9,10,11], "title": "노을과 불멍이 있는 여행", "sub": "단풍 든 옥화 계곡을 걷고, 해 질 녘 바베큐 뒤에 장작불 앞에 둘러앉는 하루.",
+   "photo": "g/miwon-okhwa-scenery-04", "bg": "#F2E4D5", "accent": "#95603B", "picks": ["fire", "bbq", "deck", "warm-pool"]},
+  {"key": "winter", "name": "겨울", "months": [12,1,2], "title": "밖은 겨울, 오카는 따뜻.", "sub": "따뜻한 온수풀에서 놀고, 날씨 걱정 없는 실내 바베큐장에서 먹고, 불멍으로 마무리해요.",
+   "photo": "g/cheongju-warm-pool-04", "bg": "#ECE9E2", "accent": "#80583C", "picks": ["warm-pool", "bbq", "fire", "cafe"]}
+ ]
+}

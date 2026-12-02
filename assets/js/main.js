@@ -183,3 +183,36 @@
     fetch(C.appsScriptUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, keepalive: true }).catch(function () { localStorage.removeItem('oka_hit_day'); });
   } catch (e) { }
 })();
+
+/* OKA FOREST: 내 여행 찾기 필터 + 사계절 탭 */
+(function () {
+  var fd = document.querySelector('.finder');
+  if (fd) {
+    var who = '', len = 'short';
+    try { var sp = new URLSearchParams(location.search); if (sp.get('who')) who = sp.get('who'); if (sp.get('len')) len = sp.get('len'); } catch (e) { }
+    var apply = function () {
+      var n = 0;
+      [].forEach.call(fd.querySelectorAll('.pk'), function (c) {
+        var ok = c.dataset.len === len && (!who || (' ' + c.dataset.who + ' ').indexOf(' ' + who + ' ') >= 0);
+        c.hidden = !ok; if (ok) n++;
+      });
+      [].forEach.call(fd.querySelectorAll('[data-who]'), function (b) { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', b.dataset.who === who ? 'true' : 'false'); });
+      [].forEach.call(fd.querySelectorAll('button[data-len]'), function (b) { b.setAttribute('aria-pressed', b.dataset.len === len ? 'true' : 'false'); });
+      var em = fd.querySelector('.fd-empty'); if (em) em.hidden = n > 0;
+    };
+    fd.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b || !fd.contains(b)) return;
+      if (b.dataset.who !== undefined && b.tagName === 'BUTTON' && b.closest('.fd-row')) { if ('who' in b.dataset) who = b.dataset.who; }
+      if (b.dataset.len) len = b.dataset.len;
+      apply();
+    });
+    apply();
+  }
+  [].forEach.call(document.querySelectorAll('.seasons'), function (sec) {
+    var show = function (k) {
+      [].forEach.call(sec.querySelectorAll('.ss-tabs button'), function (b) { b.setAttribute('aria-selected', b.dataset.s === k ? 'true' : 'false'); });
+      [].forEach.call(sec.querySelectorAll('.ss-p'), function (p) { p.hidden = p.dataset.s !== k; });
+    };
+    sec.addEventListener('click', function (ev) { var b = ev.target.closest('.ss-tabs button'); if (b) show(b.dataset.s); });
+  });
+})();
