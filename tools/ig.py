@@ -171,8 +171,12 @@ for q in queue:  # 직전 게시물들과 대표 사진이 겹치지 않게 순�
     if fresh:
         q["images"] = [fresh[0]] + [u for u in q["images"] if u != fresh[0]]
     used.add(q["images"][0])
+REG = [c for c in json.load(open(os.path.join(ROOT, "data", "regions.json"), encoding="utf-8"))["cities"] if c.get("live")]
 for i, q in enumerate(queue):
     q["n"] = i
+    if REG:  # 지역 해시태그를 돌아가며 붙여 세종·대전·천안 등 근교 검색에도 노출
+        c = REG[i % len(REG)]["name"].split("·")[0]
+        q["caption"] += f" #{c}근교여행 #{c}아이랑 #{c}애견동반"
     assert len(q["caption"]) < 2200, q["id"]
 os.makedirs(os.path.join(ROOT, "ig"), exist_ok=True)
 json.dump({"note": "인스타 자동 게시 대기열 — Apps Script igPost()가 하루 1개씩 순서대로 올림", "count": len(queue), "posts": queue},

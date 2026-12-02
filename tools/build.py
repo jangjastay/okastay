@@ -60,6 +60,7 @@ def people_text(r):
     return "인원 확인 후 안내"
 
 
+REGIONS = json.load(open(os.path.join(ROOT, "data", "regions.json"), encoding="utf-8"))["cities"]
 NAV = [("당일여행", "/day/"), ("객실·숙박", "/rooms/"), ("캠핑예약", "/camp/"), ("단체예약", "/group/"), ("이용안내", "/guide.html"), ("둘러보기", "/space/"), ("후기", "/reviews.html"), ("소식", "/news/")]
 
 
@@ -170,7 +171,7 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
       {f'<p>대표전화 <a href="tel:{e(S["phone"])}">{e(S["phone"])}</a></p>' if S["phone"] else ""}
     </div>
     <div class="foot-links">
-      <a href="{BASE}/day/">당일여행</a><a href="{BASE}/rooms/">객실·숙박</a><a href="{BASE}/camp/">캠핑예약</a><a href="{BASE}/group/">단체예약</a><a href="{BASE}/guide.html#refund">환불규정</a><a href="{BASE}/cheongju/">청주 펜션 찾기</a><a href="{BASE}/fun/">댕댕이 놀이터</a><a href="{BASE}/news/">소식</a><a href="{BASE}/story/">여행 가이드</a>
+      <a href="{BASE}/day/">당일여행</a><a href="{BASE}/rooms/">객실·숙박</a><a href="{BASE}/camp/">캠핑예약</a><a href="{BASE}/group/">단체예약</a><a href="{BASE}/guide.html#refund">환불규정</a><a href="{BASE}/cheongju/">청주 펜션 찾기</a><a href="{BASE}/from/">지역별 오시는 길</a><a href="{BASE}/fun/">댕댕이 놀이터</a><a href="{BASE}/news/">소식</a><a href="{BASE}/story/">여행 가이드</a>
       {f'<a href="{e(S["instagram"])}" target="_blank" rel="noopener">인스타그램</a>' if S["instagram"] else ""}
       {f'<a href="{e(S["youtube_channel"])}" target="_blank" rel="noopener">유튜브</a>' if S.get("youtube_channel") else ""}
     </div>
@@ -202,7 +203,7 @@ def mobile_menu(path):
         return ' aria-current="page"' if (h == "/" and path == "/") or (h != "/" and path.startswith(h)) else ""
     core = [("☀️", "당일여행", "/day/"), ("🛏️", "객실·숙박", "/rooms/"), ("⛺", "캠핑예약", "/camp/"), ("👨‍👩‍👧‍👦", "단체예약", "/group/")]
     main = [("🏠", "홈", "/"), ("📋", "이용안내", "/guide.html"), ("📸", "둘러보기", "/space/"), ("⭐", "사진·후기", "/reviews.html"),
-            ("📰", "소식", "/news/"), ("📖", "여행 가이드", "/story/"), ("🗺️", "청주 펜션 찾기", "/cheongju/"), ("🖼️", "사진 갤러리", "/gallery.html")]
+            ("📰", "소식", "/news/"), ("📖", "여행 가이드", "/story/"), ("🗺️", "청주 펜션 찾기", "/cheongju/"), ("🚗", "지역별 오시는 길", "/from/"), ("🖼️", "사진 갤러리", "/gallery.html")]
     core_html = "".join(f'<a href="{BASE}{h}"{cur(h)}><i>{ic}</i>{t}</a>' for ic, t, h in core)
     items = "".join(f'<a href="{BASE}{h}"{cur(h)}><i>{ic}</i>{t}</a>' for ic, t, h in main)
     fun = "".join(f'<a href="{BASE}/fun/{p}"><i>{ic}</i>{e(t)}</a>' for p, ic, t, _ in FUN_PAGES)
@@ -827,6 +828,7 @@ def build_index():
     <p class="eyebrow dark">LOCATION</p><h2>오시는 길</h2>
     <p class="addr">{e(S['address'])}</p>
     <p>옥화자연휴양림과 같은 운암옥화길 · 옥화구곡 · 청석굴 인근</p>
+    <p class="from-links">{"".join(f'<a class="chip-link" href="{BASE}/from/{c["slug"]}.html">{e(c["name"])}에서</a>' for c in REGIONS if c.get("live"))}<a class="chip-link" href="{BASE}/from/">지역별 오시는 길 ›</a></p>
     <div class="btn-row">
       <a class="btn ghost" href="https://map.naver.com/p/search/{e(S['address'])}" target="_blank" rel="noopener">네이버 지도</a>
       <a class="btn ghost" href="https://map.kakao.com/?q={e(S['address'])}" target="_blank" rel="noopener">카카오맵</a>
@@ -1621,8 +1623,74 @@ def build_group():
            body, og_img="site/okamansion-aerial-pool", jsonld=[breadcrumb([("홈", "/"), ("단체예약", "/group/")])])
 
 
+# ---------- 지역별 오시는 길 (가까운 도시부터 점점 넓혀감) ----------
+
+
+def _km(a, b, c, d):
+    import math
+    r = math.radians
+    h = math.sin(r(c - a) / 2) ** 2 + math.cos(r(a)) * math.cos(r(c)) * math.sin(r(d - b) / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(h))
+
+
+def build_regions():
+    live = [c for c in REGIONS if c.get("live")]
+    for c in REGIONS:
+        c["km"] = int(round(_km(S["lat"], S["lng"], c["lat"], c["lng"]) / 5.0) * 5) or 5
+    live.sort(key=lambda c: c["km"])
+    near = [n["name"] for n in D["nearby"]][:3]
+    rv = [r for r in NAVER_RV if r["photos"] and len(r["text"]) > 80]
+    lmap = {l["slug"]: l for l in LANDINGS}
+    for i, c in enumerate(live):
+        nm, km = c["name"], c["km"]
+        if km <= 45:
+            tier, plan = "당일치기", [("오후", "도착해서 키즈 놀이시설·수영장(시즌 운영)이나 애견운동장에서 놀기"), ("저녁", "바베큐로 저녁 먹고 불멍"), ("밤", f"돌아가거나, 하룻밤 자고 다음 날 {POL['checkout']} 퇴실 전까지 한 번 더 놀기")]
+            lead = f"{nm}에서 직선거리 약 {km}km라 당일치기로도 여유 있게 다녀갈 수 있어요."
+        elif km <= 90:
+            tier, plan = "1박2일", [("1일차 오후", f"{POL['checkin']} 입실 후 수영장·키즈시설(시즌 운영) 또는 애견운동장"), ("1일차 저녁", "실내·야외 바베큐, 불멍"), ("2일차 오전", f"아침 산책 후 {POL['checkout']} 퇴실, 근처 " + "·".join(near[:2]) + " 들르기")]
+            lead = f"{nm}에서 직선거리 약 {km}km예요. 당일도 가능하지만 아이·강아지와 함께라면 1박2일이 편해요."
+        else:
+            tier, plan = "1박2일", [("1일차", f"점심 무렵 출발 → {POL['checkin']} 입실 → 저녁 바베큐·불멍"), ("2일차 오전", f"수영장·키즈시설(시즌 운영)이나 애견운동장에서 놀고 {POL['checkout']} 퇴실"), ("돌아가는 길", "근처 " + "·".join(near[:3]) + " 들르기")]
+            lead = f"{nm}에서 직선거리 약 {km}km라 주말 1박2일 여행으로 오시는 거리예요."
+        plan_html = "".join(f"<li><b>{e(t)}</b> — {e(x)}</li>" for t, x in plan)
+        pick = [rv[(i * 7 + k * 13) % len(rv)] for k in range(3)] if rv else []
+        rvh = "".join(naver_card(r) for r in pick)
+        rel = [l for l in LANDINGS if c["slug"].split("-")[0] in l["slug"]]
+        rel_html = "".join(f'<a class="chip-link" href="{BASE}/cheongju/{l["slug"]}.html">{e(l["kw"])}</a>' for l in rel)
+        others = "".join(f'<a class="chip-link" href="{BASE}/from/{o["slug"]}.html">{e(o["name"])}에서</a>' for o in live if o is not c)
+        faq = [(f"{nm}에서 오카맨션까지 얼마나 걸려요?", f"직선거리로 약 {km}km예요. 실제 이동 시간은 출발 위치와 교통 상황에 따라 달라서, 내비게이션에 '오카맨션' 또는 '{S['address']}'를 넣어 확인해 주세요."),
+               (f"{nm}에서 당일치기로 가도 될까요?", "당일 이용 상품(키즈 놀이시설, 수영장, 바베큐, 불멍, 데크존)만 따로 예약할 수 있어요. " + ("거리가 가까워 당일치기로 많이 와요." if km <= 45 else "거리를 생각하면 1박2일로 오시면 더 여유로워요.")),
+               ("강아지도 같이 갈 수 있나요?", POL["pet_rule"] + ". " + POL["large_dog_rule"] + "."),
+               ("예약은 어떻게 하나요?", "홈페이지 예약 신청이나 카카오톡 채널, 전화로 하실 수 있어요. 빈 날짜 확인 후 안내드려요.")]
+        faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)
+        body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">FROM {e(c['slug'].upper())}</p><h1>{e(nm)}에서 오카맨션 — 아이·강아지와 {tier} 가족여행</h1>
+<p class="lp-intro">{e(c['hook'])} {e(lead)}</p>
+<div class="hero-cta"><a class="btn lg" href="{BASE}/reserve.html">예약 신청</a><a class="btn lg ghost" href="{e(S['kakao_channel'])}" target="_blank" rel="noopener">카카오톡 문의</a></div></div></section>
+{core4(title=False)}
+<section class="sec pt0"><div class="wrap narrow"><h2>{e(nm)}에서 오는 가족을 위한 {tier} 추천 일정</h2><ol class="g-steps">{plan_html}</ol>
+<p class="note">위치: {e(S['address'])} · 직선거리 약 {km}km (실제 이동 시간은 출발지·교통에 따라 달라요) · <a href="https://map.naver.com/p/search/{e(S['name'])}" target="_blank" rel="noopener">네이버 지도</a></p></div></section>
+{f'<section class="sec tint"><div class="wrap narrow"><h2>다녀간 가족들의 실제 후기</h2><div class="nr-list">{rvh}</div><p class="center"><a class="btn ghost" href="{BASE}/reviews.html">후기 전체 보기 ›</a></p></div></section>' if rvh else ''}
+<section class="sec"><div class="wrap narrow"><h2>자주 묻는 질문</h2><div class="faq">{faq_html}</div>
+{f'<h2>{e(nm)} 근교로 찾으신다면</h2><div class="breed-chips">{rel_html}</div>' if rel_html else ''}
+<h2>다른 지역에서 오시나요?</h2><div class="breed-chips">{others}<a class="chip-link" href="{BASE}/from/">전체 지역 보기</a></div></div></section>"""
+        ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": f"{nm}에서 오카맨션 가는 길", "url": f"{S['url']}/from/{c['slug']}.html",
+               "about": {"@type": "LodgingBusiness", "name": S["name"], "url": S["url"]}, "dateModified": TODAY},
+              {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+              breadcrumb([("홈", "/"), ("지역별 오시는 길", "/from/"), (nm, f"/from/{c['slug']}.html")])]
+        layout(f"/from/{c['slug']}.html", f"{nm}에서 가까운 애견동반·키즈 펜션 {tier} | {S['name']} (청주 미원)",
+               f"{nm}에서 직선거리 약 {km}km, 청주 미원 오카맨션. 아이 물놀이·키즈시설, 애견운동장, 바베큐·불멍까지 {nm} 가족을 위한 {tier} 추천 일정과 실제 후기.",
+               body, og_img=S["hero_photo"], jsonld=ld)
+    cards = "".join(f'<a class="sp-card" href="{BASE}/from/{c["slug"]}.html"><b>{e(c["name"])}에서</b><span>직선거리 약 {c["km"]}km · {"당일치기 가능" if c["km"] <= 45 else "1박2일 추천"}</span></a>' for c in live)
+    body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">HOW TO COME</p><h1>지역별 오카맨션 오시는 길</h1>
+<p>청주 미원면 옥화 계곡 근처에 있어요. 사는 곳을 고르면 거리와 추천 일정을 보여드려요.</p></div></section>
+<section class="sec pt0"><div class="wrap"><div class="lp-grid">{cards}<a class="sp-card" href="{BASE}/cheongju/"><b>청주에서</b><span>청주 시내 · 오창 · 오송</span></a></div>
+<p class="note">{e(S['address'])}</p></div></section>"""
+    layout("/from/", f"지역별 오시는 길 — 세종·대전·천안에서 가까운 애견동반 키즈 펜션 | {S['name']}",
+           "세종, 대전, 천안 등 지역별로 청주 미원 오카맨션까지의 거리와 당일치기·1박2일 추천 일정을 정리했어요.", body)
+
+
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "assets/js"), exist_ok=True)
-    build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_news(); build_camp(); build_group(); build_misc()
+    build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_news(); build_camp(); build_group(); build_regions(); build_misc()
     import runpy; runpy.run_path(os.path.join(ROOT, 'tools', 'ig.py'))
     print(f"{len(PAGES)} pages built")
