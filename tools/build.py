@@ -754,7 +754,7 @@ def finder_cards():
             continue
         note = "여름 시즌 운영" if sl == "pool" and cs["key"] != "summer" else ""
         out.append(pick_card("short", sl, p["name"], p["short"], p["photos"][0] if p.get("photos") else None, p.get("price_text", ""),
-                             " · ".join(p.get("detail", [])[:2]), f"/day/{sl}.html", f"/reserve.html?type=day&product={sl}", PICK_WHO.get(sl, "family kids couple"), note))
+                             " · ".join(p.get("detail", [])[:2]), f"/day/{sl}.html", (f"/reserve.html?type=day&product={sl}" if p.get("bookable", True) else f"/day/{sl}.html#info"), PICK_WHO.get(sl, "family kids couple"), note))
     out.append(pick_card("short", "dog-yard", "애견운동장 · 반려견 수영장", "어질리티 운동장에서 뛰고, 반려견 전용 수영장에서 물놀이",
                          "pet/ig-agility-dog", "", "이용 조건은 안내 페이지에서 확인", "/space/dog-agility-yard.html", "/space/dog-swimming-pool.html", "pet"))
     rooms_n = len([r for r in D["rooms"] if r["group"] != "camp"])

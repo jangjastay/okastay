@@ -749,3 +749,4 @@ body{font-size:16.5px}
 @media(max-width:640px){.s2-grid{grid-template-columns:1fr}}
 /* 하단 고정 메뉴 4칸 */
 .m-book>a[aria-current]{color:var(--forest)}
+.hero .hero-cta .btn{background:#fff;color:var(--forest)}.hero .hero-cta .btn:hover{background:#EFE3D6}
