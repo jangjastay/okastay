@@ -750,3 +750,4 @@ body{font-size:16.5px}
 /* 하단 고정 메뉴 4칸 */
 .m-book>a[aria-current]{color:var(--forest)}
 .hero .hero-cta .btn{background:#fff;color:var(--forest)}.hero .hero-cta .btn:hover{background:#EFE3D6}
+@media(min-width:761px) and (max-width:1120px){.top-in{gap:10px}.top-call{display:none!important}.nav{gap:0}.nav a,.nav-dd summary{padding:6px 7px!important;font-size:.9rem}.logo span{display:none}}
