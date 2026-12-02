@@ -7229,30 +7229,1250 @@
    "반려견과 함께",
    "g/cheongju-dog-friendly-pension-03"
   ],
-  ["키즈 물놀이장", "g/cheongju-kids-water-park-462"],
-  ["개별 수영장", "g/private-pool-dokchae-01"],
-  ["개별 수영장", "g/private-pool-dokchae-02"],
-  ["키즈 물놀이장", "g/cheongju-kids-water-park-463"],
-  ["전경", "g/okamansion-aerial-view-15"],
-  ["키즈 놀이터", "g/cheongju-kids-playground-54"],
-  ["캠핑장", "g/cheongju-campsite-10"],
-  ["키즈 물놀이장", "g/cheongju-kids-water-park-464"],
-  ["데크존", "g/deck-zone-37"],
-  ["키즈 물놀이장", "g/cheongju-kids-water-park-465"],
-  ["키즈 물놀이장", "g/cheongju-kids-water-park-466"],
-  ["키즈 놀이터", "g/cheongju-kids-playground-55"],
-  ["데크존", "g/deck-zone-38"],
-  ["데크존", "g/deck-zone-39"],
-  ["키즈 놀이터", "g/cheongju-kids-playground-56"],
-  ["키즈 물놀이장", "g/cheongju-kids-water-park-467"],
-  ["슬라이드 풀", "g/kids-slide-pool-06"],
-  ["슬라이드 풀", "g/kids-slide-pool-07"],
-  ["슬라이드 풀", "g/kids-slide-pool-08"],
-  ["에어바운스", "g/cheongju-air-bounce-pool-124"],
-  ["짚라인", "g/kids-zipline-08"],
-  ["짚라인", "g/kids-zipline-09"],
-  ["데크존", "g/deck-zone-40"],
-  ["키즈 놀이터", "g/cheongju-kids-playground-57"]
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-462"
+  ],
+  [
+   "개별 수영장",
+   "g/private-pool-dokchae-01"
+  ],
+  [
+   "개별 수영장",
+   "g/private-pool-dokchae-02"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-463"
+  ],
+  [
+   "전경",
+   "g/okamansion-aerial-view-15"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-54"
+  ],
+  [
+   "캠핑장",
+   "g/cheongju-campsite-10"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-464"
+  ],
+  [
+   "데크존",
+   "g/deck-zone-37"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-465"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-466"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-55"
+  ],
+  [
+   "데크존",
+   "g/deck-zone-38"
+  ],
+  [
+   "반려견과 함께",
+   "g/cheongju-dog-friendly-pension-18"
+  ],
+  [
+   "반려견과 함께",
+   "g/cheongju-dog-friendly-pension-19"
+  ],
+  [
+   "반려견과 함께",
+   "g/cheongju-dog-friendly-pension-20"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-35"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-36"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-37"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-38"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-39"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-40"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-41"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-42"
+  ],
+  [
+   "반려견과 함께",
+   "g/cheongju-dog-friendly-pension-21"
+  ],
+  [
+   "반려견과 함께",
+   "g/cheongju-dog-friendly-pension-22"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-476"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-477"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-478"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-479"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-125"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-126"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-127"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-128"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-129"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-130"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-131"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-132"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-133"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-490"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-491"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-492"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-493"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-134"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-135"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-136"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-497"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-498"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-499"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-500"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-148"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-502"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-503"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-504"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-505"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-506"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-507"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-508"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-509"
+  ],
+  [
+   "301호 단독 애견운동장",
+   "g/rooftop-dog-yard-301-04"
+  ],
+  [
+   "대형수영장",
+   "g/cheongju-outdoor-pool-34"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-512"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-513"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-514"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-515"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-516"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-517"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-518"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-519"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-520"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-521"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-522"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-523"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-524"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-525"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-526"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-527"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-528"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-529"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-530"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-531"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-532"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-533"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-534"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-535"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-536"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-537"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-538"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-539"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-540"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-541"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-542"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-543"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-137"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-138"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-139"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-140"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-141"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-142"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-143"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-551"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-15"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-16"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-554"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-555"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-556"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-149"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-558"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-559"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-560"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-561"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-562"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-144"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-145"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-146"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-147"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-567"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-568"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-569"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-570"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-571"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-572"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-573"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-574"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-575"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-576"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-577"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-578"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-579"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-580"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-581"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-582"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-583"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-584"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-585"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-586"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-587"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-588"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-589"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-590"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-591"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-592"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-593"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-594"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-595"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-596"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-597"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-598"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-599"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-600"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-601"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-602"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-603"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-604"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-605"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-606"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-607"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-608"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-609"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-610"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-611"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-612"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-613"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-614"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-615"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-616"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-617"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-618"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-619"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-620"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-621"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-622"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-623"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-624"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-625"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-626"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-627"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-628"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-629"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-630"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-631"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-632"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-633"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-634"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-635"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-636"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-637"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-638"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-639"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-640"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-641"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-642"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-643"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-644"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-645"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-646"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-647"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-648"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-649"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-17"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-18"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-19"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-20"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-21"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-22"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-23"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-24"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-25"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-26"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-660"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-661"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-662"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-27"
+  ],
+  [
+   "파라솔존",
+   "g/parasol-zone-28"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-665"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-666"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-667"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-668"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-669"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-670"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-671"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-672"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-673"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-674"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-675"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-676"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-677"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-678"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-679"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-02"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-03"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-04"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-05"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-06"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-07"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-08"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-09"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-10"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-11"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-12"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-13"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-14"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-15"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-16"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-17"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-18"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-25"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-26"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-27"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-28"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-29"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-30"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-19"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-20"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-21"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-22"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-23"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-24"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-25"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-26"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-27"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-28"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-29"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-30"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-31"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-32"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-33"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-34"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-35"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-36"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-37"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-38"
+  ],
+  [
+   "데크존 야경",
+   "g/deck-zone-night-39"
+  ],
+  [
+   "캠핑장 야경",
+   "g/cheongju-campsite-night-03"
+  ],
+  [
+   "캠핑장 야경",
+   "g/cheongju-campsite-night-04"
+  ],
+  [
+   "캠핑장 야경",
+   "g/cheongju-campsite-night-05"
+  ],
+  [
+   "캠핑장 야경",
+   "g/cheongju-campsite-night-06"
+  ],
+  [
+   "캠핑장 야경",
+   "g/cheongju-campsite-night-07"
+  ],
+  [
+   "캠핑장 야경",
+   "g/cheongju-campsite-night-08"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-730"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-731"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-732"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-733"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-734"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-735"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-736"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-737"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-738"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-739"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-740"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-741"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-742"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-743"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-744"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-745"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-746"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-747"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-748"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-749"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-750"
+  ],
+  [
+   "데크존",
+   "g/deck-zone-39"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-56"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-467"
+  ],
+  [
+   "슬라이드 풀",
+   "g/kids-slide-pool-06"
+  ],
+  [
+   "슬라이드 풀",
+   "g/kids-slide-pool-07"
+  ],
+  [
+   "슬라이드 풀",
+   "g/kids-slide-pool-08"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-124"
+  ],
+  [
+   "짚라인",
+   "g/kids-zipline-08"
+  ],
+  [
+   "짚라인",
+   "g/kids-zipline-09"
+  ],
+  [
+   "데크존",
+   "g/deck-zone-40"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-57"
+  ]
  ],
  "review_total": 358
 }
