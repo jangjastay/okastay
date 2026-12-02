@@ -58,16 +58,34 @@
         prev = document.createElement('button'); prev.className = 'sw-nav prev'; prev.type = 'button'; prev.setAttribute('aria-label', '왼쪽으로'); prev.textContent = '‹';
         next = document.createElement('button'); next.className = 'sw-nav next'; next.type = 'button'; next.setAttribute('aria-label', '오른쪽으로'); next.textContent = '›';
         host.appendChild(prev); host.appendChild(next);
-        [prev, next].forEach(function (b) { b.addEventListener('click', function () { tr.scrollBy({ left: (b === prev ? -1 : 1) * tr.clientWidth * 0.8, behavior: 'smooth' }); }); });
       }
+      [prev, next].forEach(function (b) {
+          if (b.dataset.bound) return; b.dataset.bound = '1'; b.type = 'button';
+          b.addEventListener('click', function (ev) {
+            ev.preventDefault(); ev.stopPropagation();
+            var max = tr.scrollWidth - tr.clientWidth;
+            if (max <= 4) return;
+            var step = Math.max(200, tr.clientWidth * 0.8), dir = b === prev ? -1 : 1;
+            var to = tr.scrollLeft + dir * step;
+            if (dir > 0 && tr.scrollLeft >= max - 4) to = 0;          // 끝에서 누르면 처음으로
+            else if (dir < 0 && tr.scrollLeft <= 4) to = max;        // 처음에서 누르면 끝으로
+            to = Math.max(0, Math.min(max, to));
+            var snap = tr.style.scrollSnapType; tr.style.scrollSnapType = 'none';
+            tr.scrollTo({ left: to, behavior: 'smooth' });
+            setTimeout(function () { tr.style.scrollSnapType = snap; upd(); }, 650);
+          });
+        });
       var upd = function () {
         var max = tr.scrollWidth - tr.clientWidth - 4;
         host.classList.toggle('at-start', tr.scrollLeft <= 4);
         host.classList.toggle('at-end', tr.scrollLeft >= max);
         host.classList.toggle('no-x', max <= 0);
       };
-      tr.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
-      setTimeout(upd, 800);
+      tr.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); window.addEventListener('load', upd); upd();
+      setTimeout(upd, 800); setTimeout(upd, 2500);
+      if (window.ResizeObserver) { var ro = new ResizeObserver(upd); ro.observe(tr); [].forEach.call(tr.children, function (c) { ro.observe(c); }); }
+      if (window.MutationObserver) new MutationObserver(upd).observe(tr, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'style', 'class'] });
+      tr.querySelectorAll('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', upd); });
     });
   })();
 
