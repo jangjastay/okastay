@@ -1263,11 +1263,21 @@ def news_badge(n):
 def news_card(n, full=True):
     b = news_badge(n)
     per = f'<p class="nw-per">기간 {n["period"][0]} ~ {n["period"][1]}</p>' if n.get("period") else ""
-    txt = "".join(f"<p>{e(l)}</p>" for l in n["text"].split("\n") if l.strip()) if full else ""
+    lines = [l for l in n["text"].split("\n") if l.strip()]
+    txt = ""
+    if full and lines:
+        head, rest = lines[:3], lines[3:]
+        txt = "".join(f"<p>{e(l)}</p>" for l in head)
+        if rest:
+            txt += '<details class="nw-more"><summary>내용 더보기</summary>' + "".join(f"<p>{e(l)}</p>" for l in rest) + "</details>"
     title = f'<a href="{BASE}{n["url"]}">{e(n["title"])}</a>' if n.get("url") else e(n["title"])
     more = f'<p><a class="more" href="{BASE}{n["url"]}">글 전체 보기 ›</a></p>' if n.get("url") else ""
-    return (f'<article class="nw-card" id="n-{n["date"]}"><div class="nw-meta"><span class="nw-kind">{e(n["kind"])}</span><time>{n["date"]}</time>'
-            f'{f"<em>{e(b)}</em>" if b else ""}</div><h3>{title}</h3>{per}{txt}{more}</article>')
+    pic = ""
+    if n.get("img"):
+        im_html = img(n["img"], n["title"] + " - 오카맨션 소식", sizes="(max-width:760px) 100vw, 280px")
+        pic = f'<a class="nw-pic" href="{BASE}{n["url"]}">{im_html}</a>' if n.get("url") else f'<div class="nw-pic">{im_html}</div>'
+    return (f'<article class="nw-card{" has-pic" if pic else ""}" id="n-{n["date"]}">{pic}<div class="nw-body"><div class="nw-meta"><span class="nw-kind">{e(n["kind"])}</span><time>{n["date"]}</time>'
+            f'{f"<em>{e(b)}</em>" if b else ""}</div><h3>{title}</h3>{per}{txt}{more}</div></article>')
 
 
 def build_news():
