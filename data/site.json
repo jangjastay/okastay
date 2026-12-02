@@ -265,7 +265,7 @@
    "max": 4,
    "price": {
     "weekday": 100000,
-    "weekend": 130000,
+    "weekend": 150000,
     "peak": null
    },
    "features": [],
@@ -303,7 +303,7 @@
    "max": 4,
    "price": {
     "weekday": 100000,
-    "weekend": 130000,
+    "weekend": 150000,
     "peak": null
    },
    "features": [],
@@ -341,7 +341,7 @@
    "max": 4,
    "price": {
     "weekday": 100000,
-    "weekend": 130000,
+    "weekend": 150000,
     "peak": null
    },
    "features": [],
@@ -379,7 +379,7 @@
    "max": 4,
    "price": {
     "weekday": 100000,
-    "weekend": 130000,
+    "weekend": 150000,
     "peak": null
    },
    "features": [],
@@ -417,7 +417,7 @@
    "max": 4,
    "price": {
     "weekday": 100000,
-    "weekend": 130000,
+    "weekend": 150000,
     "peak": null
    },
    "features": [],
@@ -455,7 +455,7 @@
    "max": 3,
    "price": {
     "weekday": 100000,
-    "weekend": 130000,
+    "weekend": 150000,
     "peak": null
    },
    "features": [],
@@ -492,8 +492,8 @@
    "base": 4,
    "max": 4,
    "price": {
-    "weekday": 110000,
-    "weekend": 140000,
+    "weekday": 120000,
+    "weekend": 160000,
     "peak": null
    },
    "features": [],
@@ -531,8 +531,8 @@
    "base": 4,
    "max": 5,
    "price": {
-    "weekday": 180000,
-    "weekend": 230000,
+    "weekday": 250000,
+    "weekend": 280000,
     "peak": null
    },
    "features": [
