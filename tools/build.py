@@ -57,7 +57,7 @@ def people_text(r):
     return "인원 확인 후 안내"
 
 
-NAV = [("객실", "/rooms/"), ("당일 이용", "/day/"), ("후기", "/reviews.html"), ("둘러보기", "/space/"), ("이용안내", "/guide.html")]
+NAV = [("이용안내", "/guide.html"), ("객실", "/rooms/"), ("당일 이용", "/day/"), ("둘러보기", "/space/"), ("후기", "/reviews.html")]
 
 
 def contact_btns():
