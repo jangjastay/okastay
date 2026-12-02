@@ -539,3 +539,7 @@ function igPost(force) {
 
 /** 지금 바로 1개 올려보기 (사용 Y/N과 상관없이) */
 function igPostNow() { igPost(true); }
+
+/** 자동게시 켜기 / 끄기 */
+function igOn() { setSetting_('인스타 자동게시 사용', 'Y'); }
+function igOff() { setSetting_('인스타 자동게시 사용', 'N'); }
