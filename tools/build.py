@@ -34,6 +34,9 @@ def won(n):
 def img(key, alt, cls="", eager=False, sizes="(max-width:720px) 100vw, 50vw"):
     if not key:
         return f'<div class="ph {cls}" role="img" aria-label="{e(alt)}"><span>사진 준비 중</span></div>'
+    if not os.path.exists(os.path.join(ROOT, "assets", "img", key + "-s.jpg")):
+        print("WARN missing image", key)
+        return ""
     lazy = "" if eager else 'loading="lazy"'
     return (f'<img class="{cls}" src="{BASE}/assets/img/{key}-s.jpg" '
             f'srcset="{BASE}/assets/img/{key}-s.jpg 720w, {BASE}/assets/img/{key}.jpg 1600w" sizes="{sizes}" '
@@ -1170,7 +1173,7 @@ def build_reserve():
     layout("/reserve.html", f"예약 신청 | {S['name']}", "오카맨션 직접 예약 신청 — 숙박·당일 이용, 반려견·인원·옵션 요금 자동 계산.", body, scripts=("reserve.js",))
 
 
-NAVER_RV = sorted(json.load(open(os.path.join(ROOT, "data", "naver_reviews.json"), encoding="utf-8")), key=lambda r: r["date"], reverse=True)
+NAVER_RV = sorted(json.load(open(os.path.join(ROOT, "data", "naver_reviews.json"), encoding="utf-8")), key=lambda r: (bool(r["photos"]), r["date"]), reverse=True)
 
 
 def naver_card(r):
@@ -1178,6 +1181,7 @@ def naver_card(r):
     meta = f'{e(r["who"])} · {e(r["date"].replace("-", "."))}' + (f' · {e(room)}' if room else "")
     stars = "★" * int(round(r.get("rating") or 5))
     ph = ""
+    r = dict(r, photos=[k for k in r["photos"] if os.path.exists(os.path.join(ROOT, "assets", "img", k + "-s.jpg"))])
     if r["photos"]:
         ph = '<div class="nr-ph">' + "".join(
             f'<a href="{BASE}/assets/img/{k}.jpg" target="_blank" rel="noopener">{img(k, "오카맨션 방문자 리뷰 사진", sizes="240px")}</a>' for k in r["photos"]) + "</div>"
@@ -1189,7 +1193,7 @@ def build_reviews():
     n_ph = sum(len(r["photos"]) for r in NAVER_RV)
     cards = "".join(naver_card(r) for r in NAVER_RV)
     secs = (f'<section class="sec pt0"><div class="wrap narrow"><h2>네이버 방문자 리뷰 {len(NAVER_RV)}건</h2>'
-            f'<p class="h-sub">최근 리뷰부터 순서대로, 사진 {n_ph}장과 글을 원문 그대로 옮겼어요. 얼굴이 보이는 사진은 모자이크했어요.</p>'
+            f'<p class="h-sub">사진이 있는 리뷰를 먼저, 글 리뷰를 그다음에 최신순으로 정리했어요. 사진 {n_ph}장과 글은 원문 그대로예요. 얼굴이 보이는 사진은 모자이크했어요.</p>'
             f'<div class="nr-list">{cards}</div></div></section>')
     body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">REVIEWS</p><h1>청주 애견펜션 오카맨션 실제 후기</h1>
 <p>네이버 플레이스에 남겨주신 방문자 리뷰를 사진과 함께 옮겼습니다. 아이디는 일부 가렸어요.</p>{naver_badge()}<div class="breed-chips" style="margin-top:14px"><span>주제별 후기</span>{"".join(f'<a class="chip-link" href="{BASE}/reviews/{t[0]}.html">{e(t[1])}</a>' for t in RV_TOPICS)}</div></div></section>{secs}
