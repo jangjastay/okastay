@@ -159,13 +159,9 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
         hp = h.split("?")[0]
         return path.startswith(hp) and hp != "/" and not (hp == "/reserve.html")
     nav = "".join(f'<a href="{BASE}{h}"{" aria-current=page" if _cur(h) else ""}>{t}</a>' for t, h in NAV)
-    fun = "".join(f'<a href="{BASE}/fun/{p}"><i>{ic}</i>{e(t)}</a>' for p, ic, t, _ in FUN_PAGES)
-    allm = [("이용 안내", [("이용안내 · 규정", "/guide.html"), ("예약 신청", "/reserve.html"), ("지역별 오시는 길", "/from/"), ("자주 묻는 질문", "/guide.html#faq")]),
-            ("둘러보기", [("공간 둘러보기", "/space/"), ("사진 · 영상", "/gallery.html"), ("실제 후기", "/reviews.html"), ("소식", "/news/")]),
-            ("여행 정보", [("여행 가이드", "/story/"), ("청주 펜션 찾기", "/cheongju/"), ("견종별 여행", "/dog/"), ("객실 전체", "/rooms/"), ("캠핑", "/camp/")])]
-    dd = "".join(f'<div class="dd-col"><b>{e(g)}</b>' + "".join(f'<a href="{BASE}{h}">{e(t)}</a>' for t, h in links) + '</div>' for g, links in allm)
-    nav += (f'<details class="nav-dd all"><summary><span class="dd-l">전체메뉴</span><span class="dd-s">전체</span></summary>'
-            f'<div class="dd-menu wide">{dd}<div class="dd-col"><b>🐾 댕댕이 놀이터</b>{fun}<a class="dd-all" href="{BASE}/fun/">전체 보기</a></div></div></details>')
+    dd = "".join(f'<div class="dd-col"><b>{e(g)}</b>' + "".join(f'<a href="{BASE}{h}">{e(t)}</a>' for t, h in links) + '</div>' for g, links in MENU_GROUPS)
+    nav += (f'<details class="nav-dd all"><summary><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>전체메뉴</span></summary>'
+            f'<div class="dd-menu wide">{dd}</div></details>')
     lds = [jsonld_business()] + (jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else []))
     verify = ""
     if S["naver_site_verification"]:
@@ -209,9 +205,8 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
   <div class="wrap top-in">
     <a class="logo" href="{BASE}/" aria-label="{e(S['name'])} 홈"><b>OKA</b><span>오카맨션</span></a>
     <nav class="nav" aria-label="주요 메뉴">{nav}</nav>
-    <a class="top-call" href="tel:{e(S['phone'])}" aria-label="전화 예약 {e(S['phone'])}"><i>☎</i><span><small>전화 예약</small>{e(S['phone'])}</span></a>
-    <a class="btn sm" href="{BASE}/reserve.html">예약 신청</a>
-    <a class="m-ask-top" href="{e(S['kakao_channel'])}" target="_blank" rel="noopener" aria-label="카카오톡 상담">💬<span>상담</span></a>
+    <div class="top-r"><a class="top-tel" href="tel:{e(S['phone'])}" aria-label="전화 예약 {e(S['phone'])}">{e(S['phone'])}</a><a class="top-book" href="{BASE}/reserve.html">예약 신청</a></div>
+    <a class="m-ask-top" href="{e(S['kakao_channel'])}" target="_blank" rel="noopener" aria-label="카카오톡 상담">카톡 상담</a>
     <button class="m-burger" type="button" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="m-menu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -254,32 +249,40 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
 STD = [r["slug"] for r in D["rooms"] if r["group"] == "standard"]
 
 
+MENU_CORE = [("즐길 거리", "수영장 · 바베큐 · 불멍", "/day/"), ("사계절", "지금 계절 추천", "/season/"),
+             ("체험예약", "당일 체험 예약하기", "/reserve.html?type=day"), ("캠핑·숙박", "하룻밤 머물기", "/stay/"), ("단체모임", "가족 · 회사 · 동호회", "/group/")]
+MENU_GROUPS = [("이용 안내", [("이용안내 · 규정", "/guide.html"), ("예약 신청", "/reserve.html"), ("자주 묻는 질문", "/guide.html#faq"), ("지역별 오시는 길", "/from/")]),
+               ("둘러보기", [("공간 둘러보기", "/space/"), ("사진 · 영상", "/gallery.html"), ("실제 후기", "/reviews.html"), ("소식", "/news/")]),
+               ("여행 정보", [("여행 가이드", "/story/"), ("청주 펜션 찾기", "/cheongju/"), ("견종별 여행", "/dog/"), ("객실 전체", "/rooms/")]),
+               ("댕댕이 놀이터", [("강아지 나이 계산", "/fun/dog-age.html"), ("여행 타입 테스트", "/fun/dog-type/"), ("오늘의 댕댕 지수", "/fun/today.html"), ("입실 가능 확인", "/fun/breed-check.html"), ("전체 보기", "/fun/")])]
+_IC = {"home": '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+       "cal": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+       "tent": '<path d="M3 20h18M12 4 4 20M12 4l8 16M12 13l-3 7M12 13l3 7"/>',
+       "info": '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>'}
+def _svg(k):
+    return f'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_IC[k]}</svg>'
+
+
 def mobile_menu(path):
     def cur(h):
-        return ' aria-current="page"' if (h == "/" and path == "/") or (h != "/" and path.startswith(h)) else ""
-    core = [("🌿", "즐길 거리", "/day/"), ("🍂", "사계절", "/season/"), ("📅", "체험예약", "/reserve.html?type=day"), ("⛺", "캠핑·숙박", "/stay/"), ("👨‍👩‍👧‍👦", "단체모임", "/group/")]
-    main = [("🏠", "홈", "/"), ("📋", "이용안내", "/guide.html"), ("📸", "둘러보기", "/space/"), ("⭐", "사진·후기", "/reviews.html"),
-            ("📰", "소식", "/news/"), ("📖", "여행 가이드", "/story/"), ("🗺️", "청주 펜션 찾기", "/cheongju/"), ("🚗", "지역별 오시는 길", "/from/"), ("🖼️", "사진 갤러리", "/gallery.html")]
-    core_html = "".join(f'<a href="{BASE}{h}"{cur(h)}><i>{ic}</i>{t}</a>' for ic, t, h in core)
-    items = "".join(f'<a href="{BASE}{h}"{cur(h)}><i>{ic}</i>{t}</a>' for ic, t, h in main)
-    fun = "".join(f'<a href="{BASE}/fun/{p}"><i>{ic}</i>{e(t)}</a>' for p, ic, t, _ in FUN_PAGES)
-    tabs = [("🏠", "홈", "/"), ("🛏️", "객실", "/rooms/"), ("☀️", "당일", "/day/"), ("📅", "예약", "/reserve.html")]
-    tab_html = "".join(f'<a href="{BASE}{h}"{cur(h)}><i>{ic}</i><span>{t}</span></a>' for ic, t, h in tabs)
+        return ' aria-current="page"' if (h == "/" and path == "/") or (h != "/" and path.startswith(h.split("?")[0]) and h.split("?")[0] != "/reserve.html") else ""
+    core = "".join(f'<a href="{BASE}{h}"{cur(h)}><b>{t}</b><small>{s_}</small></a>' for t, s_, h in MENU_CORE)
+    groups = "".join(f'<section class="mm-g"><p class="mm-h">{e(g)}</p><div class="mm-links">' + "".join(f'<a href="{BASE}{h}"{cur(h)}>{e(t)}</a>' for t, h in links) + '</div></section>' for g, links in MENU_GROUPS)
     return f"""<div class="m-menu" id="m-menu" hidden>
   <div class="m-menu-in" role="dialog" aria-modal="true" aria-label="전체 메뉴">
     <div class="m-menu-head"><b>OKA</b> 오카맨션<button type="button" class="m-close" aria-label="메뉴 닫기">✕</button></div>
-    <div class="m-cta"><a class="btn" href="{BASE}/reserve.html">온라인 예약 문의</a><a class="btn ghost" href="tel:{e(S['phone'])}">☎ {e(S['phone'])}</a><a class="btn kakao" href="{e(S['kakao_channel'])}" target="_blank" rel="noopener">카카오톡 상담</a></div>
-    <p class="m-h">오카에서 하루</p><div class="m-grid m-core">{core_html}</div>
-    <p class="m-h">메뉴</p><div class="m-grid">{items}</div>
-    <p class="m-h">🐾 댕댕이 놀이터</p><div class="m-grid">{fun}<a href="{BASE}/fun/"><i>🐾</i>전체 보기</a></div>
-    <p class="m-addr">{e(S['address'])}</p>
+    <div class="mm-q"><a class="q-book" href="{BASE}/reserve.html">예약 신청</a><a class="q-kakao" href="{e(S['kakao_channel'])}" target="_blank" rel="noopener">카톡 상담</a><a class="q-tel" href="tel:{e(S['phone'])}">전화</a></div>
+    <p class="mm-h">오카에서 하루</p>
+    <nav class="mm-core" aria-label="핵심 메뉴">{core}</nav>
+    <div class="mm-groups">{groups}</div>
+    <p class="m-addr">{e(S['address'])} · ☎ <a href="tel:{e(S['phone'])}">{e(S['phone'])}</a></p>
   </div>
 </div>
 <nav class="m-book" aria-label="빠른 메뉴">
-  <a href="{BASE}/"{cur("/")}><i>🏠</i>홈</a>
-  <a href="{BASE}/reserve.html?type=day"><i>📅</i>체험예약</a>
-  <a href="{BASE}/stay/"{cur("/stay/")}><i>⛺</i>캠핑·숙박</a>
-  <a href="{BASE}/guide.html"{cur("/guide.html")}><i>📋</i>이용안내</a>
+  <a href="{BASE}/"{cur("/")}>{_svg("home")}<span>홈</span></a>
+  <a href="{BASE}/reserve.html?type=day"{' aria-current="page"' if path == "/reserve.html" else ""}>{_svg("cal")}<span>체험예약</span></a>
+  <a href="{BASE}/stay/"{cur("/stay/")}>{_svg("tent")}<span>캠핑·숙박</span></a>
+  <a href="{BASE}/guide.html"{cur("/guide.html")}>{_svg("info")}<span>이용안내</span></a>
 </nav>"""
 
 
