@@ -559,3 +559,4 @@ p{margin:0 0 1em}
   .dd-menu{position:fixed;top:auto;bottom:calc(64px + env(safe-area-inset-bottom));left:12px;right:12px;min-width:0}}
 .nav a,.nav-dd summary{white-space:nowrap}
 @media(min-width:761px) and (max-width:1080px){.nav{gap:14px}.nav a,.nav-dd summary{font-size:.92rem}.top-call span small{display:none}.dd-l{display:none}.dd-s{display:inline}}
+.top-call,.top .btn{white-space:nowrap;flex:0 0 auto}
