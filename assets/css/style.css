@@ -646,3 +646,48 @@ p{margin:0 0 1em}
 html,body{max-width:100%;overflow-x:clip}
 img{max-width:100%}
 .nr-ph img{max-width:none}
+/* ===== 4대 예약 메뉴 (당일·숙박·캠핑·단체) ===== */
+.core4{padding-top:36px;padding-bottom:28px}
+.c4-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.c4{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:4/5;color:#fff;text-decoration:none;background:var(--forest);box-shadow:0 8px 24px rgba(0,0,0,.10);transition:transform .2s,box-shadow .2s}
+.c4:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.16)}
+.c4 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c4::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(10,30,20,.82))}
+.c4-t{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:16px 16px 18px;display:flex;flex-direction:column;gap:3px}
+.c4-t small{font-size:.7rem;letter-spacing:.14em;opacity:.85;font-weight:700}
+.c4-t b{font-size:1.35rem;line-height:1.2}
+.c4-t span{font-size:.86rem;opacity:.92}
+.c4-t em{font-style:normal;margin-top:8px;align-self:flex-start;background:var(--sun2,#f6c64a);color:#1d1a10;font-weight:800;font-size:.8rem;padding:6px 11px;border-radius:999px}
+@media(max-width:900px){.c4-grid{grid-template-columns:1fr 1fr;gap:10px}.c4{aspect-ratio:1/1.05}.c4-t{padding:12px}.c4-t b{font-size:1.1rem}.c4-t span{font-size:.76rem}.c4-t em{font-size:.72rem;padding:5px 9px}}
+/* 캠핑·단체 카드 */
+.cp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.cp-grid.three{grid-template-columns:repeat(3,1fr)}
+.cp-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.cp-img{aspect-ratio:4/3;background:var(--line)}.cp-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cp-body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}.cp-body h3{margin:0;font-size:1.2rem}
+.cp-li{margin:4px 0 8px;padding-left:18px;font-size:.92rem;line-height:1.6}
+.cp-cta{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}.cp-cta .btn{flex:1;justify-content:center;text-align:center;min-width:110px}
+.cat-grid.six{grid-template-columns:repeat(6,1fr)}
+.g-steps{padding-left:22px;line-height:1.9;font-size:1rem}
+@media(max-width:1000px){.cp-grid,.cp-grid.three{grid-template-columns:1fr 1fr}.cat-grid.six{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.cp-grid,.cp-grid.three{grid-template-columns:1fr}}
+/* PC 상단 메뉴 8개 + 버튼 들어가게 */
+@media(min-width:761px) and (max-width:1360px){.top-call span{display:none}.nav a{padding-left:8px;padding-right:8px}}
+@media(min-width:761px) and (max-width:1180px){.nav{font-size:.88rem}}
+.m-core a{background:var(--forest)!important;color:#fff!important;border-color:var(--forest)!important;font-weight:800}
+/* 모바일 하단 예약바: 당일·숙박·캠핑·상담 */
+.m-book{display:none}
+@media(max-width:760px){
+  .m-book{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(255,255,255,.98);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(0,0,0,.08);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .m-book>a,.m-book summary{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--ink);font:700 .74rem/1.2 inherit;padding:4px 0;cursor:pointer;list-style:none}
+  .m-book summary::-webkit-details-marker{display:none}
+  .m-book i{font-style:normal;font-size:1.25rem;line-height:1}
+  .m-ask{flex:1;position:relative;display:flex}
+  .m-ask>div{position:absolute;right:6px;bottom:calc(100% + 10px);width:200px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:8px;display:grid;gap:6px}
+  .m-ask>div a{display:block;text-align:center;padding:11px 8px;border-radius:10px;text-decoration:none;font-weight:800;color:var(--ink);background:var(--bg);font-size:.9rem}
+  .m-ask>div a.k{background:#fee500;color:#191600}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}
+  .call-fab{display:none!important}
+  body:has(.bk-bar) .m-book{display:none}
+  body:has(.bk-bar){padding-bottom:0!important}
+  body:has(.bk-bar) .call-fab{display:flex!important}
+}

@@ -60,7 +60,7 @@ def people_text(r):
     return "인원 확인 후 안내"
 
 
-NAV = [("이용안내", "/guide.html"), ("객실", "/rooms/"), ("당일 이용", "/day/"), ("둘러보기", "/space/"), ("후기", "/reviews.html"), ("소식", "/news/")]
+NAV = [("당일여행", "/day/"), ("객실·숙박", "/rooms/"), ("캠핑예약", "/camp/"), ("단체예약", "/group/"), ("이용안내", "/guide.html"), ("둘러보기", "/space/"), ("후기", "/reviews.html"), ("소식", "/news/")]
 
 
 def contact_btns():
@@ -170,7 +170,7 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
       {f'<p>대표전화 <a href="tel:{e(S["phone"])}">{e(S["phone"])}</a></p>' if S["phone"] else ""}
     </div>
     <div class="foot-links">
-      <a href="{BASE}/rooms/">객실</a><a href="{BASE}/day/">당일 이용</a><a href="{BASE}/guide.html#refund">환불규정</a><a href="{BASE}/cheongju/">청주 펜션 찾기</a><a href="{BASE}/fun/">댕댕이 놀이터</a><a href="{BASE}/news/">소식</a><a href="{BASE}/story/">여행 가이드</a>
+      <a href="{BASE}/day/">당일여행</a><a href="{BASE}/rooms/">객실·숙박</a><a href="{BASE}/camp/">캠핑예약</a><a href="{BASE}/group/">단체예약</a><a href="{BASE}/guide.html#refund">환불규정</a><a href="{BASE}/cheongju/">청주 펜션 찾기</a><a href="{BASE}/fun/">댕댕이 놀이터</a><a href="{BASE}/news/">소식</a><a href="{BASE}/story/">여행 가이드</a>
       {f'<a href="{e(S["instagram"])}" target="_blank" rel="noopener">인스타그램</a>' if S["instagram"] else ""}
       {f'<a href="{e(S["youtube_channel"])}" target="_blank" rel="noopener">유튜브</a>' if S.get("youtube_channel") else ""}
     </div>
@@ -200,9 +200,10 @@ STD = [r["slug"] for r in D["rooms"] if r["group"] == "standard"]
 def mobile_menu(path):
     def cur(h):
         return ' aria-current="page"' if (h == "/" and path == "/") or (h != "/" and path.startswith(h)) else ""
-    main = [("🏠", "홈", "/"), ("📋", "이용안내", "/guide.html"), ("🛏️", "객실", "/rooms/"), ("☀️", "당일 이용", "/day/"),
-            ("📸", "둘러보기", "/space/"), ("⭐", "후기", "/reviews.html"), ("📰", "소식", "/news/"), ("🗺️", "청주 펜션 찾기", "/cheongju/"),
-            ("📖", "여행 가이드", "/story/"), ("🖼️", "사진 갤러리", "/gallery.html")]
+    core = [("☀️", "당일여행", "/day/"), ("🛏️", "객실·숙박", "/rooms/"), ("⛺", "캠핑예약", "/camp/"), ("👨‍👩‍👧‍👦", "단체예약", "/group/")]
+    main = [("🏠", "홈", "/"), ("📋", "이용안내", "/guide.html"), ("📸", "둘러보기", "/space/"), ("⭐", "사진·후기", "/reviews.html"),
+            ("📰", "소식", "/news/"), ("📖", "여행 가이드", "/story/"), ("🗺️", "청주 펜션 찾기", "/cheongju/"), ("🖼️", "사진 갤러리", "/gallery.html")]
+    core_html = "".join(f'<a href="{BASE}{h}"{cur(h)}><i>{ic}</i>{t}</a>' for ic, t, h in core)
     items = "".join(f'<a href="{BASE}{h}"{cur(h)}><i>{ic}</i>{t}</a>' for ic, t, h in main)
     fun = "".join(f'<a href="{BASE}/fun/{p}"><i>{ic}</i>{e(t)}</a>' for p, ic, t, _ in FUN_PAGES)
     tabs = [("🏠", "홈", "/"), ("🛏️", "객실", "/rooms/"), ("☀️", "당일", "/day/"), ("📅", "예약", "/reserve.html")]
@@ -211,11 +212,18 @@ def mobile_menu(path):
   <div class="m-menu-in" role="dialog" aria-modal="true" aria-label="전체 메뉴">
     <div class="m-menu-head"><b>OKA</b> 오카맨션<button type="button" class="m-close" aria-label="메뉴 닫기">✕</button></div>
     <div class="m-cta"><a class="btn" href="{BASE}/reserve.html">온라인 예약 문의</a><a class="btn ghost" href="tel:{e(S['phone'])}">☎ {e(S['phone'])}</a><a class="btn kakao" href="{e(S['kakao_channel'])}" target="_blank" rel="noopener">카카오톡 상담</a></div>
+    <p class="m-h">예약하기</p><div class="m-grid m-core">{core_html}</div>
     <p class="m-h">메뉴</p><div class="m-grid">{items}</div>
     <p class="m-h">🐾 댕댕이 놀이터</p><div class="m-grid">{fun}<a href="{BASE}/fun/"><i>🐾</i>전체 보기</a></div>
     <p class="m-addr">{e(S['address'])}</p>
   </div>
-</div>"""
+</div>
+<nav class="m-book" aria-label="빠른 예약">
+  <a href="{BASE}/reserve.html?type=day"><i>☀️</i>당일예약</a>
+  <a href="{BASE}/reserve.html?type=stay"><i>🛏️</i>숙박예약</a>
+  <a href="{BASE}/camp/"><i>⛺</i>캠핑예약</a>
+  <details class="m-ask"><summary><i>💬</i>상담문의</summary><div><a href="{e(S['kakao_channel'])}" target="_blank" rel="noopener" class="k">카카오톡 상담</a><a href="tel:{e(S['phone'])}">☎ 전화 {e(S['phone'])}</a></div></details>
+</nav>"""
 
 
 def cover_of(r):
@@ -601,7 +609,7 @@ def build_landings():
     layout("/cheongju/", f"청주 애견펜션·키즈펜션·수영장 펜션 찾기 | {S['name']}", "청주 애견펜션, 충북 애견펜션, 청주 키즈펜션, 청주 수영장 펜션, 청주 대형견 펜션, 청주 독채 펜션, 청주 캠핑 — 조건별 오카맨션 안내.", body)
 
 
-HOME_ORDER = ["hero", "<h2>오카맨션 소식</h2>", "trust", "오늘은 무엇을 하러 오세요?", "반려견과 함께 자는 방", "숙박 없이, 하루만", "다녀간 가족들의 이야기",
+HOME_ORDER = ["hero", "core4", "<h2>오카맨션 소식</h2>", "trust", "오늘은 무엇을 하러 오세요?", "반려견과 함께 자는 방", "숙박 없이, 하루만", "다녀간 가족들의 이야기",
               "새로 올라온 실제 사진", "영상으로 먼저 보기", "준비하지 마세요", "홈페이지 직접 예약은 이렇게", "자주 묻는 질문", "오시는 길",
               "옥화에서 놀고", "여행 전에 읽어보세요", "이런 곳이에요"]
 HOME_DROP = ["@stay_oka", "사진으로 둘러보기"]
@@ -616,7 +624,7 @@ def reorder_home(body):
     def rank(sec):
         tag = sec[:200]
         for n, key in enumerate(HOME_ORDER):
-            if key in ("hero", "trust"):
+            if key in ("hero", "trust", "core4"):
                 if f'class="{key}' in tag:
                     return n
             elif key in sec[:1500]:
@@ -637,6 +645,19 @@ def home_news():
   <div class="h-head row"><div><p class="eyebrow dark">NEWS</p><h2>오카맨션 소식</h2><p class="h-sub">이벤트 · 알림 · 블로그 새 글</p></div><a class="more" href="{BASE}/news/">전체 보기 ›</a></div>
   <div class="nw-home">{"".join(news_card(n, full=False) for n in ns)}<ul class="nw-blog">{lis}</ul></div>
 </div></section>"""
+
+
+CORE4 = [("당일여행", "DAY TRIP", "/day/", "day/ig-bigpool", "키즈 · 수영장 · BBQ · 캠프닉", "숙박 없이 하루만 놀다 가요"),
+         ("객실·숙박", "STAY", "/rooms/", "rooms/ig-room-1", "일반객실 · PET · 독채", "반려견과 함께 자는 방"),
+         ("캠핑예약", "CAMP", "/camp/", "g/cheongju-campsite-01", "야영사이트 · 캠핑스테이", "자연 속에서 놀고, 먹고, 쉬어요"),
+         ("단체예약", "GROUP", "/group/", "site/okamansion-aerial-pool", "가족 · 어린이집 · 기업", "여럿이 함께 오는 날")]
+
+
+def core4(title=True):
+    cards = "".join(f'<a class="c4" href="{BASE}{h}">{img(ph, t + " - 오카맨션", sizes="(max-width:760px) 50vw, 25vw")}<div class="c4-t"><small>{en}</small><b>{e(t)}</b><span>{e(sub)}</span><em>{e(line)} ›</em></div></a>'
+                    for t, en, h, ph, sub, line in CORE4)
+    head = '<div class="h-head center"><p class="eyebrow dark">OKA FAMILY BASECAMP</p><h2>준비 없는 하루여행, 어떻게 오세요?</h2><p class="h-sub">오카맨션 · 오카키즈 — 원하는 여행을 고르면 바로 예약까지 이어져요.</p></div>' if title else ""
+    return f'<section class="sec core4"><div class="wrap">{head}<div class="c4-grid">{cards}</div></div></section>'
 
 
 def build_index():
@@ -690,6 +711,8 @@ def build_index():
     <div class="hero-cta"><a class="btn lg" href="{BASE}/reserve.html">온라인 예약 문의</a><a class="btn lg call" href="tel:{e(S['phone'])}">☎ 전화 예약 <b>{e(S['phone'])}</b></a>{f'<a class="btn lg kakao" href="{e(S["kakao_channel"])}" target="_blank" rel="noopener">카카오톡 상담</a>' if S.get("kakao_channel") else ''}</div>
   </div>
 </section>
+
+{core4()}
 
 <section class="sec dark-sec"><div class="wrap">
   <div class="h-head row"><div><p class="eyebrow">VIDEO</p><h2>영상으로 먼저 보기</h2></div><a class="more light" href="{BASE}/gallery.html">사진 {len(D['gallery'])}장 전체 ›</a></div>
@@ -1511,7 +1534,94 @@ def build_misc():
     open(os.path.join(ROOT, ".nojekyll"), "w").write("")
 
 
+# ---------- 캠핑예약 · 단체예약 ----------
+def _ask_btns(label="카카오톡 예약 문의"):
+    return (f'<a class="btn" href="{e(S["kakao_channel"])}" target="_blank" rel="noopener">{label}</a>'
+            f'<a class="btn ghost" href="tel:{e(S["phone"])}">☎ {e(S["phone"])}</a>')
+
+
+def _links(items):
+    return '<div class="breed-chips">' + "".join(f'<a class="chip-link" href="{BASE}{h}">{e(t)}</a>' for t, h in items) + "</div>"
+
+
+def build_camp():
+    cs = {r["slug"]: r for r in D["rooms"] if r["group"] == "camp"}
+
+    def card(ph, kick, name, lines, cta, note=""):
+        li = "".join(f"<li>{e(x)}</li>" for x in lines)
+        return (f'<article class="cp-card"><div class="cp-img">{img(ph, name + " - 오카맨션 캠핑", sizes="(max-width:760px) 100vw, 25vw")}</div>'
+                f'<div class="cp-body"><p class="kicker">{e(kick)}</p><h3>{e(name)}</h3><ul class="cp-li">{li}</ul>{f"<p class=note>{e(note)}</p>" if note else ""}<div class="cp-cta">{cta}</div></div></article>')
+
+    def stay(r):
+        ci, co = room_checkin(r)
+        pr = r["price"].get("weekday")
+        return card(r["photos"][0], "숙박 · 캠핑스테이", r["name"],
+                    [r["summary"], f"입실 {ci} · 퇴실 {co}", people_text(r), (won(pr) + "부터 / 1박") if pr else "요금은 날짜별로 안내"],
+                    f'<a class="btn" href="{BASE}/reserve.html?type=stay&room={r["slug"]}">예약 신청</a><a class="btn ghost" href="{BASE}/rooms/{r["slug"]}.html">자세히</a>')
+
+    cards = [
+        card("g/cheongju-campsite-03", "야영장 · 개인 텐트", "일반 캠핑사이트",
+             ["개인 텐트를 가져와 이용하는 야영사이트", "야영장업 등록 사이트 3면", "요금·이용시간·전기·차량 조건은 상담 후 안내"],
+             _ask_btns("예약 문의")),
+        stay(cs["campstay1"]) if "campstay1" in cs else "",
+        stay(cs["campstay2"]) if "campstay2" in cs else "",
+        card("g/campfire-zone-01", "당일 · 숙박 없이", "당일 캠프닉",
+             ["숙박 없이 데크·파라솔존에서 하루 캠프닉", "바베큐·불멍을 함께 즐길 수 있어요", "요금은 당일 이용 상품에서 확인"],
+             f'<a class="btn" href="{BASE}/day/deck.html">상품 보기</a><a class="btn ghost" href="{BASE}/reserve.html?type=day&product=deck">예약 신청</a>'),
+    ]
+    guide = [("일반 캠핑사이트와 캠핑스테이는 다른 상품이에요", "일반 캠핑사이트는 텐트를 직접 가져와 치는 야영장이고, 캠핑스테이는 방갈로 숙소에 개별 캠핑사이트가 붙은 숙박 상품이에요. 당일 캠프닉은 숙박 없이 낮에 이용하는 공간 대여예요."),
+             ("예약은 이렇게", "캠핑스테이 1·2는 온라인 예약 신청으로, 일반 캠핑사이트는 카카오톡이나 전화로 날짜·인원·차량 대수를 알려주시면 가능 여부를 확인해 드려요."),
+             ("반려견과 함께", POL["pet_rule"] + ". 대형견은 사전 문의 후 안내드려요."),
+             ("캠핑하면서 같이 쓰는 시설", "키즈 놀이시설·물놀이장(시즌 운영), 반려견 운동장, 바베큐, 불멍존, 로비 매점을 함께 이용할 수 있어요. 시설별 이용 조건과 요금은 각 안내 페이지를 확인해 주세요.")]
+    gd = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in guide)
+    mix = [("키즈 놀이시설", "/day/kids.html", "kids/overview"), ("반려견 운동장", "/rooms/301.html", "pet/insta-dogpool-swim"), ("바베큐", "/day/bbq.html", "day/bbq-set"),
+           ("불멍존", "/day/fire.html", "g/campfire-zone-02"), ("카페·매점", "/day/cafe.html", "site/ig-lobby"), ("객실 숙박", "/rooms/", "rooms/ig-room-1")]
+    mix_html = "".join(f'<a class="cat" href="{BASE}{h}">{img(ph, t, sizes="(max-width:760px) 50vw, 16vw")}<div class="cat-t"><b>{e(t)}</b></div></a>' for t, h, ph in mix)
+    lslugs = {l["slug"] for l in LANDINGS}
+    rel = [(t, h) for t, h in [("청주 캠핑", "/cheongju/cheongju-camping-stay.html"), ("청주 캠프닉", "/cheongju/cheongju-campnic.html"), ("청주 글램핑", "/cheongju/cheongju-glamping.html"),
+                               ("청주 불멍", "/cheongju/cheongju-winter-fire.html"), ("충북 캠핑스테이", "/cheongju/chungbuk-camping-stay.html"), ("대전 근교 캠핑스테이", "/cheongju/daejeon-near-camping-stay.html")]
+           if h.split("/")[-1][:-5] in lslugs]
+    rel += [(t["title"].split(" — ")[0], f"/story/{t['slug']}.html") for t in STORIES if t["slug"] in ("cheongju-kids-camping-stay", "dog-camping-first-time", "kids-campfire-safety", "dog-campfire-safety")]
+    gal = [k for l, k in D["gallery"] if l in ("캠핑장", "캠핑스테이", "불멍존")][:12]
+    body = f"""<section class="page-head camp-head"><div class="wrap"><p class="eyebrow dark">OKA CAMP · MIWON · OKHWA</p><h1>우리 가족의 자연 속 캠핑, 청주 미원 오카맨션 캠핑장</h1>
+<p>자연 속에서 놀고, 먹고, 쉬는 오카만의 캠핑여행. 옥화구곡 가까운 청주 미원에서 텐트 캠핑, 방갈로 캠핑스테이, 숙박 없는 캠프닉까지 골라 보세요.</p>
+<div class="hero-cta">{_ask_btns("카카오톡 캠핑 문의")}</div></div></section>
+<section class="sec pt0"><div class="wrap"><h2>캠핑 상품 고르기</h2><div class="cp-grid">{"".join(cards)}</div></div></section>
+<section class="sec tint"><div class="wrap">{swipe(gal, "오카맨션 캠핑장") if gal else ""}<h2>캠핑 이용안내</h2><div class="faq">{gd}</div></div></section>
+<section class="sec"><div class="wrap"><h2>캠핑하고 함께 즐기기</h2><div class="cat-grid six">{mix_html}</div></div></section>
+<section class="sec pt0"><div class="wrap narrow"><h2>캠핑 여행 정보</h2>{_links(rel)}</div></section>"""
+    ld = [{"@context": "https://schema.org", "@type": "Campground", "name": f"{S['name']} 캠핑장 (OKA CAMP)", "url": f"{S['url']}/camp/",
+           "image": f"{S['url']}/assets/img/g/cheongju-campsite-03.jpg", "telephone": S["phone"], "petsAllowed": True,
+           "address": {"@type": "PostalAddress", "streetAddress": "미원면 운암옥화길 186-16", "addressLocality": "청주시 상당구", "addressRegion": "충청북도", "addressCountry": "KR"}},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in guide]},
+          breadcrumb([("홈", "/"), ("캠핑예약", "/camp/")])]
+    layout("/camp/", f"청주 캠핑장 · 미원 옥화 캠핑 예약 | {S['name']} 캠핑사이트·캠핑스테이·캠프닉",
+           "청주 미원 오카맨션 캠핑장 — 개인 텐트 야영사이트, 방갈로+개별 캠핑사이트 캠핑스테이 1·2, 숙박 없는 당일 캠프닉. 반려견 동반, 키즈시설·바베큐·불멍 함께.",
+           body, og_img="g/cheongju-campsite-03", jsonld=ld)
+
+
+def build_group():
+    kinds = [("가족 모임", "site/okamansion-aerial-pool", "여러 가족이 함께 오는 날", ["객실 여러 개를 나란히 예약", "바베큐·불멍으로 저녁 모임", "아이는 키즈시설, 강아지는 애견존"]),
+             ("어린이집 · 유치원", "kids/overview", "아이들 체험 나들이", ["키즈 놀이시설·물놀이장(시즌 운영)", "보호자·선생님 휴식 공간", "인원과 시간에 맞춰 공간 안내"]),
+             ("기업 · 동호회", "day/ig-bigpool", "워크숍 · 야유회", ["숙박 + 바베큐 단체 식사", "데크존·로비 공용 공간", "인원과 일정에 맞춰 견적 안내"])]
+    cards = "".join(f'<article class="cp-card"><div class="cp-img">{img(ph, t + " 단체예약 - 오카맨션", sizes="(max-width:760px) 100vw, 33vw")}</div><div class="cp-body"><p class="kicker">{e(sub)}</p><h3>{e(t)}</h3><ul class="cp-li">{"".join(f"<li>{e(x)}</li>" for x in li)}</ul></div></article>' for t, ph, sub, li in kinds)
+    steps = ["방문 날짜와 숙박 여부(당일·1박)", "어른·아이 인원, 반려견 동반 여부", "필요한 공간(객실 수, 바베큐, 데크, 키즈시설)", "도착·출발 예정 시간"]
+    lslugs = {l["slug"] for l in LANDINGS}
+    rel = [(t, h) for t, h in [("청주 단체 펜션", "/cheongju/cheongju-group-pension.html"), ("청주 가족 펜션", "/cheongju/cheongju-family-pension.html"), ("대전 근교 가족여행", "/cheongju/daejeon-near-family-trip.html")] if h.split("/")[-1][:-5] in lslugs]
+    body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">GROUP</p><h1>청주 단체예약 — 가족 · 어린이집 · 기업 모임</h1>
+<p>여럿이 함께 오는 날은 공간과 일정을 먼저 맞춰 드려요. 아래 내용을 카카오톡이나 전화로 알려주시면 가능한 객실·공간과 요금을 안내해 드립니다.</p>
+<div class="hero-cta">{_ask_btns("카카오톡 단체 문의")}</div></div></section>
+<section class="sec pt0"><div class="wrap"><div class="cp-grid three">{cards}</div></div></section>
+<section class="sec tint"><div class="wrap narrow"><h2>문의할 때 알려주세요</h2><ol class="g-steps">{"".join(f"<li>{e(x)}</li>" for x in steps)}</ol>
+<p class="note">객실 {len(D['rooms'])}개, 대형 야외수영장, 키즈 놀이시설, 실내·야외 바베큐장, 애견운동장이 한곳에 있어요. 시설별 운영 기간과 요금은 상담 때 함께 안내드려요.</p>
+<div class="hero-cta">{_ask_btns()}<a class="btn ghost" href="{BASE}/reserve.html">온라인 예약 신청</a></div>
+{f'<h2>함께 보기</h2>{_links(rel)}' if rel else ''}</div></section>"""
+    layout("/group/", f"청주 단체예약 · 단체 펜션 · 어린이집 나들이 · 워크숍 | {S['name']}",
+           "청주 미원 오카맨션 단체예약 — 가족 모임, 어린이집·유치원 나들이, 기업·동호회 워크숍. 객실·바베큐·수영장·키즈시설을 인원과 일정에 맞춰 안내해 드려요.",
+           body, og_img="site/okamansion-aerial-pool", jsonld=[breadcrumb([("홈", "/"), ("단체예약", "/group/")])])
+
+
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "assets/js"), exist_ok=True)
-    build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_news(); build_misc()
+    build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_news(); build_camp(); build_group(); build_misc()
     print(f"{len(PAGES)} pages built")
