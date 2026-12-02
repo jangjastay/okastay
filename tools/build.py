@@ -625,7 +625,7 @@ def reorder_home(body):
         tag = sec[:200]
         for n, key in enumerate(HOME_ORDER):
             if key in ("hero", "trust", "core4"):
-                if f'class="{key}' in tag:
+                if f'class="{key}' in tag or f' {key}"' in tag:
                     return n
             elif key in sec[:1500]:
                 return n
