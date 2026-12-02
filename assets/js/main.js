@@ -145,3 +145,15 @@
     if (ev.key === 'Escape') document.querySelectorAll('.nav-dd[open]').forEach(function (d) { d.removeAttribute('open'); });
   });
 })();
+
+// 모바일 전체 메뉴
+(function () {
+  var m = document.getElementById('m-menu'); if (!m) return;
+  var burger = document.querySelector('.m-burger');
+  function open() { m.hidden = false; document.body.classList.add('m-lock'); if (burger) burger.setAttribute('aria-expanded', 'true'); }
+  function close() { m.hidden = true; document.body.classList.remove('m-lock'); if (burger) burger.setAttribute('aria-expanded', 'false'); }
+  document.querySelectorAll('.m-burger,.m-open').forEach(function (b) { b.addEventListener('click', open); });
+  m.querySelector('.m-close').addEventListener('click', close);
+  m.addEventListener('click', function (e) { if (e.target === m) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
+})();

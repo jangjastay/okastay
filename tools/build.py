@@ -152,6 +152,7 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
     <nav class="nav" aria-label="주요 메뉴">{nav}</nav>
     <a class="top-call" href="tel:{e(S['phone'])}" aria-label="전화 예약 {e(S['phone'])}"><i>☎</i><span><small>전화 예약</small>{e(S['phone'])}</span></a>
     <a class="btn sm" href="{BASE}/reserve.html">예약 신청</a>
+    <button class="m-burger" type="button" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="m-menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 <main id="main">
@@ -174,6 +175,7 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
 </footer>
 <a class="fab" href="{BASE}/reserve.html">예약 신청</a>
 <a class="call-fab" href="tel:{e(S['phone'])}" aria-label="전화 예약 {e(S['phone'])}">☎<span>전화</span></a>
+{mobile_menu(path)}
 <script src="{BASE}/assets/js/config.js"></script>
 <script src="{BASE}/assets/js/main.js?v={asset_v('assets/js/main.js')}" defer></script>
 {"".join(f'<script src="{BASE}/assets/js/{s}?v={asset_v("assets/js/" + s)}" defer></script>' for s in scripts)}
@@ -190,6 +192,28 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
 
 # ---------- 조각 ----------
 STD = [r["slug"] for r in D["rooms"] if r["group"] == "standard"]
+
+
+def mobile_menu(path):
+    def cur(h):
+        return ' aria-current="page"' if (h == "/" and path == "/") or (h != "/" and path.startswith(h)) else ""
+    main = [("🏠", "홈", "/"), ("📋", "이용안내", "/guide.html"), ("🛏️", "객실", "/rooms/"), ("☀️", "당일 이용", "/day/"),
+            ("📸", "둘러보기", "/space/"), ("⭐", "후기", "/reviews.html"), ("📰", "소식", "/news/"), ("🗺️", "청주 펜션 찾기", "/cheongju/"),
+            ("📖", "여행 가이드", "/story/"), ("🖼️", "사진 갤러리", "/gallery.html")]
+    items = "".join(f'<a href="{BASE}{h}"{cur(h)}><i>{ic}</i>{t}</a>' for ic, t, h in main)
+    fun = "".join(f'<a href="{BASE}/fun/{p}"><i>{ic}</i>{e(t)}</a>' for p, ic, t, _ in FUN_PAGES)
+    tabs = [("🏠", "홈", "/"), ("🛏️", "객실", "/rooms/"), ("☀️", "당일", "/day/"), ("📅", "예약", "/reserve.html")]
+    tab_html = "".join(f'<a href="{BASE}{h}"{cur(h)}><i>{ic}</i><span>{t}</span></a>' for ic, t, h in tabs)
+    return f"""<nav class="m-tabs" aria-label="모바일 바로가기">{tab_html}<button type="button" class="m-open"><i>☰</i><span>전체메뉴</span></button></nav>
+<div class="m-menu" id="m-menu" hidden>
+  <div class="m-menu-in" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+    <div class="m-menu-head"><b>OKA</b> 오카맨션<button type="button" class="m-close" aria-label="메뉴 닫기">✕</button></div>
+    <div class="m-cta"><a class="btn" href="{BASE}/reserve.html">온라인 예약 문의</a><a class="btn ghost" href="tel:{e(S['phone'])}">☎ {e(S['phone'])}</a><a class="btn kakao" href="{e(S['kakao_channel'])}" target="_blank" rel="noopener">카카오톡 상담</a></div>
+    <p class="m-h">메뉴</p><div class="m-grid">{items}</div>
+    <p class="m-h">🐾 댕댕이 놀이터</p><div class="m-grid">{fun}<a href="{BASE}/fun/"><i>🐾</i>전체 보기</a></div>
+    <p class="m-addr">{e(S['address'])}</p>
+  </div>
+</div>"""
 
 
 def cover_of(r):
