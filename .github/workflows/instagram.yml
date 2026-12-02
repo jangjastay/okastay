@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install pillow==10.4.0
+      - run: pip install pillow
       - name: Download new Instagram photos/videos
         run: python3 tools/ig_import.py
       - name: Commit
