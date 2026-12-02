@@ -443,7 +443,9 @@ function kakaoOn() {
  * 처음 한 번: 설정 탭에 '인스타 토큰'을 넣고 → igSetup 실행 → '인스타 자동게시 사용'을 Y로.
  */
 var IG_QUEUE = 'https://okastay.kr/ig/queue.json';
-var IG_API = 'https://graph.instagram.com/v21.0/';
+var IG_API = 'https://graph.facebook.com/v21.0/';      // 시스템 사용자 토큰(EAA…) — 만료 없음
+var IG_API_IG = 'https://graph.instagram.com/v21.0/';  // 인스타 로그인 토큰(IG…)
+var IG_USER_DEFAULT = '17841460793094582';             // @stay_oka 인스타 계정 ID (비즈니스 설정에서 확인)
 var SHEET_IG = '인스타';
 
 function setSetting_(name, value) {
@@ -454,7 +456,8 @@ function setSetting_(name, value) {
 
 function igCall_(method, path, params) {
   var opt = { method: method, muteHttpExceptions: true };
-  var url = IG_API + path;
+  var tok = String(params.access_token || '');
+  var url = (tok.indexOf('IG') === 0 ? IG_API_IG : IG_API) + path;
   if (method === 'post') opt.payload = params;
   else url += '?' + Object.keys(params).map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
   var res = UrlFetchApp.fetch(url, opt), j = {};
@@ -478,8 +481,10 @@ function igSetup() {
   setup();
   var S = settings_(), tok = String(S['인스타 토큰'] || '').trim();
   if (!tok) throw new Error('설정 탭 "인스타 토큰" 칸에 토큰을 먼저 넣어주세요.');
-  var me = igCall_('get', 'me', { fields: 'user_id,username,account_type', access_token: tok });
-  setSetting_('인스타 계정ID', String(me.user_id));
+  var uid = String(S['인스타 계정ID'] || '').trim() || IG_USER_DEFAULT;
+  var me = igCall_('get', uid, { fields: 'id,username', access_token: tok });
+  setSetting_('인스타 계정ID', String(me.id));
+  me.user_id = me.id; me.account_type = 'BUSINESS';
   ensure_(book_(), SHEET_IG, ['게시시각', '순번', '게시물', '결과', '인스타 링크']);
   ScriptApp.getProjectTriggers().forEach(function (t) { if (/^ig(Post|Refresh)$/.test(t.getHandlerFunction())) ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('igPost').timeBased().everyDays(1).atHour(19).inTimezone('Asia/Seoul').create();
@@ -490,7 +495,7 @@ function igSetup() {
 /** 토큰 60일 만료 전에 연장 (igSetup이 1주일마다 실행되게 걸어둠) */
 function igRefresh() {
   var tok = String(settings_()['인스타 토큰'] || '').trim();
-  if (!tok) return;
+  if (!tok || tok.indexOf('IG') !== 0) return;  // 시스템 사용자 토큰은 만료가 없어 연장 불필요
   var res = UrlFetchApp.fetch('https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=' + encodeURIComponent(tok), { muteHttpExceptions: true });
   var j = JSON.parse(res.getContentText());
   if (j.access_token) setSetting_('인스타 토큰', j.access_token);
@@ -501,7 +506,7 @@ function igRefresh() {
 function igPost(force) {
   var S = settings_();
   if (force !== true && String(S['인스타 자동게시 사용']).trim().toUpperCase() !== 'Y') return;
-  var tok = String(S['인스타 토큰'] || '').trim(), uid = String(S['인스타 계정ID'] || '').trim();
+  var tok = String(S['인스타 토큰'] || '').trim(), uid = String(S['인스타 계정ID'] || '').trim() || IG_USER_DEFAULT;
   var ss = book_(), log = ensure_(ss, SHEET_IG, ['게시시각', '순번', '게시물', '결과', '인스타 링크']);
   var n = Math.max(0, log.getLastRow() - 1);
   var stamp = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm');
