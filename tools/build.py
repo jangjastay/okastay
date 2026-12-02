@@ -1170,32 +1170,31 @@ def build_reserve():
     layout("/reserve.html", f"예약 신청 | {S['name']}", "오카맨션 직접 예약 신청 — 숙박·당일 이용, 반려견·인원·옵션 요금 자동 계산.", body, scripts=("reserve.js",))
 
 
+NAVER_RV = sorted(json.load(open(os.path.join(ROOT, "data", "naver_reviews.json"), encoding="utf-8")), key=lambda r: r["date"], reverse=True)
+
+
+def naver_card(r):
+    room = (r.get("room") or "").split("(")[0].strip()
+    meta = f'{e(r["who"])} · {e(r["date"].replace("-", "."))}' + (f' · {e(room)}' if room else "")
+    stars = "★" * int(round(r.get("rating") or 5))
+    ph = ""
+    if r["photos"]:
+        ph = '<div class="nr-ph">' + "".join(
+            f'<a href="{BASE}/assets/img/{k}.jpg" target="_blank" rel="noopener">{img(k, "오카맨션 방문자 리뷰 사진", sizes="240px")}</a>' for k in r["photos"]) + "</div>"
+    txt = f'<p class="nr-tx">{e(r["text"])}</p>' if r["text"] else ""
+    return f'<article class="nr"><div class="nr-meta"><b>{meta}</b><span class="nr-st">{stars}</span></div>{ph}{txt}</article>'
+
+
 def build_reviews():
-    groups = [("반려견과 함께", lambda r: any(k in r["text"] for k in ["강아지", "반려", "애견", "댕댕"])),
-              ("아이와 물놀이", lambda r: "pool" in r["topics"] or "warm-pool" in r["topics"]),
-              ("바비큐 · 데크", lambda r: "bbq" in r["topics"] or "deck" in r["topics"])]
-    used, secs = set(), ""
-    recent = [r for r in D["reviews"] if r.get("recent")]
-    used |= {i for i, r in enumerate(D["reviews"]) if r.get("recent")}
-    guest = [k for _, k in D["gallery"] if "guest-photo" in k][:30]
-    if recent:
-        secs += (f'<section class="sec pt0"><div class="wrap"><h2>최근 방문자 리뷰</h2><p class="h-sub">네이버 플레이스에 남겨주신 리뷰를 원문 그대로 옮겼어요.</p>'
-                 f'{review_cards(recent, "rv-grid rv-long")}</div></section>')
-    if guest:
-        secs += (f'<section class="sec pt0"><div class="wrap"><h2>손님들이 찍은 사진</h2><p class="h-sub">네이버 리뷰에 올라온 방문 사진이에요. 얼굴은 모자이크했어요.</p>'
-                 f'{swipe(guest, "오카맨션 방문 후기 사진")}<p><a class="more" href="{BASE}/gallery.html">사진 더 보기 ›</a></p></div></section>')
-    for title, f in groups:
-        items = [r for i, r in enumerate(D["reviews"]) if i not in used and f(r)]
-        used |= {i for i, r in enumerate(D["reviews"]) if r in items}
-        if items:
-            secs += f'<section class="sec pt0"><div class="wrap"><h2>{e(title)}</h2>{review_cards(items)}</div></section>'
-    rest = [r for i, r in enumerate(D["reviews"]) if i not in used]
-    if rest:
-        secs += f'<section class="sec pt0"><div class="wrap"><h2>객실 · 휴식</h2>{review_cards(rest)}</div></section>'
+    n_ph = sum(len(r["photos"]) for r in NAVER_RV)
+    cards = "".join(naver_card(r) for r in NAVER_RV)
+    secs = (f'<section class="sec pt0"><div class="wrap narrow"><h2>네이버 방문자 리뷰 {len(NAVER_RV)}건</h2>'
+            f'<p class="h-sub">최근 리뷰부터 순서대로, 사진 {n_ph}장과 글을 원문 그대로 옮겼어요. 얼굴이 보이는 사진은 모자이크했어요.</p>'
+            f'<div class="nr-list">{cards}</div></div></section>')
     body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">REVIEWS</p><h1>청주 애견펜션 오카맨션 실제 후기</h1>
-<p>네이버에 남겨주신 후기 {D.get('review_total', '')}여 건 중 일부를 원문 그대로 옮겼습니다. 아이디는 일부 가렸어요.</p>{naver_badge()}<div class="breed-chips" style="margin-top:14px"><span>주제별 후기</span>{"".join(f'<a class="chip-link" href="{BASE}/reviews/{t[0]}.html">{e(t[1])}</a>' for t in RV_TOPICS)}</div></div></section>{secs}
+<p>네이버 플레이스에 남겨주신 방문자 리뷰를 사진과 함께 옮겼습니다. 아이디는 일부 가렸어요.</p>{naver_badge()}<div class="breed-chips" style="margin-top:14px"><span>주제별 후기</span>{"".join(f'<a class="chip-link" href="{BASE}/reviews/{t[0]}.html">{e(t[1])}</a>' for t in RV_TOPICS)}</div></div></section>{secs}
 <section class="sec tint"><div class="wrap narrow center"><h2>다음 후기의 주인공이 되어주세요</h2><a class="btn lg" href="{BASE}/reserve.html">예약 신청</a> {contact_btns()}</div></section>"""
-    layout("/reviews.html", f"후기 | {S['name']} 청주 애견동반 펜션 실제 이용 후기", "오카맨션 실제 네이버 이용 후기 — 반려견 동반 숙박, 아이 물놀이, 바비큐, 301호 단독 애견운동장 후기.", body)
+    layout("/reviews.html", f"후기 | {S['name']} 청주 애견동반 펜션 실제 이용 후기 {len(NAVER_RV)}건", f"오카맨션 네이버 방문자 리뷰 {len(NAVER_RV)}건과 손님 사진 {n_ph}장 — 반려견 동반 숙박, 아이 물놀이, 바비큐, 301호 단독 애견운동장 후기.", body)
 
 
 
