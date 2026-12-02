@@ -604,3 +604,15 @@ p{margin:0 0 1em}
   .m-addr{margin-top:18px;font-size:.82rem;color:var(--sub)}
   body.m-lock{overflow:hidden}
 }
+/* 히어로 사진 잘림 없이 전체 보이기 */
+@media(min-width:1101px){
+  .hero{min-height:calc(100vw * 0.6);max-height:none}
+  .hero-bg{object-position:center center}
+  .hero-in{padding-top:60px}
+}
+@media(max-width:1100px){
+  .hero{display:block;min-height:0;background:var(--forest)}
+  .hero-bg{position:static;display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;object-position:center}
+  .hero-shade{display:none}
+  .hero-in{padding:22px 0 30px}
+}
