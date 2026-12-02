@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1d2620">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<title>오카맨션 방문 통계</title>
+<style>
+:root{--bg:#f4f1ea;--paper:#fff;--ink:#1d2620;--sub:#66706a;--line:#e3ddd2;--or:#d9703a;--gr:#2f8f5b;--bl:#2f6fd8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px}
+header b{font-size:1.05rem}header .sp{flex:1}header a,header button{background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:.85rem;text-decoration:none}
+main{padding:8px 12px 60px;max-width:980px;margin:0 auto}
+.per{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}.per button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;color:var(--sub)}
+.per button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}.tile small{color:var(--sub);font-weight:700;font-size:.78rem}.tile b{display:block;font-size:1.7rem;line-height:1.2;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}.card h2{font-size:1rem;margin:0 0 10px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:160px;padding-top:16px}
+.chart div{flex:1;background:var(--gr);border-radius:4px 4px 0 0;position:relative;min-height:2px}
+.chart div span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:.68rem;color:var(--sub)}
+.xl{display:flex;gap:3px;font-size:.62rem;color:var(--sub)}.xl i{flex:1;text-align:center;font-style:normal;overflow:hidden;white-space:nowrap}
+.bar{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;align-items:center;margin:6px 0;font-size:.9rem}
+.bar .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .b{background:#eee8dc;border-radius:6px;height:14px;overflow:hidden}.bar .b i{display:block;height:100%;background:var(--or)}
+.bar .n{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--sub);font-weight:700}
+td.r{text-align:right;font-variant-numeric:tabular-nums}.muted{color:var(--sub);font-size:.82rem}
+.login{max-width:360px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.login input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:10px 0}.login button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:inherit;font-weight:800}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.bar{grid-template-columns:90px 1fr 56px}.tile b{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:40px;text-align:center">불러오는 중…</p></div>
+<script src="/assets/js/config.js"></script>
+<script>
+(function(){
+var C=window.OKA||{},URL_=C.appsScriptUrl,K='oka_admin_key',key='',days=30,data=null,gsc=null;
+try{key=localStorage.getItem(K)||''}catch(e){}
+var app=document.getElementById('app');
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function post(b){return fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function login(msg){
+  app.innerHTML='<div class="login"><b>방문 통계</b><p class="muted">관리자 화면과 같은 비밀번호예요.</p>'+(msg?'<p style="color:#c94a3d">'+esc(msg)+'</p>':'')+
+  '<input id="pw" type="password" placeholder="비밀번호" autocomplete="current-password"><button id="go">보기</button></div>';
+  var go=function(){key=document.getElementById('pw').value.trim();load()};
+  document.getElementById('go').onclick=go;document.getElementById('pw').onkeydown=function(e){if(e.key==='Enter')go()};
+}
+function load(){
+  if(!key)return login();
+  app.innerHTML='<p style="padding:40px;text-align:center">불러오는 중…</p>';
+  post({admin:'stats',key:key,days:days}).then(function(j){
+    if(!j.ok){try{localStorage.removeItem(K)}catch(e){}key='';return login(j.message||'불러오지 못했어요.')}
+    try{localStorage.setItem(K,key)}catch(e){}
+    data=j;render();
+  }).catch(function(){login('연결에 실패했어요. 잠시 뒤 다시 시도하세요.')});
+  if(!gsc)fetch('/data/gsc_queries.json?t='+Date.now()).then(function(r){return r.json()}).then(function(g){gsc=g;if(data)render()}).catch(function(){});
+}
+function count(arr,f){var m={};arr.forEach(function(x){var k=f(x)||'(없음)';m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
+function bars(list,total,lim){total=total||1;return list.slice(0,lim||12).map(function(x){var p=Math.round(x[1]*100/total);return '<div class="bar"><span class="t" title="'+esc(x[0])+'">'+esc(x[0])+'</span><span class="b"><i style="width:'+Math.max(p,2)+'%"></i></span><span class="n">'+x[1]+' · '+p+'%</span></div>'}).join('')||'<p class="muted">아직 기록이 없어요.</p>'}
+function kday(d){return d.slice(5).replace('-','/')}
+function render(){
+  var v=data.visits,today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+  var byDay={};for(var i=0;i<days;i++){var d=new Date(Date.now()+9*3600000-i*86400000).toISOString().slice(0,10);byDay[d]=0}
+  v.forEach(function(x){if(x.d in byDay)byDay[x.d]++});
+  var ds=Object.keys(byDay).sort(),max=Math.max.apply(null,ds.map(function(d){return byDay[d]}).concat([1]));
+  var tot=v.length,uniq={};v.forEach(function(x){uniq[x.v+x.s]=1});
+  var showN=days<=31;
+  var chart='<div class="chart">'+ds.map(function(d){return '<div style="height:'+(byDay[d]*100/max)+'%" title="'+d+' '+byDay[d]+'명">'+(showN&&byDay[d]?'<span>'+byDay[d]+'</span>':'')+'</div>'}).join('')+'</div>'+
+    '<div class="xl">'+ds.map(function(d,i){return '<i>'+((days<=14||i%Math.ceil(days/10)===0)?kday(d):'')+'</i>'}).join('')+'</div>';
+  var src=count(v,function(x){return x.s}),page=count(v,function(x){return x.p}),dev=count(v,function(x){return x.m}),q=count(v.filter(function(x){return x.q}),function(x){return x.q});
+  var refs=count(v.filter(function(x){return x.r}),function(x){try{var u=new URL(x.r);return u.hostname.replace(/^www\./,'')+u.pathname.slice(0,30)}catch(e){return x.r}});
+  var g='';
+  if(gsc&&gsc.queries){var imp=0,cl=0;gsc.queries.forEach(function(x){imp+=x.impressions||0;cl+=x.clicks||0});
+    g='<div class="card"><h2>구글 검색 노출 (서치콘솔, '+esc(gsc.updated||'')+' 기준 최근 28일)</h2><p>노출 <b>'+imp+'</b>회 · 클릭 <b>'+cl+'</b>회</p><table><tr><th>검색어</th><th class="r">노출</th><th class="r">클릭</th><th class="r">순위</th></tr>'+
+    gsc.queries.slice(0,15).map(function(x){return '<tr><td>'+esc(x.query)+'<div class="muted">'+esc((x.page||'').replace('https://okastay.kr',''))+'</div></td><td class="r">'+x.impressions+'</td><td class="r">'+x.clicks+'</td><td class="r">'+(x.position||'')+'</td></tr>'}).join('')+'</table></div>'}
+  app.innerHTML='<header><b>방문 통계</b><span class="sp"></span><a href="/admin/">예약 관리</a><button id="rf">새로고침</button></header><main>'+
+   '<div class="per">'+[[1,'오늘'],[7,'7일'],[30,'30일'],[90,'90일']].map(function(p){return '<button data-d="'+p[0]+'" class="'+(p[0]===days?'on':'')+'">'+p[1]+'</button>'}).join('')+'</div>'+
+   '<div class="tiles"><div class="tile"><small>오늘 방문자</small><b>'+(byDay[today]||0)+'</b></div><div class="tile"><small>'+days+'일 방문자 (일별 합)</small><b>'+tot+'</b></div>'+
+   '<div class="tile"><small>하루 평균</small><b>'+(tot/days).toFixed(1)+'</b></div><div class="tile"><small>예약 신청</small><b>'+data.requests.length+'</b></div><div class="tile"><small>인스타 게시 (누적)</small><b>'+data.igPosts+'</b></div></div>'+
+   '<div class="card"><h2>날짜별 방문자 <span class="muted">— 같은 사람은 하루 1명으로만 셉니다</span></h2>'+chart+'</div>'+
+   '<div class="grid2"><div class="card"><h2>어디서 들어왔나 (유입 경로)</h2>'+bars(src,tot)+'</div><div class="card"><h2>처음 본 페이지</h2>'+bars(page,tot,12)+'</div></div>'+
+   '<div class="grid2"><div class="card"><h2>들어온 주소 (사이트별)</h2>'+bars(refs,refs.reduce(function(a,b){return a+b[1]},0),12)+'</div><div class="card"><h2>기기 · 검색어</h2>'+bars(dev,tot)+(q.length?'<h2 style="margin-top:14px">검색어 (네이버 등에서 넘어온 경우만)</h2>'+bars(q,q.reduce(function(a,b){return a+b[1]},0),10):'')+'</div></div>'+
+   g+
+   '<div class="card"><h2>최근 방문 기록</h2><table><tr><th>날짜</th><th>방문자</th><th>유입</th><th>첫 페이지</th></tr>'+
+   v.slice(-80).reverse().map(function(x){return '<tr><td>'+kday(x.d)+' '+esc(x.t)+'</td><td>#'+esc(x.v)+' <span class="muted">'+esc(x.m)+'</span></td><td>'+esc(x.s)+(x.q?'<div class="muted">"'+esc(x.q)+'"</div>':'')+'</td><td>'+esc(x.p)+'</td></tr>'}).join('')+'</table>'+
+   '<p class="muted">방문자는 이름·전화번호 없이 기기마다 만든 임의 번호(끝 4자리)로만 구분해요. 사장님·직원이 관리자 화면에 로그인한 기기는 집계에서 빠져요.</p></div></main>';
+  [].forEach.call(document.querySelectorAll('.per button'),function(b){b.onclick=function(){days=+b.dataset.d;load()}});
+  document.getElementById('rf').onclick=load;
+}
+load();
+})();
+</script>
+</body>
+</html>

@@ -157,3 +157,29 @@
   m.addEventListener('click', function (e) { if (e.target === m) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
 })();
+
+/* 방문 통계: 하루에 한 사람은 한 번만 기록 (개인정보 없이 임의 ID) */
+(function () {
+  try {
+    var C = window.OKA || {};
+    if (!C.appsScriptUrl || navigator.webdriver || /bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent)) return;
+    if (location.pathname.indexOf('/admin') === 0 || localStorage.getItem('oka_admin_key')) return;  // 사장님·직원 방문 제외
+    var day = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+    if (localStorage.getItem('oka_hit_day') === day) return;
+    var vid = localStorage.getItem('oka_vid');
+    if (!vid) { vid = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)); localStorage.setItem('oka_vid', vid); }
+    var ref = document.referrer || '', host = '', q = '';
+    try { var u = new URL(ref); host = u.hostname; q = u.searchParams.get('query') || u.searchParams.get('q') || u.searchParams.get('oquery') || ''; } catch (e) { }
+    var sp = new URLSearchParams(location.search), utm = sp.get('utm_source') || '';
+    var UTM = { instagram: '인스타그램', ig: '인스타그램', kakao: '카카오', naver: '네이버', blog: '네이버 블로그', place: '네이버 플레이스', danggeun: '당근', google: '구글' };
+    var src = utm ? (UTM[utm.toLowerCase()] || utm) :
+      /blog\.naver/.test(host) ? '네이버 블로그' : /map\.naver|place\.naver|m\.place/.test(host) ? '네이버 지도' : /naver/.test(host) ? '네이버 검색' : /google/.test(host) ? '구글' : /daum|kakao/.test(host) ? (/pf\.kakao|kakao\.com/.test(host) ? '카카오' : '다음') :
+      /bing/.test(host) ? '빙' : /instagram/.test(host) ? '인스타그램' : /facebook|fb\./.test(host) ? '페이스북' : /youtube/.test(host) ? '유튜브' :
+      /okastay\.kr/.test(host) ? '직접' : host ? host.replace(/^www\./, '') : '직접';
+    if (host && /okastay\.kr$/.test(host)) ref = '';
+    var dev = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? '모바일' : 'PC';
+    var body = JSON.stringify({ hit: 1, vid: vid, src: src, ref: ref.slice(0, 200), page: location.pathname + (utm ? '?utm_source=' + utm : ''), dev: dev, q: q.slice(0, 60) });
+    localStorage.setItem('oka_hit_day', day);
+    fetch(C.appsScriptUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, keepalive: true }).catch(function () { localStorage.removeItem('oka_hit_day'); });
+  } catch (e) { }
+})();
