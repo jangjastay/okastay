@@ -1175,6 +1175,15 @@ def build_reviews():
               ("아이와 물놀이", lambda r: "pool" in r["topics"] or "warm-pool" in r["topics"]),
               ("바비큐 · 데크", lambda r: "bbq" in r["topics"] or "deck" in r["topics"])]
     used, secs = set(), ""
+    recent = [r for r in D["reviews"] if r.get("recent")]
+    used |= {i for i, r in enumerate(D["reviews"]) if r.get("recent")}
+    guest = [k for _, k in D["gallery"] if "guest-photo" in k][:30]
+    if recent:
+        secs += (f'<section class="sec pt0"><div class="wrap"><h2>최근 방문자 리뷰</h2><p class="h-sub">네이버 플레이스에 남겨주신 리뷰를 원문 그대로 옮겼어요.</p>'
+                 f'{review_cards(recent, "rv-grid rv-long")}</div></section>')
+    if guest:
+        secs += (f'<section class="sec pt0"><div class="wrap"><h2>손님들이 찍은 사진</h2><p class="h-sub">네이버 리뷰에 올라온 방문 사진이에요. 얼굴은 모자이크했어요.</p>'
+                 f'{swipe(guest, "오카맨션 방문 후기 사진")}<p><a class="more" href="{BASE}/gallery.html">사진 더 보기 ›</a></p></div></section>')
     for title, f in groups:
         items = [r for i, r in enumerate(D["reviews"]) if i not in used and f(r)]
         used |= {i for i, r in enumerate(D["reviews"]) if r in items}

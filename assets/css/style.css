@@ -632,3 +632,4 @@ p{margin:0 0 1em}
   .m-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   .m-burger span{transition:transform .2s,opacity .2s}
 }
+.rv-long blockquote{white-space:pre-line}.rv-grid.rv-long{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.review blockquote{white-space:pre-line}
