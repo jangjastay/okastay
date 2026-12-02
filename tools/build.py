@@ -1535,9 +1535,9 @@ def build_misc():
 
 
 # ---------- 캠핑예약 · 단체예약 ----------
-def _ask_btns(label="카카오톡 예약 문의"):
+def _ask_btns(label="카카오톡 예약 문의", short=False):
     return (f'<a class="btn" href="{e(S["kakao_channel"])}" target="_blank" rel="noopener">{label}</a>'
-            f'<a class="btn ghost" href="tel:{e(S["phone"])}">☎ {e(S["phone"])}</a>')
+            f'<a class="btn ghost" href="tel:{e(S["phone"])}">☎ {"전화 문의" if short else e(S["phone"])}</a>')
 
 
 def _links(items):
@@ -1562,7 +1562,7 @@ def build_camp():
     cards = [
         card("g/cheongju-campsite-03", "야영장 · 개인 텐트", "일반 캠핑사이트",
              ["개인 텐트를 가져와 이용하는 야영사이트", "야영장업 등록 사이트 3면", "요금·이용시간·전기·차량 조건은 상담 후 안내"],
-             _ask_btns("예약 문의")),
+             _ask_btns("카톡 문의", short=True)),
         stay(cs["campstay1"]) if "campstay1" in cs else "",
         stay(cs["campstay2"]) if "campstay2" in cs else "",
         card("g/campfire-zone-01", "당일 · 숙박 없이", "당일 캠프닉",
