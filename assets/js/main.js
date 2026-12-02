@@ -117,3 +117,13 @@
     try { navigator.clipboard.writeText(c.dataset.copy); c.textContent = '복사됨'; } catch (e) { prompt('링크', c.dataset.copy); }
   });
 })();
+
+// 댕댕이 놀이터 접이식 메뉴: 바깥을 누르거나 ESC면 닫기
+(function () {
+  document.addEventListener('click', function (ev) {
+    document.querySelectorAll('.nav-dd[open]').forEach(function (d) { if (!d.contains(ev.target)) d.removeAttribute('open'); });
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') document.querySelectorAll('.nav-dd[open]').forEach(function (d) { d.removeAttribute('open'); });
+  });
+})();

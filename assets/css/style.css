@@ -548,3 +548,12 @@ p{margin:0 0 1em}
 .nw-blog time{flex:0 0 auto;color:var(--sub);font-size:.85rem;min-width:44px;padding-top:2px}.nw-year{margin:10px 0}.nw-year summary{cursor:pointer;font-weight:700;padding:8px 0}
 .nw-home{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;align-items:start}@media(max-width:760px){.nw-home{grid-template-columns:1fr}}
 .nw-home .nw-blog time{min-width:80px}
+/* 댕댕이 놀이터 접이식 메뉴 */
+.nav-dd{position:relative}.nav-dd summary{list-style:none;cursor:pointer;font-weight:600;color:var(--sub)}
+.nav-dd summary::-webkit-details-marker{display:none}.nav-dd summary::after{content:" ▾";font-size:.8em}.nav-dd[open] summary::after{content:" ▴"}
+.nav-dd[open] summary,.nav-dd[data-cur] summary,.nav-dd summary:hover{color:var(--ink)}.dd-s{display:none}
+.dd-menu{position:absolute;top:calc(100% + 12px);right:-10px;min-width:230px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px;display:grid;gap:2px;z-index:80}
+.dd-menu a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--ink)!important;font-weight:600;white-space:nowrap}
+.dd-menu a:hover{background:var(--bg)}.dd-menu i{font-style:normal}.dd-menu .dd-all{border-top:1px solid var(--line);border-radius:0 0 10px 10px;margin-top:4px;color:var(--sub)!important}
+@media(max-width:760px){.nav-dd summary{font-size:.88rem;padding:6px 8px}.dd-l{display:none}.dd-s{display:inline}
+  .dd-menu{position:fixed;top:auto;bottom:calc(64px + env(safe-area-inset-bottom));left:12px;right:12px;min-width:0}}

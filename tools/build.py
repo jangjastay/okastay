@@ -104,6 +104,9 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
     canonical = S["url"] + path
     og = f'{S["url"]}/assets/img/{og_img or S["hero_photo"]}.jpg'
     nav = "".join(f'<a href="{BASE}{h}"{" aria-current=page" if path.startswith(h) and h != "/" else ""}>{t}</a>' for t, h in NAV)
+    dd = "".join(f'<a href="{BASE}/fun/{p}"><i>{ic}</i>{e(t)}</a>' for p, ic, t, _ in FUN_PAGES)
+    nav += (f'<details class="nav-dd"{" data-cur" if path.startswith("/fun/") else ""}><summary><span class="dd-l">댕댕이 놀이터</span><span class="dd-s">댕댕이</span></summary>'
+            f'<div class="dd-menu">{dd}<a class="dd-all" href="{BASE}/fun/">🐾 전체 보기</a></div></details>')
     lds = [jsonld_business()] + (jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else []))
     verify = ""
     if S["naver_site_verification"]:
