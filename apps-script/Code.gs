@@ -192,6 +192,9 @@ var SETTINGS_ = [
   ['템플릿ID_확정', '', ''],
   ['템플릿ID_취소', '', ''],
   ['템플릿ID_사장님알림', '', '새 예약이 들어오면 아래 번호로 카톡 (관리자 새 예약 알림 템플릿 ID)'],
+  ['인스타 자동게시 사용', 'N', 'Y로 바꾸면 매일 저녁 7시쯤 홈페이지 내용(okastay.kr/ig/queue.json)을 인스타그램에 1개씩 올림'],
+  ['인스타 토큰', '', 'Meta 개발자 앱 → Instagram API → 액세스 토큰 생성에서 받은 장기 토큰. 1주일마다 자동 연장됨'],
+  ['인스타 계정ID', '', '비워두면 igSetup 실행 때 토큰으로 자동 채움'],
   ['새 예약 알림 받을 번호', '010-7369-1855', '사장님·직원 휴대폰. 여러 명이면 쉼표로 구분 (예: 010-1111-2222, 010-3333-4444)']
 ];
 
@@ -433,3 +436,101 @@ function kakaoOn() {
         { '#{상품}': '시험 발송', '#{날짜}': '알림 연결 확인용', '#{이름}': '테스트', '#{연락처}': '-', '#{인원}': '-' })));
     });
 }
+
+
+/* ================= 인스타그램 자동 게시 =================
+ * 홈페이지 빌드가 만든 대기열(ig/queue.json)에서 하루 1개씩 순서대로 올린다.
+ * 처음 한 번: 설정 탭에 '인스타 토큰'을 넣고 → igSetup 실행 → '인스타 자동게시 사용'을 Y로.
+ */
+var IG_QUEUE = 'https://okastay.kr/ig/queue.json';
+var IG_API = 'https://graph.instagram.com/v21.0/';
+var SHEET_IG = '인스타';
+
+function setSetting_(name, value) {
+  var sh = book_().getSheetByName(SHEET_SET), v = sh.getDataRange().getValues();
+  for (var i = 1; i < v.length; i++) if (String(v[i][0]).trim() === name) { sh.getRange(i + 1, 2).setValue(value); return; }
+  sh.appendRow([name, value, '']);
+}
+
+function igCall_(method, path, params) {
+  var opt = { method: method, muteHttpExceptions: true };
+  var url = IG_API + path;
+  if (method === 'post') opt.payload = params;
+  else url += '?' + Object.keys(params).map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
+  var res = UrlFetchApp.fetch(url, opt), j = {};
+  try { j = JSON.parse(res.getContentText()); } catch (x) { j = { error: { message: res.getContentText().slice(0, 200) } }; }
+  if (j.error) throw new Error(j.error.message || JSON.stringify(j.error));
+  return j;
+}
+
+function igWait_(id, tok) {
+  for (var i = 0; i < 20; i++) {
+    var st = igCall_('get', id, { fields: 'status_code', access_token: tok }).status_code;
+    if (st === 'FINISHED') return;
+    if (st === 'ERROR' || st === 'EXPIRED') throw new Error('사진 처리 실패: ' + st);
+    Utilities.sleep(3000);
+  }
+  throw new Error('사진 처리 시간 초과');
+}
+
+/** 처음 한 번 실행: 토큰 확인, 계정ID 채우기, 매일 게시·주간 토큰연장 예약 만들기 */
+function igSetup() {
+  setup();
+  var S = settings_(), tok = String(S['인스타 토큰'] || '').trim();
+  if (!tok) throw new Error('설정 탭 "인스타 토큰" 칸에 토큰을 먼저 넣어주세요.');
+  var me = igCall_('get', 'me', { fields: 'user_id,username,account_type', access_token: tok });
+  setSetting_('인스타 계정ID', String(me.user_id));
+  ensure_(book_(), SHEET_IG, ['게시시각', '순번', '게시물', '결과', '인스타 링크']);
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (/^ig(Post|Refresh)$/.test(t.getHandlerFunction())) ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('igPost').timeBased().everyDays(1).atHour(19).inTimezone('Asia/Seoul').create();
+  ScriptApp.newTrigger('igRefresh').timeBased().everyDays(7).atHour(4).inTimezone('Asia/Seoul').create();
+  Logger.log('연결됨: @' + me.username + ' (' + me.account_type + '), 계정ID ' + me.user_id + ' — 설정 탭에서 "인스타 자동게시 사용"을 Y로 바꾸면 매일 저녁 7시쯤 올라가요.');
+}
+
+/** 토큰 60일 만료 전에 연장 (igSetup이 1주일마다 실행되게 걸어둠) */
+function igRefresh() {
+  var tok = String(settings_()['인스타 토큰'] || '').trim();
+  if (!tok) return;
+  var res = UrlFetchApp.fetch('https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=' + encodeURIComponent(tok), { muteHttpExceptions: true });
+  var j = JSON.parse(res.getContentText());
+  if (j.access_token) setSetting_('인스타 토큰', j.access_token);
+  else Logger.log('토큰 연장 실패: ' + res.getContentText());
+}
+
+/** 매일 실행: 대기열 다음 순번을 인스타에 올림 */
+function igPost(force) {
+  var S = settings_();
+  if (force !== true && String(S['인스타 자동게시 사용']).trim().toUpperCase() !== 'Y') return;
+  var tok = String(S['인스타 토큰'] || '').trim(), uid = String(S['인스타 계정ID'] || '').trim();
+  var ss = book_(), log = ensure_(ss, SHEET_IG, ['게시시각', '순번', '게시물', '결과', '인스타 링크']);
+  var n = Math.max(0, log.getLastRow() - 1);
+  var stamp = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm');
+  try {
+    if (!tok || !uid) throw new Error('설정 탭의 인스타 토큰/계정ID가 비어 있어요 (igSetup 실행 필요)');
+    var q = JSON.parse(UrlFetchApp.fetch(IG_QUEUE + '?t=' + Date.now()).getContentText()).posts;
+    if (!q.length) throw new Error('대기열이 비어 있어요');
+    var done = {}, lv = log.getLastRow() > 1 ? log.getRange(2, 3, log.getLastRow() - 1, 2).getValues() : [];
+    lv.forEach(function (r) { if (r[1] === '게시 완료') done[r[0]] = (done[r[0]] || 0) + 1; });
+    var round = 0; while (q.every(function (x) { return (done[x.id] || 0) > round; })) round++;
+    var p = q.filter(function (x) { return (done[x.id] || 0) <= round; })[0], creation;  // 아직 안 올린 것부터, 다 올렸으면 처음부터 다시
+    if (p.images.length === 1) {
+      creation = igCall_('post', uid + '/media', { image_url: p.images[0], caption: p.caption, access_token: tok }).id;
+    } else {
+      var kids = p.images.slice(0, 10).map(function (u) {
+        var c = igCall_('post', uid + '/media', { image_url: u, is_carousel_item: 'true', access_token: tok }).id;
+        igWait_(c, tok); return c;
+      });
+      creation = igCall_('post', uid + '/media', { media_type: 'CAROUSEL', children: kids.join(','), caption: p.caption, access_token: tok }).id;
+    }
+    igWait_(creation, tok);
+    var media = igCall_('post', uid + '/media_publish', { creation_id: creation, access_token: tok }).id;
+    var link = '';
+    try { link = igCall_('get', media, { fields: 'permalink', access_token: tok }).permalink || ''; } catch (x) { }
+    log.appendRow([stamp, n, p.id, '게시 완료', link]);
+  } catch (err) {
+    log.appendRow([stamp, n, '', '실패: ' + err.message, '']);
+  }
+}
+
+/** 지금 바로 1개 올려보기 (사용 Y/N과 상관없이) */
+function igPostNow() { igPost(true); }

@@ -1624,4 +1624,5 @@ def build_group():
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "assets/js"), exist_ok=True)
     build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_news(); build_camp(); build_group(); build_misc()
+    import runpy; runpy.run_path(os.path.join(ROOT, 'tools', 'ig.py'))
     print(f"{len(PAGES)} pages built")
