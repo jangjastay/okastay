@@ -261,8 +261,8 @@
    "pool": false,
    "checkin": null,
    "checkout": null,
-   "base": null,
-   "max": null,
+   "base": 3,
+   "max": 4,
    "price": {
     "weekday": 100000,
     "weekend": 130000,
@@ -299,8 +299,8 @@
    "pool": false,
    "checkin": null,
    "checkout": null,
-   "base": null,
-   "max": null,
+   "base": 3,
+   "max": 4,
    "price": {
     "weekday": 100000,
     "weekend": 130000,
@@ -337,8 +337,8 @@
    "pool": false,
    "checkin": null,
    "checkout": null,
-   "base": null,
-   "max": null,
+   "base": 3,
+   "max": 4,
    "price": {
     "weekday": 100000,
     "weekend": 130000,
@@ -375,8 +375,8 @@
    "pool": false,
    "checkin": null,
    "checkout": null,
-   "base": null,
-   "max": null,
+   "base": 3,
+   "max": 4,
    "price": {
     "weekday": 100000,
     "weekend": 130000,
@@ -413,8 +413,8 @@
    "pool": false,
    "checkin": null,
    "checkout": null,
-   "base": null,
-   "max": null,
+   "base": 3,
+   "max": 4,
    "price": {
     "weekday": 100000,
     "weekend": 130000,
@@ -451,8 +451,8 @@
    "pool": false,
    "checkin": null,
    "checkout": null,
-   "base": null,
-   "max": null,
+   "base": 2,
+   "max": 3,
    "price": {
     "weekday": 100000,
     "weekend": 130000,
@@ -481,7 +481,7 @@
    "group": "standard",
    "type": "객실",
    "floor": "2층",
-   "summary": "반려견과 함께 머무는 2층 객실",
+   "summary": "4인 가족이 함께 머무는 2층 4인룸",
    "tags": [
     "소형견"
    ],
@@ -489,8 +489,8 @@
    "pool": false,
    "checkin": null,
    "checkout": null,
-   "base": null,
-   "max": null,
+   "base": 4,
+   "max": 4,
    "price": {
     "weekday": 110000,
     "weekend": 140000,
@@ -528,8 +528,8 @@
    "pool": false,
    "checkin": null,
    "checkout": null,
-   "base": null,
-   "max": null,
+   "base": 4,
+   "max": 5,
    "price": {
     "weekday": 180000,
     "weekend": 230000,
