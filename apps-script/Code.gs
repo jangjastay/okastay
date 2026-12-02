@@ -105,6 +105,7 @@ function doGet(e) {
 }
 
 function doPost(e) {
+  try { var h = JSON.parse(e.postData.contents); if (h && h.hit) return json_(hit_(h)); } catch (x) { }
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
     var d = JSON.parse(e.postData.contents);
@@ -294,6 +295,7 @@ function adminAuth_(key) {
 function admin_(d) {
   var au = adminAuth_(d.key); if (au.err) return { ok: false, message: au.err };
   var ss = book_(), sh = ss.getSheetByName(SHEET_REQ);
+  if (d.admin === 'stats') return stats_(d);
   if (d.admin !== 'list' && au.role !== '전체') return { ok: false, message: '보기 전용 계정이에요.' };
   if (d.admin === 'list') {
     var vals = sh.getDataRange().getValues(), out = [];
@@ -548,3 +550,49 @@ function igPostNow() { igPost(true); }
 /** 자동게시 켜기 / 끄기 */
 function igOn() { setSetting_('인스타 자동게시 사용', 'Y'); }
 function igOff() { setSetting_('인스타 자동게시 사용', 'N'); }
+
+
+/* ================= 방문 통계 (하루 한 사람 = 1번만 기록) ================= */
+var SHEET_HIT = '방문';
+var HEAD_HIT = ['날짜', '시각', '방문자ID', '유입', '유입 주소', '첫 페이지', '기기', '검색어'];
+
+function hit_(d) {
+  var vid = String(d.vid || '').replace(/[^a-z0-9]/gi, '').slice(0, 24);
+  if (vid.length < 8) return { ok: false };
+  var now = new Date(), day = Utilities.formatDate(now, 'Asia/Seoul', 'yyyy-MM-dd');
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return { ok: false };
+  try {
+    var sh = ensure_(book_(), SHEET_HIT, HEAD_HIT);
+    var last = sh.getLastRow(), n = Math.min(last - 1, 800);
+    if (n > 0) {  // 같은 날 같은 사람은 한 번만
+      var v = sh.getRange(last - n + 1, 1, n, 3).getValues();
+      for (var i = v.length - 1; i >= 0; i--) {
+        var dd = v[i][0] instanceof Date ? Utilities.formatDate(v[i][0], 'Asia/Seoul', 'yyyy-MM-dd') : String(v[i][0]);
+        if (dd !== day) break;
+        if (String(v[i][2]) === vid) return { ok: true, dup: true };
+      }
+    }
+    var cut = function (x, k) { return String(x || '').slice(0, k); };
+    sh.appendRow(["'" + day, Utilities.formatDate(now, 'Asia/Seoul', 'HH:mm'), vid, cut(d.src, 20), cut(d.ref, 200), cut(d.page, 200), cut(d.dev, 10), cut(d.q, 60)]);
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+
+function stats_(d) {
+  var days = Math.min(Math.max(Number(d.days) || 30, 1), 180);
+  var sh = book_().getSheetByName(SHEET_HIT);
+  var rows = sh && sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 8).getValues() : [];
+  var since = Utilities.formatDate(new Date(Date.now() - (days - 1) * 86400000), 'Asia/Seoul', 'yyyy-MM-dd');
+  var out = [];
+  rows.forEach(function (r) {
+    var dd = r[0] instanceof Date ? Utilities.formatDate(r[0], 'Asia/Seoul', 'yyyy-MM-dd') : String(r[0]);
+    if (dd >= since) out.push({ d: dd, t: r[1] instanceof Date ? Utilities.formatDate(r[1], 'Asia/Seoul', 'HH:mm') : String(r[1]), v: String(r[2]).slice(-4), s: r[3], r: r[4], p: r[5], m: r[6], q: r[7] });
+  });
+  var ig = book_().getSheetByName(SHEET_IG), igN = ig && ig.getLastRow() > 1 ? ig.getRange(2, 4, ig.getLastRow() - 1, 1).getValues().filter(function (x) { return x[0] === '게시 완료'; }).length : 0;
+  var req = book_().getSheetByName(SHEET_REQ), reqs = [];
+  if (req && req.getLastRow() > 1) req.getRange(2, 1, req.getLastRow() - 1, 1).getValues().forEach(function (x) {
+    if (x[0] instanceof Date) { var dd = Utilities.formatDate(x[0], 'Asia/Seoul', 'yyyy-MM-dd'); if (dd >= since) reqs.push(dd); }
+  });
+  return { ok: true, since: since, visits: out, igPosts: igN, requests: reqs };
+}
