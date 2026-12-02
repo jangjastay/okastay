@@ -183,3 +183,57 @@
     fetch(C.appsScriptUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, keepalive: true }).catch(function () { localStorage.removeItem('oka_hit_day'); });
   } catch (e) { }
 })();
+/* OKA FOREST — 내 여행 찾기 · 사계절 탭 (선택해도 스크롤·날짜 그대로) */
+(function () {
+  var box = document.querySelector('#find');
+  if (box) {
+    var st = { w: '', l: 'day' };
+    var cards = [].slice.call(box.querySelectorAll('.tc'));
+    var cnt = box.querySelector('.fd-count');
+    var wmap = { kids: 'kids', pet: 'pet', family: 'all' };
+    var apply = function () {
+      var n = 0;
+      cards.forEach(function (c) {
+        var ok = c.dataset.l === st.l && (!st.w || (' ' + c.dataset.w + ' ').indexOf(' ' + st.w + ' ') > -1);
+        c.hidden = !ok; if (ok) n++;
+        // 예약 폼이 아는 값(kids/pet/all)만 넘김 — 연인·친구는 탐색용
+        c.querySelectorAll('a.btn[href*="reserve.html"]').forEach(function (a) {
+          var u = new URL(a.href, location.href); u.searchParams.delete('with');
+          if (wmap[st.w]) u.searchParams.set('with', wmap[st.w]);
+          a.href = u.pathname + u.search;
+        });
+      });
+      var lab = { '': '', family: '가족', kids: '아이랑', couple: '연인·친구', pet: '강아지랑' }[st.w];
+      cnt.textContent = (lab ? lab + ' · ' : '') + (st.l === 'day' ? '잠깐·하루' : '하룻밤') + ' 추천 ' + n + '개' +
+        (n < 3 && st.l === 'day' ? ' — 하룻밤을 고르면 선택지가 더 있어요' : '');
+      var g = box.querySelector('.fd-grid'); if (g) g.scrollLeft = 0;
+    };
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.fd-c'); if (!b) return;
+      var key = b.dataset.w !== undefined ? 'w' : 'l';
+      st[key] = b.dataset[key];
+      b.parentElement.querySelectorAll('.fd-c').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      apply();
+    });
+    apply();
+  }
+  var ss = document.querySelector('#seasons');
+  if (ss) {
+    var tabs = [].slice.call(ss.querySelectorAll('[role=tab]'));
+    var pick = function (t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(x.getAttribute('aria-controls')); if (p) p.hidden = !on;
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('keydown', function (ev) {
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); pick(tabs[(i + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true); }
+      });
+    });
+    var q = new URLSearchParams(location.search).get('season');
+    var qt = q && ss.querySelector('[data-s="' + q + '"]'); if (qt) pick(qt);
+  }
+})();

@@ -1,0 +1,75 @@
+{
+ "_note": "메인 '사계절 오카' 설정. override에 spring/summer/autumn/winter 중 하나를 넣으면 그 계절로 고정, 비우면 한국 날짜 기준 자동(12~2월 겨울, 3~5월 봄, 6~8월 여름, 9~11월 가을). picks는 day_products slug(또는 warm). events는 확정된 행사만 [{title, date, who, what, fee, how}] 형식으로. photo는 계절 카드 사진, hero가 있으면 메인 첫 화면 사진으로 따로 씀.",
+ "override": "",
+ "order": [
+  "spring",
+  "summer",
+  "autumn",
+  "winter"
+ ],
+ "seasons": {
+  "spring": {
+   "name": "봄",
+   "en": "SPRING",
+   "title": "숲으로 떠나는 봄소풍",
+   "sub": "파라솔 아래 피크닉, 아이는 놀이터에서, 저녁은 바베큐로.",
+   "photo": "day/parasol",
+   "picks": [
+    "deck",
+    "kids",
+    "bbq"
+   ],
+   "events": []
+  },
+  "summer": {
+   "name": "여름",
+   "en": "SUMMER",
+   "title": "숲에서 만나는 시원한 하루",
+   "sub": "대형 야외수영장과 키즈 물놀이, 그늘진 데크에서 쉬어 가세요.",
+   "photo": "day/ig-bigpool",
+   "picks": [
+    "pool",
+    "kids",
+    "deck",
+    "bbq"
+   ],
+   "events": []
+  },
+  "autumn": {
+   "name": "가을",
+   "en": "AUTUMN",
+   "title": "노을과 불멍이 있는 여행",
+   "sub": "선선한 저녁, 데크에서 노을을 보고 불 앞에 앉아요.",
+   "photo": "site/ig-sunset",
+   "picks": [
+    "fire",
+    "bbq",
+    "deck"
+   ],
+   "events": []
+  },
+  "winter": {
+   "name": "겨울",
+   "en": "WINTER",
+   "title": "밖은 겨울, 오카는 따뜻.",
+   "sub": "우리 가족끼리 쓰는 온수풀, 실내 바베큐, 불멍으로 따뜻하게.",
+   "photo": "day/fire",
+   "picks": [
+    "warm",
+    "warm-pool",
+    "bbq",
+    "fire"
+   ],
+   "events": [],
+   "hero": "day/deck-night"
+  }
+ },
+ "warm": {
+  "show": true,
+  "name": "온수풀 & 사우나",
+  "sub": "숲속 온기 체험 · OKA WARM",
+  "desc": "따뜻한 물과 사우나를 함께 즐기며 숲에서 쉬어 가는 결합 체험을 준비하고 있어요. 이용 조건과 요금이 확정되면 예약을 열어요.",
+  "status": "운영 준비 중",
+  "photo": "day/warm-pool2"
+ }
+}

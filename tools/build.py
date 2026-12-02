@@ -109,7 +109,20 @@ def people_text(r):
 
 
 REGIONS = json.load(open(os.path.join(ROOT, "data", "regions.json"), encoding="utf-8"))["cities"]
-NAV = [("당일여행", "/day/"), ("객실·숙박", "/rooms/"), ("캠핑예약", "/camp/"), ("단체예약", "/group/"), ("이용안내", "/guide.html"), ("둘러보기", "/space/"), ("후기", "/reviews.html"), ("소식", "/news/")]
+# OKA FOREST: 고객이 먼저 보는 메뉴 5개 + 전체 메뉴(기존 메뉴 전부 보존)
+NAV = [("즐길 거리", "/day/"), ("사계절", "/#seasons"), ("체험예약", "/reserve.html?type=day"), ("캠핑·숙박", "/rooms/"), ("단체모임", "/group/")]
+NAV_ALL = [("당일여행", "/day/"), ("객실·숙박", "/rooms/"), ("캠핑예약", "/camp/"), ("단체예약", "/group/"), ("이용안내", "/guide.html"), ("예약 신청", "/reserve.html"),
+           ("둘러보기", "/space/"), ("사진 갤러리", "/gallery.html"), ("후기", "/reviews.html"), ("소식", "/news/"), ("여행 가이드", "/story/"),
+           ("청주 펜션 찾기", "/cheongju/"), ("지역별 오시는 길", "/from/")]
+LOGO_MK = ('<svg class="logo-mk" viewBox="0 0 34 22" aria-hidden="true" focusable="false"><path d="M2 15 L10 5 L15 11 L20 4 L32 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'
+           '<path d="M4 19.5 C9 17 13 21.5 18 19.5 S27 17.5 31 19.5" fill="none" stroke="#78978D" stroke-width="2" stroke-linecap="round"/></svg>')
+
+
+def nav_cur(path, h):
+    hp = h.split("?")[0].split("#")[0]
+    if hp in ("", "/"):
+        return False
+    return path.startswith(hp) or (hp == "/rooms/" and path.startswith("/camp/"))
 
 
 def contact_btns():
@@ -155,10 +168,11 @@ def jsonld_business():
 def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noindex=False):
     canonical = S["url"] + path
     og = f'{S["url"]}/assets/img/{og_img or S["hero_photo"]}.jpg'
-    nav = "".join(f'<a href="{BASE}{h}"{" aria-current=page" if path.startswith(h) and h != "/" else ""}>{t}</a>' for t, h in NAV)
+    nav = "".join(f'<a href="{BASE}{h}"{" aria-current=page" if nav_cur(path, h) else ""}>{t}</a>' for t, h in NAV)
     dd = "".join(f'<a href="{BASE}/fun/{p}"><i>{ic}</i>{e(t)}</a>' for p, ic, t, _ in FUN_PAGES)
-    nav += (f'<details class="nav-dd"{" data-cur" if path.startswith("/fun/") else ""}><summary><span class="dd-l">댕댕이 놀이터</span><span class="dd-s">댕댕이</span></summary>'
-            f'<div class="dd-menu">{dd}<a class="dd-all" href="{BASE}/fun/">🐾 전체 보기</a></div></details>')
+    allm = "".join(f'<a href="{BASE}{h}"{" aria-current=page" if path == h or (h != "/" and h.endswith("/") and path.startswith(h)) else ""}>{e(t)}</a>' for t, h in NAV_ALL)
+    nav += (f'<details class="nav-dd nav-all"><summary><span class="dd-l">전체 메뉴</span><span class="dd-s">전체</span></summary>'
+            f'<div class="dd-menu dd-wide"><p class="dd-h">오카 둘러보기</p>{allm}<p class="dd-h">🐾 댕댕이 놀이터</p>{dd}<a class="dd-all" href="{BASE}/fun/">🐾 전체 보기</a></div></details>')
     lds = [jsonld_business()] + (jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else []))
     verify = ""
     if S["naver_site_verification"]:
@@ -200,9 +214,10 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="logo" href="{BASE}/" aria-label="{e(S['name'])} 홈"><b>OKA</b><span>오카맨션</span></a>
+    <a class="logo" href="{BASE}/" aria-label="{e(S['name'])} 홈">{LOGO_MK}<b>OKA</b><span>오카맨션</span></a>
     <nav class="nav" aria-label="주요 메뉴">{nav}</nav>
     <a class="top-call" href="tel:{e(S['phone'])}" aria-label="전화 예약 {e(S['phone'])}"><i>☎</i><span><small>전화 예약</small>{e(S['phone'])}</span></a>
+    <a class="top-ask" href="{e(S['kakao_channel'])}" target="_blank" rel="noopener" aria-label="카카오톡 상담">상담</a>
     <a class="btn sm" href="{BASE}/reserve.html">예약 신청</a>
     <button class="m-burger" type="button" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="m-menu"><span></span><span></span><span></span></button>
   </div>
@@ -213,13 +228,14 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
 <footer class="foot">
   <div class="wrap foot-in">
     <div>
-      <p class="foot-brand"><b>{e(S['name'])}</b> · {e(S['brand'])} <span style="opacity:.6">(오카멘션 · OKA MANSION)</span></p>
+      <p class="foot-logo">{LOGO_MK}<b>OKA</b><span>누구와 와도, 오카.</span></p>
+      <p class="foot-brand"><b>{e(S['name'])}</b> · 오카키즈 · {e(S['brand'])} <span style="opacity:.6">(오카멘션 · OKA MANSION)</span></p>
       <p>{e(S['address'])}</p>
       <p>{e(foot_biz)}</p>
       {f'<p>대표전화 <a href="tel:{e(S["phone"])}">{e(S["phone"])}</a></p>' if S["phone"] else ""}
     </div>
     <div class="foot-links">
-      <a href="{BASE}/day/">당일여행</a><a href="{BASE}/rooms/">객실·숙박</a><a href="{BASE}/camp/">캠핑예약</a><a href="{BASE}/group/">단체예약</a><a href="{BASE}/guide.html#refund">환불규정</a><a href="{BASE}/cheongju/">청주 펜션 찾기</a><a href="{BASE}/from/">지역별 오시는 길</a><a href="{BASE}/fun/">댕댕이 놀이터</a><a href="{BASE}/news/">소식</a><a href="{BASE}/story/">여행 가이드</a>
+      <a href="{BASE}/day/">당일여행</a><a href="{BASE}/rooms/">객실·숙박</a><a href="{BASE}/camp/">캠핑예약</a><a href="{BASE}/group/">단체예약</a><a href="{BASE}/guide.html">이용안내</a><a href="{BASE}/reviews.html">후기</a><a href="{BASE}/gallery.html">사진 갤러리</a><a href="{BASE}/space/">둘러보기</a><a href="{BASE}/guide.html#refund">환불규정</a><a href="{BASE}/cheongju/">청주 펜션 찾기</a><a href="{BASE}/from/">지역별 오시는 길</a><a href="{BASE}/fun/">댕댕이 놀이터</a><a href="{BASE}/news/">소식</a><a href="{BASE}/story/">여행 가이드</a>
       {f'<a href="{e(S["instagram"])}" target="_blank" rel="noopener">인스타그램</a>' if S["instagram"] else ""}
       {f'<a href="{e(S["youtube_channel"])}" target="_blank" rel="noopener">유튜브</a>' if S.get("youtube_channel") else ""}
     </div>
@@ -243,13 +259,21 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
 
 
 # ---------- 조각 ----------
+def stay_tabs(cur):
+    """캠핑·숙박 안에서 객실/캠핑 예약을 나란히 — 고객이 두 번 찾지 않도록."""
+    t = [("/rooms/", "🛏️ 객실 숙박", "2층 객실 · 301호 · 독채"), ("/camp/", "⛺ 캠핑", "캠핑스테이 · 야영 사이트")]
+    return '<nav class="stay-tabs" aria-label="캠핑·숙박"><div class="wrap">' + "".join(
+        f'<a href="{BASE}{h}"{" aria-current=page" if h == cur else ""}><b>{t_}</b><span>{s_}</span></a>' for h, t_, s_ in t) + '</div></nav>'
+
+
 STD = [r["slug"] for r in D["rooms"] if r["group"] == "standard"]
 
 
 def mobile_menu(path):
     def cur(h):
         return ' aria-current="page"' if (h == "/" and path == "/") or (h != "/" and path.startswith(h)) else ""
-    core = [("☀️", "당일여행", "/day/"), ("🛏️", "객실·숙박", "/rooms/"), ("⛺", "캠핑예약", "/camp/"), ("👨‍👩‍👧‍👦", "단체예약", "/group/")]
+    core = [("🌿", "즐길 거리", "/day/"), ("🍂", "사계절", "/#seasons"), ("📅", "체험예약", "/reserve.html?type=day"), ("🛏️", "객실 숙박", "/rooms/"),
+            ("⛺", "캠핑", "/camp/"), ("👨‍👩‍👧‍👦", "단체모임", "/group/")]
     main = [("🏠", "홈", "/"), ("📋", "이용안내", "/guide.html"), ("📸", "둘러보기", "/space/"), ("⭐", "사진·후기", "/reviews.html"),
             ("📰", "소식", "/news/"), ("📖", "여행 가이드", "/story/"), ("🗺️", "청주 펜션 찾기", "/cheongju/"), ("🚗", "지역별 오시는 길", "/from/"), ("🖼️", "사진 갤러리", "/gallery.html")]
     core_html = "".join(f'<a href="{BASE}{h}"{cur(h)}><i>{ic}</i>{t}</a>' for ic, t, h in core)
@@ -267,11 +291,11 @@ def mobile_menu(path):
     <p class="m-addr">{e(S['address'])}</p>
   </div>
 </div>
-<nav class="m-book" aria-label="빠른 예약">
-  <a href="{BASE}/reserve.html?type=day"><i>☀️</i>당일예약</a>
-  <a href="{BASE}/reserve.html?type=stay"><i>🛏️</i>숙박예약</a>
-  <a href="{BASE}/camp/"><i>⛺</i>캠핑예약</a>
-  <details class="m-ask"><summary><i>💬</i>상담문의</summary><div><a href="{e(S['kakao_channel'])}" target="_blank" rel="noopener" class="k">카카오톡 상담</a><a href="tel:{e(S['phone'])}">☎ 전화 {e(S['phone'])}</a></div></details>
+<nav class="m-book" aria-label="빠른 메뉴">
+  <a href="{BASE}/"{' aria-current="page"' if path == "/" else ""}><i>🏠</i>홈</a>
+  <a href="{BASE}/reserve.html?type=day"{' aria-current="page"' if path.startswith("/reserve") or path.startswith("/day/") else ""}><i>📅</i>체험예약</a>
+  <a href="{BASE}/rooms/"{' aria-current="page"' if path.startswith("/rooms/") or path.startswith("/camp/") else ""}><i>⛺</i>캠핑·숙박</a>
+  <a href="{BASE}/guide.html"{' aria-current="page"' if path.startswith("/guide") else ""}><i>📋</i>이용안내</a>
 </nav>"""
 
 
@@ -709,6 +733,133 @@ def core4(title=True):
     return f'<section class="sec core4"><div class="wrap">{head}<div class="c4-grid">{cards}</div></div></section>'
 
 
+# ---------- OKA FOREST: 고객 중심 메인 (계절 · 동행 · 머무는 시간) ----------
+SEA = json.load(open(os.path.join(ROOT, "data", "seasons.json"), encoding="utf-8"))
+KST = datetime.timezone(datetime.timedelta(hours=9))
+DP = {p["slug"]: p for p in D["day_products"]}
+RM = {r["slug"]: r for r in D["rooms"]}
+
+
+def season_now():
+    ov = SEA.get("override")
+    if ov in SEA["seasons"]:
+        return ov
+    m = datetime.datetime.now(KST).month
+    return {12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: "spring", 6: "summer", 7: "summer", 8: "summer"}.get(m, "autumn")
+
+
+def trip_card(kind, name, short, price, photo, href, reserve, w, kicker, extra=""):
+    cta = f'<a class="btn sm" href="{BASE}{reserve}">예약 신청</a>' if reserve.startswith("/") else (
+        f'<a class="btn sm" href="{e(reserve)}" target="_blank" rel="noopener">상담 예약</a>' if reserve else "")
+    return (f'<article class="tc" data-w="{" ".join(w)}" data-l="{kind}">'
+            f'<a class="tc-img" href="{BASE}{href}" tabindex="-1" aria-hidden="true">{img(photo, name + " - 오카맨션 실제 사진", sizes="(max-width:760px) 82vw, 300px")}</a>'
+            f'<div class="tc-b"><p class="kicker">{e(kicker)}</p><h3><a href="{BASE}{href}">{e(name)}</a></h3><p class="tc-s">{e(short)}</p>{extra}'
+            f'<p class="tc-price">{e(price)}</p><div class="tc-cta">{cta}<a class="tc-more" href="{BASE}{href}">자세히 ›</a></div></div></article>')
+
+
+def day_trip_card(slug, w):
+    p = DP[slug]
+    rs = f"/reserve.html?type=day&product={slug}" if p.get("bookable") else ""
+    return trip_card("day", p["name"], p["short"], p["price_text"], p["photos"][0], f"/day/{slug}.html", rs, w, "당일 체험")
+
+
+def finder_cards():
+    out = [day_trip_card("warm-pool", ["family", "kids", "couple"]), day_trip_card("bbq", ["family", "kids", "couple", "pet"]),
+           day_trip_card("fire", ["family", "kids", "couple", "pet"]), day_trip_card("kids", ["family", "kids"]),
+           day_trip_card("deck", ["family", "kids", "couple"]), day_trip_card("pool", ["family", "kids", "couple"])]
+    std = [r for r in D["rooms"] if r["group"] == "standard"]
+    lo = min(r["price"]["weekday"] for r in std if r["price"].get("weekday"))
+    out.append(trip_card("stay", "2층 객실 (201~207호)", "반려견과 함께 머무는 2층 객실 · 207호는 4인룸", f"평일 {won(lo)}부터", cover_of(std[0]) or "rooms/2f-room-a",
+                         "/rooms/", "/reserve.html?type=stay&room=201", ["family", "kids", "couple", "pet"], "하룻밤 · 객실"))
+    for slug, w in (("301", ["family", "pet"]), ("dokchae1", ["family", "couple", "pet"]), ("dokchae2", ["family", "kids", "couple", "pet"])):
+        r = RM[slug]
+        out.append(trip_card("stay", r["name"], r["summary"], room_price_text(r), (r["photos"] or ["g/private-pool-dokchae-01"])[0], f"/rooms/{slug}.html",
+                             f"/reserve.html?type=stay&room={slug}", w, "하룻밤 · " + r["type"]))
+    out.append(trip_card("stay", "캠핑스테이 1 · 2", "방갈로 숙소 + 개별 캠핑사이트, 장비 없이 자는 캠핑", "요금 문의", RM["campstay1"]["photos"][0], "/camp/",
+                         "/reserve.html?type=stay&room=campstay1", ["family", "kids", "couple", "pet"], "하룻밤 · 캠핑"))
+    out.append(trip_card("stay", "캠핑 사이트", "텐트를 치는 야영 사이트 — 날짜·인원·차량 대수를 알려주시면 확인해 드려요", "상담 후 안내", "g/cheongju-campsite-01", "/camp/",
+                         S["kakao_channel"], ["family", "kids", "couple"], "하룻밤 · 야영"))
+    out.append(trip_card("stay", "애견운동장 · 반려견 수영장", "인조잔디 애견운동장과 어질리티, 반려견 전용 수영장(구명조끼 대여)", "반려견 동반 " + POL["pet_rule"], "pet/insta-dogpool-swim",
+                         "/cheongju/cheongju-dog-playground.html", "", ["pet"], "반려견과 함께"))
+    return "".join(out)
+
+
+def trip_finder():
+    who = [("", "전체"), ("family", "가족"), ("kids", "아이랑"), ("couple", "연인·친구"), ("pet", "강아지랑")]
+    ln = [("day", "잠깐·하루"), ("stay", "하룻밤")]
+    wb = "".join(f'<button type="button" class="fd-c{" on" if v == "" else ""}" data-w="{v}" aria-pressed="{"true" if v == "" else "false"}">{t}</button>' for v, t in who)
+    lb = "".join(f'<button type="button" class="fd-c{" on" if v == "day" else ""}" data-l="{v}" aria-pressed="{"true" if v == "day" else "false"}">{t}</button>' for v, t in ln)
+    return f"""<section class="sec find" id="find"><div class="wrap">
+  <div class="h-head"><p class="eyebrow dark">MY OKA TRIP</p><h2>나에게 맞는 오카</h2><p class="h-sub">누구와, 얼마나 머물지 고르면 맞는 여행을 보여드려요. 고르지 않아도 바로 둘러볼 수 있어요.</p></div>
+  <div class="fd-bar"><div class="fd-q" role="group" aria-label="누구와 오세요?"><span>누구와 오세요?</span>{wb}</div>
+  <div class="fd-q" role="group" aria-label="얼마나 머물까요?"><span>얼마나 머물까요?</span>{lb}</div></div>
+  <p class="fd-count" aria-live="polite"></p>
+  <div class="fd-grid">{finder_cards()}</div>
+  <p class="fd-more"><a href="{BASE}/day/">당일 체험 전체 ›</a><a href="{BASE}/rooms/">객실 전체 ›</a><a href="{BASE}/camp/">캠핑 ›</a><a href="{BASE}/group/">단체모임 ›</a></p>
+</div></section>"""
+
+
+def warm_card():
+    w = SEA["warm"]
+    return (f'<article class="tc warm"><div class="tc-img">{img(w["photo"], w["name"] + " - 오카맨션 온수풀", sizes="(max-width:760px) 82vw, 300px")}<span class="tc-badge">{e(w["status"])}</span></div>'
+            f'<div class="tc-b"><p class="kicker">{e(w["sub"])}</p><h3>{e(w["name"])}</h3><p class="tc-s">{e(w["desc"])}</p>'
+            f'<p class="tc-price">지금은 온수풀 공간 대여만 예약할 수 있어요 · {e(DP["warm-pool"]["price_text"])}</p>'
+            f'<div class="tc-cta"><a class="btn sm ghost" href="{BASE}/day/warm-pool.html">온수풀 대여 보기</a></div></div></article>')
+
+
+def season_block():
+    cur = season_now()
+    tabs, panels = "", ""
+    for k in SEA["order"]:
+        x = SEA["seasons"][k]
+        on = k == cur
+        tabs += (f'<button type="button" role="tab" id="st-{k}" aria-controls="sp-{k}" aria-selected="{"true" if on else "false"}" data-s="{k}"'
+                 f'{" tabindex=-1" if not on else ""}>{e(x["name"])}{"<small>지금</small>" if on else ""}</button>')
+        cards = "".join(warm_card() if s_ == "warm" else day_trip_card(s_, []) for s_ in x["picks"]
+                        if (s_ != "warm" or SEA["warm"].get("show")) and (s_ == "warm" or s_ in DP))
+        evs = x.get("events") or []
+        if evs:
+            ev = "".join(f'<li><b>{e(v["title"])}</b><span>{e(v.get("date", ""))} · {e(v.get("who", ""))}</span><p>{e(v.get("what", ""))}</p>'
+                         f'<em>{e(v.get("fee", ""))} · {e(v.get("how", ""))}</em></li>' for v in evs)
+            ev = f'<div class="ss-ev"><h4>{e(x["name"])} 이벤트</h4><ul>{ev}</ul></div>'
+        else:
+            ev = f'<p class="ss-ev-none">확정된 {e(x["name"])} 행사가 생기면 <a href="{BASE}/news/">소식</a>에서 먼저 알려드려요.</p>'
+        panels += (f'<div class="ss-panel" id="sp-{k}" role="tabpanel" aria-labelledby="st-{k}" data-season="{k}"{"" if on else " hidden"}>'
+                   f'<div class="ss-top"><div class="ss-photo">{img(x["photo"], x["name"] + " 오카 — " + x["title"], sizes="(max-width:760px) 100vw, 50vw")}</div>'
+                   f'<div class="ss-text"><p class="ss-en">{e(x["en"])} · {e(x["name"])}</p><h3>{e(x["title"])}</h3><p>{e(x["sub"])}</p>{ev}</div></div>'
+                   f'<div class="ss-cards">{cards}</div></div>')
+    return f"""<section class="sec seasons" id="seasons" data-cur="{cur}"><div class="wrap">
+  <div class="h-head row"><div><p class="eyebrow dark">FOUR SEASONS</p><h2>계절마다 새로운 숲속 여행</h2><p class="h-sub">지금 계절을 기본으로 보여드려요. 다른 계절도 미리 둘러보세요.</p></div><a class="more" href="{BASE}/day/">즐길 거리 전체 ›</a></div>
+  <div class="ss-tabs" role="tablist" aria-label="계절 고르기">{tabs}</div>
+  {panels}
+  <p class="note">계절 추천은 둘러보기용이에요. 실제 운영 여부와 시간은 날짜를 고르면 예약 안내에서 확인해 드려요.</p>
+</div></section>"""
+
+
+def stay_block(rooms):
+    std = [r for r in D["rooms"] if r["group"] == "standard"]
+    lo = min(r["price"]["weekday"] for r in std if r["price"].get("weekday"))
+    return f"""<section class="sec tint" id="stay"><div class="wrap">
+  <div class="h-head center"><p class="eyebrow dark">STAY · 한나절도, 하루도, 하룻밤도</p><h2>조금 더 머물고 싶다면</h2><p class="h-sub">객실 {len(D['rooms'])}곳의 작은 숙소예요. 놀다가 집에 가기 아쉬우면 자고 가세요.</p></div>
+  <div class="stay2">
+    <a class="st2" href="{BASE}/camp/">{img("g/cheongju-campsite-01", "오카 캠핑장 - 청주 미원", sizes="(max-width:760px) 100vw, 50vw")}<div class="st2-t"><small>CAMP</small><b>캠핑</b><span>캠핑스테이 1·2(방갈로 + 개별 사이트) · 텐트 야영 사이트</span><em>캠핑 보기 ›</em></div></a>
+    <a class="st2" href="{BASE}/rooms/">{img("rooms/ig-room-1", "오카맨션 객실", sizes="(max-width:760px) 100vw, 50vw")}<div class="st2-t"><small>ROOMS</small><b>객실 숙박</b><span>2층 객실 · 301호 · 독채 — 전 객실 반려견 동반 · 평일 {won(lo)}부터</span><em>숙박 보기 ›</em></div></a>
+  </div>
+  <details class="stay-all"><summary>객실 {len(D['rooms'])}곳 한눈에 보기</summary>
+  <div class="filters" role="group" aria-label="객실 거르기">
+    <button class="chip on" data-f="all">전체</button><button class="chip" data-f="small">소형견 동반</button><button class="chip" data-f="large">대형견 가능</button>
+    <button class="chip" data-f="private">독채</button><button class="chip" data-f="pool">개별 수영장</button><button class="chip" data-f="camp">캠핑스테이</button>
+  </div>
+  <div class="h-scroll" data-filter-grid>{rooms}</div></details>
+</div></section>"""
+
+
+def prep_links():
+    ls = [("📋", "이용안내", "/guide.html"), ("❓", "자주 묻는 질문", "#faq"), ("📍", "오시는 길", "#map"), ("⭐", "후기", "/reviews.html"),
+          ("🖼️", "사진 갤러리", "/gallery.html"), ("📖", "여행 가이드", "/story/"), ("🐾", "댕댕이 놀이터", "/fun/"), ("📰", "소식", "/news/")]
+    return "".join(f'<a href="{BASE if h.startswith("/") else ""}{h}"><i>{ic}</i>{t}</a>' for ic, t, h in ls)
+
+
 def build_index():
     cats = [("반려견과 함께", "pet/insta-dogpool-swim", "반려견", "/rooms/301.html", "애견운동장 · 반려견 수영장 · 포토존", "pet"),
             ("아이와 물놀이", "kids/overview", "아이 · 키즈", "/day/kids.html", "물놀이장 · 정글짐 · 에어바운스", "kids"),
@@ -735,33 +886,61 @@ def build_index():
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in D["faq"])
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in D["faq"]]}
+    cur = season_now()
+    sx = SEA["seasons"][cur]
+    news = home_news().replace("<h2>오카맨션 소식</h2>", "<h2>이벤트 · 소식</h2>").replace('<p class="eyebrow dark">NEWS</p>', '<p class="eyebrow dark">EVENTS · NEWS</p>')
     body = f"""
-<section class="hero">
-  {img(S['hero_photo'], '오카맨션 전경 — 수영장과 숲에 둘러싸인 숙소', 'hero-bg', eager=True, sizes='100vw')}
+<section class="hero ff-hero" data-season="{cur}">
+  {img(sx.get('hero') or sx['photo'], '오카맨션 ' + sx['name'] + ' — ' + sx['title'], 'hero-bg', eager=True, sizes='100vw')}
   <div class="hero-shade"></div>
   <div class="wrap hero-in">
-    <h1 class="eyebrow">청주 애견펜션 · 키즈 수영장 펜션 오카맨션</h1>
-    <p class="hero-t">{e(S['slogan'])},<br>오카맨션</p>
-    <p class="lead">빈손으로 와서 놀고, 먹고, 쉬고.<br>집에 가기 싫으면 자고 가세요.</p>
-    <form class="quick" action="{BASE}/reserve.html" method="get" aria-label="빠른 예약">
-      <fieldset>
-        <legend>오늘 누구와 오세요?</legend>
-        <label><input type="radio" name="with" value="kids" checked><span>아이랑</span></label>
-        <label><input type="radio" name="with" value="pet"><span>강아지랑</span></label>
-        <label><input type="radio" name="with" value="all"><span>가족 모두</span></label>
-      </fieldset>
-      <fieldset>
-        <legend>얼마나 머물까요?</legend>
-        <label><input type="radio" name="type" value="day" checked><span>당일</span></label>
-        <label><input type="radio" name="type" value="stay"><span>숙박</span></label>
-      </fieldset>
-      <button class="btn lg" type="submit">날짜 고르기</button>
-    </form>
-    <div class="hero-cta"><a class="btn lg" href="{BASE}/reserve.html">온라인 예약 문의</a><a class="btn lg call" href="tel:{e(S['phone'])}">☎ 전화 예약 <b>{e(S['phone'])}</b></a>{f'<a class="btn lg kakao" href="{e(S["kakao_channel"])}" target="_blank" rel="noopener">카카오톡 상담</a>' if S.get("kakao_channel") else ''}</div>
+    <h1 class="eyebrow">청주 미원 · 옥화 — 애견동반 · 키즈 수영장 펜션 오카맨션</h1>
+    <p class="hero-t">{e(sx['title'])}</p>
+    <p class="lead">누구와 와도, 오카.<br>원하는 사람과, 원하는 시간만큼.</p>
+    <a class="btn lg hero-go" href="#find">체험 찾아보기</a>
   </div>
 </section>
 
-{core4()}
+{trip_finder()}
+
+<section class="trust"><div class="wrap trust-in">
+  <div class="t-score"><b>★ {S.get('naver_rating', '')}</b><span>네이버 방문자 리뷰 {D.get('review_total', '')}건</span></div>
+  <ul class="t-kw">{"".join(f'<li>"{e(k)}" <b>{n}</b></li>' for k, n in (S.get('naver_keywords') or [])[:4])}</ul>
+  <ul class="t-num"><li><b>{len(D['rooms'])}</b>객실</li><li><b>{len(D['gallery'])}</b>실제 사진</li><li><b>{len(ALL_REELS()) + 1}</b>영상</li><li><b>{len(SPACES)}</b>공간</li><li><b>{len(STORIES) + len(BREEDS)}</b>글</li></ul>
+  <p class="t-upd">{datetime.datetime.now(KST).strftime("%Y.%m.%d")} 업데이트</p>
+</div></section>
+
+{season_block()}
+
+{news}
+
+<section class="sec route tint okhwa"><div class="wrap split">
+  <div>
+    <p class="eyebrow dark">LOCAL · MIWON · OKHWA</p>
+    <h2>옥화에서 놀고, 오카에서 쉬세요</h2>
+    <p class="h-sub">오카 주변 청주 미원·옥화의 자연까지 함께 즐기는 하루 예시예요.</p>
+    <ol class="timeline">
+      <li><b>오전</b>옥화구곡 · 청석굴 · 옥화자연휴양림 산책</li>
+      <li><b>오후</b>오카 도착 — 체험 · 놀이 · 데크에서 쉬기</li>
+      <li><b>저녁</b>바베큐 · 노을 · 불멍</li>
+      <li><b>밤</b>원하면 자고 가거나, 가볍게 귀가</li>
+    </ol>
+    <h3 class="small-h">근처 가볼 만한 곳</h3><ul class="nearby">{nearby}</ul>
+    <p class="note">주변 명소는 오카 시설이 아니에요. 운영 시간은 각 기관에서 확인해 주세요.</p>
+  </div>
+  <div>{img('g/miwon-okhwa-scenery-04', '청주 미원 옥화 주변 풍경', 'rounded', sizes='(max-width:760px) 100vw, 50vw')}</div>
+</div></section>
+
+<section class="sec why"><div class="wrap">
+  <div class="h-head center"><p class="eyebrow dark">WHY OKA</p><h2>준비하지 마세요. 저희가 해둘게요.</h2></div>
+  <div class="grid3">
+    <div class="why-i"><b>ZERO PREP</b><h3>짐 싸지 않아도 돼요</h3><p>간편 고기세트를 신청하면 장보기 없이 바로 구워요. 반려견 식기·배변패드·샴푸도 준비돼 있어요.</p></div>
+    <div class="why-i"><b>TOGETHER</b><h3>아이도 강아지도 마음껏</h3><p>애견운동장·반려견 수영장과 아이 물놀이장이 따로 있어 서로 눈치 보지 않아요.</p></div>
+    <div class="why-i"><b>YOUR TIME</b><h3>원하는 시간만큼</h3><p>잠깐 들러 놀다 가도, 하루를 다 채워도, 하룻밤 자고 가도 좋아요.</p></div>
+  </div>
+</div></section>
+
+{reviews}
 
 <section class="sec dark-sec"><div class="wrap">
   <div class="h-head row"><div><p class="eyebrow">VIDEO</p><h2>영상으로 먼저 보기</h2></div><a class="more light" href="{BASE}/gallery.html">사진 {len(D['gallery'])}장 전체 ›</a></div>
@@ -770,11 +949,15 @@ def build_index():
   </div>
 </div></section>
 
-<section class="trust"><div class="wrap trust-in">
-  <div class="t-score"><b>★ {S.get('naver_rating', '')}</b><span>네이버 방문자 리뷰 {D.get('review_total', '')}건</span></div>
-  <ul class="t-kw">{"".join(f'<li>"{e(k)}" <b>{n}</b></li>' for k, n in (S.get('naver_keywords') or [])[:4])}</ul>
-  <ul class="t-num"><li><b>{len(D['rooms'])}</b>객실</li><li><b>{len(D['gallery'])}</b>실제 사진</li><li><b>{len(ALL_REELS()) + 1}</b>영상</li><li><b>{len(SPACES)}</b>공간</li><li><b>{len(STORIES) + len(BREEDS)}</b>글</li></ul>
-  <p class="t-upd">{datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y.%m.%d")} 업데이트</p>
+<section class="sec group-band"><div class="wrap">
+  <a class="gb" href="{BASE}/group/">{img('site/okamansion-aerial-pool', '오카맨션 단체모임 - 전경', sizes='(max-width:760px) 100vw, 40vw')}<div><p class="eyebrow dark">GROUP</p><h2>여럿이 함께 오는 날</h2><p>가족 모임 · 어린이집 · 교육기관 · 기업 — 인원과 날짜를 알려주시면 맞춰 안내해 드려요.</p><em class="btn">단체모임 문의 ›</em></div></a>
+</div></section>
+
+{stay_block(rooms)}
+
+<section class="sec prep"><div class="wrap">
+  <div class="h-head center"><p class="eyebrow dark">BEFORE YOU GO</p><h2>여행 준비</h2></div>
+  <nav class="prep-links" aria-label="여행 준비">{prep_links()}</nav>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -782,96 +965,23 @@ def build_index():
   <div class="cat-grid">{cat_tiles}</div>
 </div></section>
 
-<section class="sec tint" id="rooms"><div class="wrap">
-  <div class="h-head row"><div><p class="eyebrow dark">ROOMS · {len(D['rooms'])}</p><h2>반려견과 함께 자는 방</h2></div><a class="more" href="{BASE}/rooms/">객실 전체 보기 ›</a></div>
-  <div class="filters" role="group" aria-label="객실 거르기">
-    <button class="chip on" data-f="all">전체</button><button class="chip" data-f="small">소형견 동반</button><button class="chip" data-f="large">대형견 가능</button>
-    <button class="chip" data-f="private">독채</button><button class="chip" data-f="pool">개별 수영장</button><button class="chip" data-f="camp">캠핑스테이</button>
-  </div>
-  <div class="h-scroll" data-filter-grid>{rooms}</div>
-</div></section>
-
-<section class="sec why"><div class="wrap">
-  <div class="h-head center"><p class="eyebrow dark">WHY OKA</p><h2>준비하지 마세요. 저희가 해둘게요.</h2></div>
-  <div class="grid3">
-    <div class="why-i"><b>ZERO PREP</b><h3>짐 싸지 않아도 돼요</h3><p>간편 고기세트를 신청하면 장보기 없이 바로 구워요. 반려견 식기·배변패드·샴푸도 준비돼 있어요.</p></div>
-    <div class="why-i"><b>NO 눈치</b><h3>아이도 강아지도 마음껏</h3><p>애견운동장·반려견 수영장과 아이 물놀이장이 따로 있어 서로 눈치 보지 않아요.</p></div>
-    <div class="why-i"><b>ALL DAY</b><h3>낮엔 물놀이, 밤엔 불멍</h3><p>수영장, 어질리티, 바베큐, 불멍까지 숙소 안에서 하루를 다 채워요.</p></div>
-  </div>
-</div></section>
-
-<section class="sec tint" id="day"><div class="wrap">
-  <div class="h-head row"><div><p class="eyebrow dark">DAY TRIP · {len(D['day_products'])}</p><h2>숙박 없이, 하루만</h2></div><a class="more" href="{BASE}/day/">당일 이용 안내 ›</a></div>
-  <div class="h-scroll">{days}</div>
-  {price_note()}
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="h-head row"><div><p class="eyebrow dark">SPACE TOUR · {len(SPACES)}</p><h2>사진으로 둘러보기</h2><p class="h-sub">사진 속 파란 점을 누르면 무엇이 있는지 알려드려요.</p></div><a class="more" href="{BASE}/space/">전체 {len(SPACES)}곳 ›</a></div>
-  <div class="sp-row">{"".join(f'<a class="sp-card" href="{BASE}/space/{o['slug']}.html">{img(o['photo'], o['h1'], sizes="240px")}<b>{e(o['h1'])}</b><span>+ {len(o['spots'])}곳</span></a>' for o in SPACES[::-1])}</div>
-</div></section>
-
-
-{reviews}
-
 <section class="sec tint"><div class="wrap">
   <div class="h-head row"><div><p class="eyebrow dark">PHOTOS · {len(D['gallery'])}</p><h2>새로 올라온 실제 사진</h2></div><a class="more" href="{BASE}/gallery.html">사진 {len(D['gallery'])}장 전체 ›</a></div>
   <div class="mosaic-home" data-group>{photo_tiles}</div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="h-head row"><div><p class="eyebrow dark">INSTAGRAM</p><h2>@stay_oka</h2></div><a class="more" href="{e(S['instagram'])}" target="_blank" rel="noopener">팔로우하고 소식 받기 ›</a></div>
-  <div class="insta">{"".join(f'<a href="{e(u)}" target="_blank" rel="noopener" aria-label="인스타그램 게시물: {e(t)}">{img(k, "오카맨션 인스타그램 — " + t, sizes="(max-width:760px) 50vw, 25vw")}</a>' for u, k, t in S.get("instagram_posts", []))}</div>
-</div></section>
-
-<section class="sec route tint"><div class="wrap split">
-  <div>
-    <p class="eyebrow dark">LOCAL</p>
-    <h2>옥화에서 놀고, 오카에서 쉬세요</h2>
-    <ol class="timeline">
-      <li><b>오전</b>옥화구곡 · 청석굴 · 옥화자연휴양림 산책</li>
-      <li><b>오후</b>오카 도착 — 수영장 · 애견운동장 · 데크존</li>
-      <li><b>저녁</b>바베큐 · 노을 · 불멍</li>
-      <li><b>밤</b>자고 가거나, 가볍게 귀가</li>
-    </ol>
-  </div>
-  <div><h3 class="small-h">근처 가볼 만한 곳</h3><ul class="nearby">{nearby}</ul></div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="h-head row"><div><p class="eyebrow dark">GUIDE · {len(STORIES) + len(BREEDS)}</p><h2>여행 전에 읽어보세요</h2></div><a class="more" href="{BASE}/story/">이야기 전체 ›</a></div>
-  {story_cards(STORIES[:6])}
-  <div class="breed-chips"><span>조건별로 찾기</span>{"".join(f'<a class="chip-link" href="{BASE}/cheongju/{x["slug"]}.html">{e(x["kw"])}</a>' for x in LANDINGS[:10])}</div>
-  <details class="more-chips"><summary>지역 · 조건별 안내 {len(LANDINGS) - 10}개 더보기</summary><div class="breed-chips">{"".join(f'<a class="chip-link" href="{BASE}/cheongju/{x["slug"]}.html">{e(x["kw"])}</a>' for x in LANDINGS[10:])}</div></details>
-  <div class="breed-chips"><span>견종별 여행 가이드</span>{"".join(f'<a class="chip-link" href="{BASE}/dog/{x["slug"]}.html">{e(x["name"])}</a>' for x in BREEDS[:12])}<a class="chip-link more-chip" href="{BASE}/dog/">+{max(len(BREEDS) - 12, 0)}종 더보기</a></div>
-</div></section>
-
-{home_news()}
-<section class="sec tint"><div class="wrap">
-  <div class="h-head row"><div><p class="eyebrow dark">DOG PLAYGROUND</p><h2>댕댕이 놀이터</h2><p class="h-sub">보호자를 위한 무료 도구 — 나이 계산, 여행 타입 테스트, 오늘의 산책 지수</p></div><a class="more" href="{BASE}/fun/">전체 보기 ›</a></div>
-  <div class="home-fun">{"".join(f'<a class="fun-card" href="{BASE}/fun/{p}"><i>{ic}</i><b>{e(t)}</b><span>{e(d)}</span></a>' for p, ic, t, d in FUN_PAGES)}</div>
-</div></section>
-
-<section class="sec"><div class="wrap narrow about-oka">
-  <div class="h-head"><p class="eyebrow dark">ABOUT</p><h2>청주 애견펜션 · 키즈펜션 오카맨션은 이런 곳이에요</h2></div>
-  <p><b>오카맨션(오카멘션, OKA MANSION)</b>은 충청북도 청주시 상당구 미원면 운암옥화길, 옥화구곡과 옥화자연휴양림으로 이어지는 길에 있는 <a href="{BASE}/cheongju/cheongju-aegyeon-pension.html">애견동반 펜션</a>이에요. 12개 객실 모두 반려견과 함께 묵을 수 있고, 12kg 미만 소형견은 2마리까지 들어갈 수 있어요(1마리 20,000원). 대형견은 단독 루프탑 애견운동장이 딸린 <a href="{BASE}/rooms/301.html">301호</a>에서 사전 문의 후 묵을 수 있어요.</p>
-  <p>숙소 안에 <a href="{BASE}/cheongju/cheongju-dog-playground.html">인조잔디 애견운동장</a>과 어질리티, <a href="{BASE}/cheongju/cheongju-dog-pool.html">반려견 전용 수영장</a>(구명조끼 대여)이 있고, 사람용 <a href="{BASE}/cheongju/cheongju-pool-pension.html">대형 야외수영장</a>과 온수풀, 아이들을 위한 <a href="{BASE}/cheongju/cheongju-kids-pension.html">오카키즈 놀이터·물놀이장</a>이 따로 있어 아이와 강아지가 각자 놀 수 있어요.</p>
-  <p>장보기 없이 와도 <a href="{BASE}/cheongju/cheongju-bbq-pension.html">실내·야외 바베큐장</a>과 간편 고기세트, <a href="{BASE}/cheongju/cheongju-winter-fire.html">불멍세트</a>, 24시 무인 편의점으로 하루를 보낼 수 있어요. 자고 가지 않아도 되는 <a href="{BASE}/day/">당일 이용</a>도 있어요.</p>
-  <p>다녀간 손님들의 <a href="{BASE}/reviews/pet.html">반려견 동반 후기</a>, <a href="{BASE}/reviews/kids.html">아이랑 후기</a>, <a href="{BASE}/reviews/pool.html">수영장 후기</a>도 확인해 보세요. 입실 15:00 · 퇴실 11:00, 예약 문의 ☎ {e(S['phone'])}.</p>
-</div></section>
-
-<section class="sec tint"><div class="wrap">
   <div class="h-head center"><p class="eyebrow dark">HOW TO BOOK</p><h2>홈페이지 직접 예약은 이렇게</h2></div>
   {steps()}
   <div class="center"><a class="btn lg" href="{BASE}/reserve.html">예약 신청하기</a> {contact_btns()}</div>
 </div></section>
 
-<section class="sec"><div class="wrap narrow">
+<section class="sec tint" id="faq"><div class="wrap narrow">
   <div class="h-head center"><p class="eyebrow dark">FAQ</p><h2>자주 묻는 질문</h2></div>
   <div class="faq">{faq}</div>
 </div></section>
 
-<section class="sec tint" id="map"><div class="wrap split">
+<section class="sec" id="map"><div class="wrap split">
   <div>
     <p class="eyebrow dark">LOCATION</p><h2>오시는 길</h2>
     <p class="addr">{e(S['address'])}</p>
@@ -885,8 +995,28 @@ def build_index():
   </div>
   <div>{img('site/front', '오카맨션 입구', 'rounded')}</div>
 </div></section>
+
+<section class="sec tint"><div class="wrap">
+  <div class="h-head row"><div><p class="eyebrow dark">GUIDE · {len(STORIES) + len(BREEDS)}</p><h2>여행 전에 읽어보세요</h2></div><a class="more" href="{BASE}/story/">이야기 전체 ›</a></div>
+  {story_cards(STORIES[:6])}
+  <div class="breed-chips"><span>조건별로 찾기</span>{"".join(f'<a class="chip-link" href="{BASE}/cheongju/{x["slug"]}.html">{e(x["kw"])}</a>' for x in LANDINGS[:10])}</div>
+  <details class="more-chips"><summary>지역 · 조건별 안내 {len(LANDINGS) - 10}개 더보기</summary><div class="breed-chips">{"".join(f'<a class="chip-link" href="{BASE}/cheongju/{x["slug"]}.html">{e(x["kw"])}</a>' for x in LANDINGS[10:])}</div></details>
+  <div class="breed-chips"><span>견종별 여행 가이드</span>{"".join(f'<a class="chip-link" href="{BASE}/dog/{x["slug"]}.html">{e(x["name"])}</a>' for x in BREEDS[:12])}<a class="chip-link more-chip" href="{BASE}/dog/">+{max(len(BREEDS) - 12, 0)}종 더보기</a></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="h-head row"><div><p class="eyebrow dark">DOG PLAYGROUND</p><h2>댕댕이 놀이터</h2><p class="h-sub">보호자를 위한 무료 도구 — 나이 계산, 여행 타입 테스트, 오늘의 산책 지수</p></div><a class="more" href="{BASE}/fun/">전체 보기 ›</a></div>
+  <div class="home-fun">{"".join(f'<a class="fun-card" href="{BASE}/fun/{p}"><i>{ic}</i><b>{e(t)}</b><span>{e(d)}</span></a>' for p, ic, t, d in FUN_PAGES)}</div>
+</div></section>
+
+<section class="sec tint"><div class="wrap narrow about-oka">
+  <div class="h-head"><p class="eyebrow dark">ABOUT</p><h2>청주 애견펜션 · 키즈펜션 오카맨션은 이런 곳이에요</h2></div>
+  <p><b>오카맨션(오카멘션, OKA MANSION)</b>은 충청북도 청주시 상당구 미원면 운암옥화길, 옥화구곡과 옥화자연휴양림으로 이어지는 길에 있는 <a href="{BASE}/cheongju/cheongju-aegyeon-pension.html">애견동반 펜션</a>이에요. 12개 객실 모두 반려견과 함께 묵을 수 있고, 12kg 미만 소형견은 2마리까지 들어갈 수 있어요(1마리 {won(POL['pet_fee'])}). 대형견은 단독 루프탑 애견운동장이 딸린 <a href="{BASE}/rooms/301.html">301호</a>에서 사전 문의 후 묵을 수 있어요.</p>
+  <p>숙소 안에 <a href="{BASE}/cheongju/cheongju-dog-playground.html">인조잔디 애견운동장</a>과 어질리티, <a href="{BASE}/cheongju/cheongju-dog-pool.html">반려견 전용 수영장</a>(구명조끼 대여)이 있고, 사람용 <a href="{BASE}/cheongju/cheongju-pool-pension.html">대형 야외수영장</a>과 온수풀, 아이들을 위한 <a href="{BASE}/cheongju/cheongju-kids-pension.html">오카키즈 놀이터·물놀이장</a>이 따로 있어 아이와 강아지가 각자 놀 수 있어요.</p>
+  <p>장보기 없이 와도 <a href="{BASE}/cheongju/cheongju-bbq-pension.html">실내·야외 바베큐장</a>과 간편 고기세트, <a href="{BASE}/cheongju/cheongju-winter-fire.html">불멍세트</a>, 24시 무인 편의점으로 하루를 보낼 수 있어요. 자고 가지 않아도 되는 <a href="{BASE}/day/">당일 이용</a>도 있어요.</p>
+  <p>다녀간 손님들의 <a href="{BASE}/reviews/pet.html">반려견 동반 후기</a>, <a href="{BASE}/reviews/kids.html">아이랑 후기</a>, <a href="{BASE}/reviews/pool.html">수영장 후기</a>도 확인해 보세요. 입실 15:00 · 퇴실 11:00, 예약 문의 ☎ {e(S['phone'])}.</p>
+</div></section>
 """
-    body = reorder_home(body)
     layout("/", f"{S['name']} | 청주 애견동반 펜션 · 키즈 수영장 · 당일 바베큐 — {S['slogan']}", S["description"], body,
            jsonld=faq_ld)
 
@@ -913,7 +1043,7 @@ def price_table():
 
 def build_rooms():
     cards = "".join(room_card(r) for r in D["rooms"])
-    body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">ROOMS</p><h1>청주 애견동반 펜션 객실 안내</h1>
+    body = stay_tabs("/rooms/") + f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">ROOMS</p><h1>청주 애견동반 펜션 객실 안내</h1>
 <p>전 객실 반려견 동반. 2층 객실(201~207호)부터 단독 애견운동장 301호, 독채, 장비 없이 자는 캠핑스테이까지.</p></div></section>
 <section class="sec"><div class="wrap">
 <div class="filters" role="group" aria-label="객실 거르기">
@@ -1641,7 +1771,7 @@ def build_camp():
            if h.split("/")[-1][:-5] in lslugs]
     rel += [(t["title"].split(" — ")[0], f"/story/{t['slug']}.html") for t in STORIES if t["slug"] in ("cheongju-kids-camping-stay", "dog-camping-first-time", "kids-campfire-safety", "dog-campfire-safety")]
     gal = [k for l, k in D["gallery"] if l in ("캠핑장", "캠핑스테이", "불멍존")][:12]
-    body = f"""<section class="page-head camp-head"><div class="wrap"><p class="eyebrow dark">OKA CAMP · MIWON · OKHWA</p><h1>우리 가족의 자연 속 캠핑, 청주 미원 오카맨션 캠핑장</h1>
+    body = stay_tabs("/camp/") + f"""<section class="page-head camp-head"><div class="wrap"><p class="eyebrow dark">OKA CAMP · MIWON · OKHWA</p><h1>우리 가족의 자연 속 캠핑, 청주 미원 오카맨션 캠핑장</h1>
 <p>자연 속에서 놀고, 먹고, 쉬는 오카만의 캠핑여행. 옥화구곡 가까운 청주 미원에서 텐트 캠핑, 방갈로 캠핑스테이, 숙박 없는 캠프닉까지 골라 보세요.</p>
 <div class="hero-cta">{_ask_btns("카카오톡 캠핑 문의")}</div></div></section>
 <section class="sec pt0"><div class="wrap"><h2>캠핑 상품 고르기</h2><div class="cp-grid">{"".join(cards)}</div></div></section>
