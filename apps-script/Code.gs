@@ -486,10 +486,11 @@ function igSetup() {
   setSetting_('인스타 계정ID', String(me.id));
   me.user_id = me.id; me.account_type = 'BUSINESS';
   ensure_(book_(), SHEET_IG, ['게시시각', '순번', '게시물', '결과', '인스타 링크']);
-  ScriptApp.getProjectTriggers().forEach(function (t) { if (/^ig(Post|Refresh)$/.test(t.getHandlerFunction())) ScriptApp.deleteTrigger(t); });
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (/^ig(Post|PostNoon|Refresh)$/.test(t.getHandlerFunction())) ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('igPostNoon').timeBased().everyDays(1).atHour(12).inTimezone('Asia/Seoul').create();
   ScriptApp.newTrigger('igPost').timeBased().everyDays(1).atHour(19).inTimezone('Asia/Seoul').create();
   ScriptApp.newTrigger('igRefresh').timeBased().everyDays(7).atHour(4).inTimezone('Asia/Seoul').create();
-  Logger.log('연결됨: @' + me.username + ' (' + me.account_type + '), 계정ID ' + me.user_id + ' — 설정 탭에서 "인스타 자동게시 사용"을 Y로 바꾸면 매일 저녁 7시쯤 올라가요.');
+  Logger.log('연결됨: @' + me.username + ', 계정ID ' + me.user_id + ' — 매일 12시(새 글 있을 때)·19시 게시 예약');
 }
 
 /** 토큰 60일 만료 전에 연장 (igSetup이 1주일마다 실행되게 걸어둠) */
@@ -503,7 +504,10 @@ function igRefresh() {
 }
 
 /** 매일 실행: 대기열 다음 순번을 인스타에 올림 */
-function igPost(force) {
+/** 낮 12시: 아직 안 올린 새 게시물이 있을 때만 1개 더 (한 바퀴 다 돈 뒤에는 저녁 1개만 → 반복 노출 줄이기) */
+function igPostNoon() { igPost(false, true); }
+
+function igPost(force, onlyFresh) {
   var S = settings_();
   if (force !== true && String(S['인스타 자동게시 사용']).trim().toUpperCase() !== 'Y') return;
   var tok = String(S['인스타 토큰'] || '').trim(), uid = String(S['인스타 계정ID'] || '').trim() || IG_USER_DEFAULT;
@@ -517,6 +521,7 @@ function igPost(force) {
     var done = {}, lv = log.getLastRow() > 1 ? log.getRange(2, 3, log.getLastRow() - 1, 2).getValues() : [];
     lv.forEach(function (r) { if (r[1] === '게시 완료') done[r[0]] = (done[r[0]] || 0) + 1; });
     var round = 0; while (q.every(function (x) { return (done[x.id] || 0) > round; })) round++;
+    if (onlyFresh === true && round > 0) return;
     var p = q.filter(function (x) { return (done[x.id] || 0) <= round; })[0], creation;  // 아직 안 올린 것부터, 다 올렸으면 처음부터 다시
     if (p.images.length === 1) {
       creation = igCall_('post', uid + '/media', { image_url: p.images[0], caption: p.caption, access_token: tok }).id;
