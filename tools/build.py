@@ -204,8 +204,7 @@ def mobile_menu(path):
     fun = "".join(f'<a href="{BASE}/fun/{p}"><i>{ic}</i>{e(t)}</a>' for p, ic, t, _ in FUN_PAGES)
     tabs = [("🏠", "홈", "/"), ("🛏️", "객실", "/rooms/"), ("☀️", "당일", "/day/"), ("📅", "예약", "/reserve.html")]
     tab_html = "".join(f'<a href="{BASE}{h}"{cur(h)}><i>{ic}</i><span>{t}</span></a>' for ic, t, h in tabs)
-    return f"""<nav class="m-tabs" aria-label="모바일 바로가기">{tab_html}<button type="button" class="m-open"><i>☰</i><span>전체메뉴</span></button></nav>
-<div class="m-menu" id="m-menu" hidden>
+    return f"""<div class="m-menu" id="m-menu" hidden>
   <div class="m-menu-in" role="dialog" aria-modal="true" aria-label="전체 메뉴">
     <div class="m-menu-head"><b>OKA</b> 오카맨션<button type="button" class="m-close" aria-label="메뉴 닫기">✕</button></div>
     <div class="m-cta"><a class="btn" href="{BASE}/reserve.html">온라인 예약 문의</a><a class="btn ghost" href="tel:{e(S['phone'])}">☎ {e(S['phone'])}</a><a class="btn kakao" href="{e(S['kakao_channel'])}" target="_blank" rel="noopener">카카오톡 상담</a></div>

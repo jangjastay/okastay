@@ -616,3 +616,19 @@ p{margin:0 0 1em}
   .hero-shade{display:none}
   .hero-in{padding:22px 0 30px}
 }
+/* 모바일: 하단 메뉴바 없애고 상단 ☰ 접이식 메뉴만 */
+@media(max-width:760px){
+  .m-tabs{display:none!important}
+  body{padding-bottom:0!important}
+  .call-fab{bottom:calc(18px + env(safe-area-inset-bottom))!important}
+  .top{position:sticky;top:0;z-index:90}
+  .m-menu{position:fixed;inset:0;top:var(--m-top,64px);background:rgba(15,20,17,.35)}
+  .m-menu-in{position:absolute;left:0;right:0;top:0;bottom:auto;width:auto;max-height:calc(100vh - var(--m-top,64px));border-radius:0 0 18px 18px;
+    box-shadow:0 12px 30px rgba(0,0,0,.18);animation:mDown .2s ease;padding-top:10px}
+  @keyframes mDown{from{transform:translateY(-12px);opacity:0}to{transform:none;opacity:1}}
+  .m-menu-head{display:none}
+  .m-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .m-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .m-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .m-burger span{transition:transform .2s,opacity .2s}
+}

@@ -150,9 +150,9 @@
 (function () {
   var m = document.getElementById('m-menu'); if (!m) return;
   var burger = document.querySelector('.m-burger');
-  function open() { m.hidden = false; document.body.classList.add('m-lock'); if (burger) burger.setAttribute('aria-expanded', 'true'); }
+  function open() { var t = document.querySelector('.top'); if (t) document.documentElement.style.setProperty('--m-top', Math.round(t.getBoundingClientRect().bottom) + 'px'); m.hidden = false; document.body.classList.add('m-lock'); if (burger) burger.setAttribute('aria-expanded', 'true'); }
   function close() { m.hidden = true; document.body.classList.remove('m-lock'); if (burger) burger.setAttribute('aria-expanded', 'false'); }
-  document.querySelectorAll('.m-burger,.m-open').forEach(function (b) { b.addEventListener('click', open); });
+  document.querySelectorAll('.m-burger,.m-open').forEach(function (b) { b.addEventListener('click', function () { if (m.hidden) open(); else close(); }); });
   m.querySelector('.m-close').addEventListener('click', close);
   m.addEventListener('click', function (e) { if (e.target === m) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
