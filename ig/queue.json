@@ -1,6 +1,6 @@
 {
  "note": "인스타 자동 게시 대기열 — Apps Script igPost()가 하루 1개씩 순서대로 올림",
- "count": 108,
+ "count": 109,
  "posts": [
   {
    "id": "room-standard",
@@ -242,14 +242,14 @@
    "n": 22
   },
   {
-   "id": "landing-cheongju-things-to-do",
+   "id": "landing-cheongju-winter-fire",
    "images": [
-    "https://okastay.kr/assets/ig/day__deck-night.jpg",
-    "https://okastay.kr/assets/ig/kids__zipline.jpg",
-    "https://okastay.kr/assets/ig/pet__yard.jpg",
-    "https://okastay.kr/assets/ig/day__warm-pool.jpg"
+    "https://okastay.kr/assets/ig/day__fire.jpg",
+    "https://okastay.kr/assets/ig/day__fire-marshmallow.jpg",
+    "https://okastay.kr/assets/ig/day__fire-indoor.jpg",
+    "https://okastay.kr/assets/ig/day__bbq-indoor.jpg"
    ],
-   "caption": "🔎 청주 놀거리 — 청주 놀거리, 한 곳에서 해 지고 나서까지\n\n같이 놀러 가도 아이, 어른, 강아지가 하고 싶은 게 저마다 다를 때가 많아요. 오카맨션은 각자 놀 곳이 한 단지 안에 있어서 동선을 짜느라 차를 여러 번 옮기지 않아도 돼요.\n✔️ 아이 몫: 오카키즈 — 오후권 15,000원, 오후종일권 20,000원, 야간권 10,000원 중 머무는 시간에 맞춰 골라요.\n✔️ 강아지 몫: 운동장과 전용 수영장 — 인조잔디 애견운동장에서 어질리티 기구를 넘고, 반려견 전용 수영장에서는 구명조끼를 빌려 물에 들어가요.\n✔️ 어른 몫: 데크 자리와 온수풀 — 데크·파라솔존은 올데이 주중 40,000원, 주말 80,000원, 야간은 29,000원부터예요.\n✔️ 해 진 뒤: 불멍과 편의점 — 불멍세트(15,000원)로 하루를 정리하고, 출출하면 24시 무인 편의점에 들르면 돼요.\n\n📍 충북 청주시 상당구 미원면 · 오카맨션\n🔗 자세히 보기·예약: 프로필 링크 (okastay.kr/cheongju/cheongju-things-to-do.html)\n💬 카카오톡 채널 '오카맨션'으로 문의\n\n#청주놀거리 #오카맨션 #청주애견펜션 #청주펜션 #미원펜션 #충북펜션 #애견동반펜션 #청주아이랑 #청주가볼만한곳 #천안근교여행 #천안아이랑 #천안애견동반",
+   "caption": "🔎 청주 불멍 — 청주 불멍 — 불멍존과 실내 벽난로\n\n추운 날에도 불 앞에 앉아 쉬는 시간이 좋죠. 야외 불멍존과 실내 벽난로가 있어요.\n✔️ 불멍존 — 불멍세트 15,000원으로 장작을 피우고 마시멜로를 구워요.\n✔️ 실내 벽난로 — 실내에서도 불을 보며 쉴 수 있는 공간이 있어요.\n✔️ 실내 바베큐 — 겨울에는 실내 바베큐장(10,000원)에서 따뜻하게 구워요.\n\n📍 충북 청주시 상당구 미원면 · 오카맨션\n🔗 자세히 보기·예약: 프로필 링크 (okastay.kr/cheongju/cheongju-winter-fire.html)\n💬 카카오톡 채널 '오카맨션'으로 문의\n\n#청주불멍 #오카맨션 #청주애견펜션 #청주펜션 #미원펜션 #충북펜션 #애견동반펜션 #청주아이랑 #청주가볼만한곳 #천안근교여행 #천안아이랑 #천안애견동반",
    "n": 23
   },
   {
@@ -359,8 +359,8 @@
   {
    "id": "day-fire",
    "images": [
-    "https://okastay.kr/assets/ig/day__fire.jpg",
     "https://okastay.kr/assets/ig/day__fire-marshmallow.jpg",
+    "https://okastay.kr/assets/ig/day__fire.jpg",
     "https://okastay.kr/assets/ig/day__fire4.jpg",
     "https://okastay.kr/assets/ig/day__fire-indoor.jpg"
    ],
@@ -723,9 +723,9 @@
   {
    "id": "story-kids-campfire-safety",
    "images": [
+    "https://okastay.kr/assets/ig/day__fire2.jpg",
     "https://okastay.kr/assets/ig/day__fire-marshmallow.jpg",
     "https://okastay.kr/assets/ig/day__fire.jpg",
-    "https://okastay.kr/assets/ig/day__fire2.jpg",
     "https://okastay.kr/assets/ig/day__fire3.jpg"
    ],
    "caption": "📖 아이랑 불멍, 안전하고 즐겁게\n\n장작이 타는 소리와 불빛은 아이들에게 처음 보는 신기한 풍경이에요. 그만큼 가까이 가 보고 싶어 하니 시작 전에 규칙을 짧게 정해 두면 어른도 마음 편히 쉴 수 있어요. 오카맨션은 불멍세트(15,000원)를 신청하면 장작불을 준비해 드려요.\n▪️ 앉는 자리부터 정하기\n▪️ 옷은 나일론보다 면, 소매는 짧게 정리\n▪️ 마시멜로는 긴 꼬치로, 어른과 함께\n▪️ 살짝 데었을 때는 흐르는 물부터\n▪️ 강아지와 함께라면 한 번 더 확인\n전체 글은 홈페이지 여행 가이드에서 볼 수 있어요.\n\n📍 충북 청주시 상당구 미원면 · 오카맨션\n🔗 자세히 보기·예약: 프로필 링크 (okastay.kr/story/kids-campfire-safety.html)\n💬 카카오톡 채널 '오카맨션'으로 문의\n\n#아이랑불멍 #불멍안전 #아이캠프파이어 #마시멜로굽기 #펜션불멍 #청주불멍 #오카맨션 #청주애견펜션 #청주펜션 #미원펜션 #충북펜션 #애견동반펜션 #청주아이랑 #청주가볼만한곳 #세종근교여행 #세종아이랑 #세종애견동반",
@@ -1105,14 +1105,14 @@
    "n": 103
   },
   {
-   "id": "landing-daejeon-near-kids-pension",
+   "id": "landing-cheongju-pension",
    "images": [
-    "https://okastay.kr/assets/ig/kids__overview.jpg",
-    "https://okastay.kr/assets/ig/kids__air-slide.jpg",
-    "https://okastay.kr/assets/ig/kids__slide-pool.jpg",
-    "https://okastay.kr/assets/ig/day__pool.jpg"
+    "https://okastay.kr/assets/ig/site__aerial.jpg",
+    "https://okastay.kr/assets/ig/rooms__2f-room-a.jpg",
+    "https://okastay.kr/assets/ig/rooms__301-yard.jpg",
+    "https://okastay.kr/assets/ig/rooms__dokchae1-room.jpg"
    ],
-   "caption": "🔎 대전 근교 키즈펜션 — 대전 근교 키즈펜션 — 청주 미원에서 물놀이·놀이·바베큐를 한 번에\n\n대전에서 주말 가족여행지를 고를 때 아이가 하루 종일 놀 거리가 있는지가 먼저 궁금하죠. 청주 미원에 있는 오카맨션은 수영장과 놀이공간, 저녁 바베큐까지 한 울타리 안에 모여 있어요.\n✔️ 낮엔 대형 야외수영장 — 1인 10,000원이고 24개월 미만은 무료예요(현장결제).\n✔️ 오카키즈에서 실컷 놀기 — 오후권 15,000원, 오후종일권 20,000원, 야간권 10,000원 중 일정에 맞춰 고를 수 있어요.\n✔️ 저녁은 장보기 없이 바베큐 — 실내 바베큐장 10,000원, 야외 바베큐장 30,000원이에요.\n✔️ 강아지도 같이 가는 가족이라면 — 전 객실 반려견 동반이 가능해요. 12kg 미만 소형견 2마리까지, 1마리 30,000원이에요.\n\n📍 충북 청주시 상당구 미원면 · 오카맨션\n🔗 자세히 보기·예약: 프로필 링크 (okastay.kr/cheongju/daejeon-near-kids-pension.html)\n💬 카카오톡 채널 '오카맨션'으로 문의\n\n#대전근교키즈펜션 #오카맨션 #청주애견펜션 #청주펜션 #미원펜션 #충북펜션 #애견동반펜션 #청주아이랑 #청주가볼만한곳 #천안근교여행 #천안아이랑 #천안애견동반",
+   "caption": "🔎 청주 펜션 — 청주 펜션, 누구와 가느냐에 맞춰 고르는 방\n\n청주에서 펜션을 고를 때 먼저 정할 건 누구와 함께 가느냐예요. 오카맨션은 한 단지 안에 성격이 다른 방이 여러 종류라 강아지, 아이, 친구 일행 중 누구와 와도 맞는 방을 고를 수 있어요.\n✔️ 가볍게 하룻밤: 2층 객실 — 반려견과 함께 쓰는 객실이 2층에 모여 있어요. 소형견은 12kg 미만 기준으로 2마리까지 같이 묵을 수 있…\n✔️ 큰 강아지와 함께: 301호 — 대형견은 301호에서만 묵을 수 있고 50,000원이며 미리 문의가 필요해요.\n✔️ 우리끼리 따로: 독채 1·2호 — 독채 1호는 감성캠핑룸, 독채 2호는 객실 전용 개별 수영장이 붙은 독채예요.\n✔️ 캠핑 기분 그대로: 캠핑스테이 — 텐트나 캠핑 장비를 챙기지 않아도 캠핑 분위기로 하룻밤을 보낼 수 있어요.\n\n📍 충북 청주시 상당구 미원면 · 오카맨션\n🔗 자세히 보기·예약: 프로필 링크 (okastay.kr/cheongju/cheongju-pension.html)\n💬 카카오톡 채널 '오카맨션'으로 문의\n\n#청주펜션 #오카맨션 #청주애견펜션 #미원펜션 #충북펜션 #애견동반펜션 #청주아이랑 #청주가볼만한곳 #천안근교여행 #천안아이랑 #천안애견동반",
    "n": 104
   },
   {
@@ -1138,15 +1138,26 @@
    "n": 106
   },
   {
-   "id": "landing-cheongju-winter-fire",
+   "id": "landing-cheongju-things-to-do",
    "images": [
-    "https://okastay.kr/assets/ig/day__fire.jpg",
-    "https://okastay.kr/assets/ig/day__fire-marshmallow.jpg",
-    "https://okastay.kr/assets/ig/day__fire-indoor.jpg",
-    "https://okastay.kr/assets/ig/day__bbq-indoor.jpg"
+    "https://okastay.kr/assets/ig/day__deck-night.jpg",
+    "https://okastay.kr/assets/ig/kids__zipline.jpg",
+    "https://okastay.kr/assets/ig/pet__yard.jpg",
+    "https://okastay.kr/assets/ig/day__warm-pool.jpg"
    ],
-   "caption": "🔎 청주 불멍 — 청주 불멍 — 불멍존과 실내 벽난로\n\n추운 날에도 불 앞에 앉아 쉬는 시간이 좋죠. 야외 불멍존과 실내 벽난로가 있어요.\n✔️ 불멍존 — 불멍세트 15,000원으로 장작을 피우고 마시멜로를 구워요.\n✔️ 실내 벽난로 — 실내에서도 불을 보며 쉴 수 있는 공간이 있어요.\n✔️ 실내 바베큐 — 겨울에는 실내 바베큐장(10,000원)에서 따뜻하게 구워요.\n\n📍 충북 청주시 상당구 미원면 · 오카맨션\n🔗 자세히 보기·예약: 프로필 링크 (okastay.kr/cheongju/cheongju-winter-fire.html)\n💬 카카오톡 채널 '오카맨션'으로 문의\n\n#청주불멍 #오카맨션 #청주애견펜션 #청주펜션 #미원펜션 #충북펜션 #애견동반펜션 #청주아이랑 #청주가볼만한곳 #천안근교여행 #천안아이랑 #천안애견동반",
+   "caption": "🔎 청주 놀거리 — 청주 놀거리, 한 곳에서 해 지고 나서까지\n\n같이 놀러 가도 아이, 어른, 강아지가 하고 싶은 게 저마다 다를 때가 많아요. 오카맨션은 각자 놀 곳이 한 단지 안에 있어서 동선을 짜느라 차를 여러 번 옮기지 않아도 돼요.\n✔️ 아이 몫: 오카키즈 — 오후권 15,000원, 오후종일권 20,000원, 야간권 10,000원 중 머무는 시간에 맞춰 골라요.\n✔️ 강아지 몫: 운동장과 전용 수영장 — 인조잔디 애견운동장에서 어질리티 기구를 넘고, 반려견 전용 수영장에서는 구명조끼를 빌려 물에 들어가요.\n✔️ 어른 몫: 데크 자리와 온수풀 — 데크·파라솔존은 올데이 주중 40,000원, 주말 80,000원, 야간은 29,000원부터예요.\n✔️ 해 진 뒤: 불멍과 편의점 — 불멍세트(15,000원)로 하루를 정리하고, 출출하면 24시 무인 편의점에 들르면 돼요.\n\n📍 충북 청주시 상당구 미원면 · 오카맨션\n🔗 자세히 보기·예약: 프로필 링크 (okastay.kr/cheongju/cheongju-things-to-do.html)\n💬 카카오톡 채널 '오카맨션'으로 문의\n\n#청주놀거리 #오카맨션 #청주애견펜션 #청주펜션 #미원펜션 #충북펜션 #애견동반펜션 #청주아이랑 #청주가볼만한곳 #천안근교여행 #천안아이랑 #천안애견동반",
    "n": 107
+  },
+  {
+   "id": "landing-daejeon-near-kids-pension",
+   "images": [
+    "https://okastay.kr/assets/ig/kids__overview.jpg",
+    "https://okastay.kr/assets/ig/kids__air-slide.jpg",
+    "https://okastay.kr/assets/ig/kids__slide-pool.jpg",
+    "https://okastay.kr/assets/ig/day__pool.jpg"
+   ],
+   "caption": "🔎 대전 근교 키즈펜션 — 대전 근교 키즈펜션 — 청주 미원에서 물놀이·놀이·바베큐를 한 번에\n\n대전에서 주말 가족여행지를 고를 때 아이가 하루 종일 놀 거리가 있는지가 먼저 궁금하죠. 청주 미원에 있는 오카맨션은 수영장과 놀이공간, 저녁 바베큐까지 한 울타리 안에 모여 있어요.\n✔️ 낮엔 대형 야외수영장 — 1인 10,000원이고 24개월 미만은 무료예요(현장결제).\n✔️ 오카키즈에서 실컷 놀기 — 오후권 15,000원, 오후종일권 20,000원, 야간권 10,000원 중 일정에 맞춰 고를 수 있어요.\n✔️ 저녁은 장보기 없이 바베큐 — 실내 바베큐장 10,000원, 야외 바베큐장 30,000원이에요.\n✔️ 강아지도 같이 가는 가족이라면 — 전 객실 반려견 동반이 가능해요. 12kg 미만 소형견 2마리까지, 1마리 30,000원이에요.\n\n📍 충북 청주시 상당구 미원면 · 오카맨션\n🔗 자세히 보기·예약: 프로필 링크 (okastay.kr/cheongju/daejeon-near-kids-pension.html)\n💬 카카오톡 채널 '오카맨션'으로 문의\n\n#대전근교키즈펜션 #오카맨션 #청주애견펜션 #청주펜션 #미원펜션 #충북펜션 #애견동반펜션 #청주아이랑 #청주가볼만한곳 #세종근교여행 #세종아이랑 #세종애견동반",
+   "n": 108
   }
  ]
 }
