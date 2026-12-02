@@ -564,3 +564,4 @@ p{margin:0 0 1em}
 @media(max-width:380px){.nav a,.nav-dd summary{font-size:.74rem;padding:6px 2px}}
 @media(min-width:761px) and (max-width:960px){.top-call span{display:none}}
 .nw-card h3 a{color:inherit;text-decoration:none}.nw-card h3 a:hover{text-decoration:underline}
+.hero-bg{object-position:38% 42%}
