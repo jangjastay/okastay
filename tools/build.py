@@ -155,7 +155,7 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
       {f'<p>대표전화 <a href="tel:{e(S["phone"])}">{e(S["phone"])}</a></p>' if S["phone"] else ""}
     </div>
     <div class="foot-links">
-      <a href="{BASE}/rooms/">객실</a><a href="{BASE}/day/">당일 이용</a><a href="{BASE}/guide.html#refund">환불규정</a><a href="{BASE}/cheongju/">청주 펜션 찾기</a><a href="{BASE}/fun/">댕댕이 놀이터</a><a href="{BASE}/story/">여행 가이드</a>
+      <a href="{BASE}/rooms/">객실</a><a href="{BASE}/day/">당일 이용</a><a href="{BASE}/guide.html#refund">환불규정</a><a href="{BASE}/cheongju/">청주 펜션 찾기</a><a href="{BASE}/fun/">댕댕이 놀이터</a><a href="{BASE}/news/">소식</a><a href="{BASE}/story/">여행 가이드</a>
       {f'<a href="{e(S["instagram"])}" target="_blank" rel="noopener">인스타그램</a>' if S["instagram"] else ""}
       {f'<a href="{e(S["youtube_channel"])}" target="_blank" rel="noopener">유튜브</a>' if S.get("youtube_channel") else ""}
     </div>
@@ -590,6 +590,18 @@ def reorder_home(body):
     return head + "".join(x if x.endswith("\n") else x + "\n" for x in secs)
 
 
+def home_news():
+    ns = news_items()[:1]
+    bl = [b for b in NEWS["blog"] if not NEWS_BAN.search(b["title"])][:4]
+    if not ns and not bl:
+        return ""
+    lis = "".join(f'<li><time>{b["date"].replace("-", ".")}</time>{e(b["title"])}</li>' for b in bl)
+    return f"""<section class="sec"><div class="wrap">
+  <div class="h-head row"><div><p class="eyebrow dark">NEWS</p><h2>오카맨션 소식</h2><p class="h-sub">이벤트 · 알림 · 블로그 새 글</p></div><a class="more" href="{BASE}/news/">전체 보기 ›</a></div>
+  <div class="nw-home">{"".join(news_card(n, full=False) for n in ns)}<ul class="nw-blog">{lis}</ul></div>
+</div></section>"""
+
+
 def build_index():
     cats = [("반려견과 함께", "pet/insta-dogpool-swim", "반려견", "/rooms/301.html", "애견운동장 · 반려견 수영장 · 포토존", "pet"),
             ("아이와 물놀이", "kids/overview", "아이 · 키즈", "/day/kids.html", "물놀이장 · 정글짐 · 에어바운스", "kids"),
@@ -725,6 +737,7 @@ def build_index():
   <div class="breed-chips"><span>견종별 여행 가이드</span>{"".join(f'<a class="chip-link" href="{BASE}/dog/{x["slug"]}.html">{e(x["name"])}</a>' for x in BREEDS[:12])}<a class="chip-link more-chip" href="{BASE}/dog/">+{max(len(BREEDS) - 12, 0)}종 더보기</a></div>
 </div></section>
 
+{home_news()}
 <section class="sec tint"><div class="wrap">
   <div class="h-head row"><div><p class="eyebrow dark">DOG PLAYGROUND</p><h2>댕댕이 놀이터</h2><p class="h-sub">보호자를 위한 무료 도구 — 나이 계산, 여행 타입 테스트, 오늘의 산책 지수</p></div><a class="more" href="{BASE}/fun/">전체 보기 ›</a></div>
   <div class="home-fun">{"".join(f'<a class="fun-card" href="{BASE}/fun/{p}"><i>{ic}</i><b>{e(t)}</b><span>{e(d)}</span></a>' for p, ic, t, d in FUN_PAGES)}</div>
@@ -1219,6 +1232,54 @@ def build_review_topics():
 
 # ---------- 댕댕이 놀이터 (재미·재방문 기능) ----------
 FUN = json.load(open(os.path.join(ROOT, "data", "fun.json"), encoding="utf-8"))
+_NP = os.path.join(ROOT, "data", "news.json")
+NEWS = json.load(open(_NP, encoding="utf-8")) if os.path.exists(_NP) else {"notices": [], "blog": [], "blog_url": ""}
+NEWS_BAN = re.compile(r"토토가|9020|야간|풀파티")
+
+
+def news_items():
+    ns = [n for n in NEWS["notices"] if not NEWS_BAN.search(n["title"] + n["text"])]
+    return sorted(ns, key=lambda n: n["date"], reverse=True)
+
+
+def news_badge(n):
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d")
+    if n.get("period"):
+        return "종료" if today and n["period"][1] < today else "진행 중"
+    return "지난 소식 · 진행 여부 문의" if n["kind"] in ("이벤트", "알림") else ""
+
+
+def news_card(n, full=True):
+    b = news_badge(n)
+    per = f'<p class="nw-per">기간 {n["period"][0]} ~ {n["period"][1]}</p>' if n.get("period") else ""
+    txt = "".join(f"<p>{e(l)}</p>" for l in n["text"].split("\n") if l.strip()) if full else ""
+    return (f'<article class="nw-card" id="n-{n["date"]}"><div class="nw-meta"><span class="nw-kind">{e(n["kind"])}</span><time>{n["date"]}</time>'
+            f'{f"<em>{e(b)}</em>" if b else ""}</div><h3>{e(n["title"])}</h3>{per}{txt}</article>')
+
+
+def build_news():
+    ns = news_items()
+    blogs = [b for b in NEWS["blog"] if not NEWS_BAN.search(b["title"])]
+    years = {}
+    for b in blogs:
+        years.setdefault(b["date"][:4], []).append(b)
+    blog_html = "".join(
+        f'<details class="nw-year"{" open" if i == 0 else ""}><summary>{y}년 블로그 글 {len(v)}개</summary><ul class="nw-blog">'
+        + "".join(f'<li><time>{x["date"][5:].replace("-", ".")}</time>{e(x["title"])}</li>' for x in v) + "</ul></details>"
+        for i, (y, v) in enumerate(sorted(years.items(), reverse=True)))
+    body = f"""<section class="page-head"><div class="wrap narrow"><p class="eyebrow dark">NEWS</p><h1>오카맨션 소식 — 이벤트 · 알림 · 블로그</h1>
+<p>청주 애견펜션·키즈펜션 오카맨션과 오카키즈의 소식이에요. 네이버 지도에 올린 소식과 공식 블로그 글을 한곳에 모았어요. 지난 이벤트는 지금 진행하지 않을 수 있으니 예약 전에 꼭 문의해 주세요.</p></div></section>
+<section class="sec pt0"><div class="wrap narrow"><h2>소식 · 이벤트</h2><div class="nw-list">{"".join(news_card(n) for n in ns)}</div>
+<h2>공식 블로그 글 모음</h2><p class="h-sub">오카맨션이 직접 운영하는 네이버 블로그에 올린 글 제목이에요. 전체 글은 블로그에서 볼 수 있어요.</p>
+<p><a class="btn ghost" href="{NEWS["blog_url"]}" target="_blank" rel="noopener">오카맨션 블로그 바로가기 ›</a></p>{blog_html}
+<p class="note">새 이벤트나 할인은 오카맨션 카카오톡 채널 상담이나 전화({e(S["phone"])})로 가장 정확하게 안내받을 수 있어요.</p></div></section>"""
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "오카맨션 소식", "url": f"{S['url']}/news/",
+           "hasPart": [{"@type": "BlogPosting", "headline": n["title"], "datePublished": n["date"], "author": {"@type": "Organization", "name": S["name"]}} for n in ns]},
+          breadcrumb([("홈", "/"), ("소식", "/news/")])]
+    layout("/news/", f"오카맨션 소식 — 이벤트·알림·블로그 | 청주 애견펜션 {S['name']}",
+           "청주 애견펜션·키즈펜션 오카맨션과 오카키즈의 이벤트, 알림, 영상 소식과 공식 블로그 글 모음.", body, jsonld=ld)
+
+
 FUN_PAGES = [
     ("dog-age.html", "🎂", "강아지 나이 계산기", "우리 강아지, 사람 나이로 몇 살일까?"),
     ("dog-type/", "🧪", "우리 개 여행 타입 테스트", "8문항으로 알아보는 여행 성향 · 결과 공유"),
@@ -1394,5 +1455,5 @@ def build_misc():
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "assets/js"), exist_ok=True)
-    build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_misc()
+    build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_news(); build_misc()
     print(f"{len(PAGES)} pages built")
