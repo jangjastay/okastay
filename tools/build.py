@@ -1264,8 +1264,10 @@ def news_card(n, full=True):
     b = news_badge(n)
     per = f'<p class="nw-per">기간 {n["period"][0]} ~ {n["period"][1]}</p>' if n.get("period") else ""
     txt = "".join(f"<p>{e(l)}</p>" for l in n["text"].split("\n") if l.strip()) if full else ""
+    title = f'<a href="{BASE}{n["url"]}">{e(n["title"])}</a>' if n.get("url") else e(n["title"])
+    more = f'<p><a class="more" href="{BASE}{n["url"]}">글 전체 보기 ›</a></p>' if n.get("url") else ""
     return (f'<article class="nw-card" id="n-{n["date"]}"><div class="nw-meta"><span class="nw-kind">{e(n["kind"])}</span><time>{n["date"]}</time>'
-            f'{f"<em>{e(b)}</em>" if b else ""}</div><h3>{e(n["title"])}</h3>{per}{txt}</article>')
+            f'{f"<em>{e(b)}</em>" if b else ""}</div><h3>{title}</h3>{per}{txt}{more}</article>')
 
 
 def build_news():
