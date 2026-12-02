@@ -42,6 +42,8 @@ new = 0
 for m in data["media"]:
     if m["id"] in have and have[m["id"]].get("items"):
         continue
+    if "자세히 보기·예약: 프로필 링크" in (m.get("caption") or ""):  # 홈페이지에서 자동으로 올린 게시물은 이미 사이트 사진이라 제외
+        continue
     items = []
     kids = (m.get("children") or {}).get("data") or [m]
     for c in kids:
