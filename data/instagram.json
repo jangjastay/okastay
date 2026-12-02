@@ -11,7 +11,8 @@
      "key": "ig/18084834086230060",
      "video": true
     }
-   ]
+   ],
+   "hidden": true
   },
   {
    "id": "17887874895414363",
@@ -128,7 +129,8 @@
    "items": [
     {
      "key": "ig/17915435127300734",
-     "video": false
+     "video": false,
+     "hidden": true
     },
     {
      "key": "ig/18367545574201960",
@@ -151,7 +153,8 @@
      "key": "ig/18159625771390283",
      "video": false
     }
-   ]
+   ],
+   "hidden": true
   },
   {
    "id": "18053038151298302",
@@ -164,7 +167,8 @@
      "key": "ig/18053038151298302",
      "video": false
     }
-   ]
+   ],
+   "hidden": true
   },
   {
    "id": "18114045394542824",
@@ -213,7 +217,8 @@
    "items": [
     {
      "key": "ig/17925697587091240",
-     "video": false
+     "video": false,
+     "hidden": true
     }
    ]
   },
@@ -226,27 +231,33 @@
    "items": [
     {
      "key": "ig/17921493899964123",
-     "video": false
+     "video": false,
+     "hidden": true
     },
     {
      "key": "ig/18071363941901102",
-     "video": false
+     "video": false,
+     "hidden": true
     },
     {
      "key": "ig/18310832998238951",
-     "video": false
+     "video": false,
+     "hidden": true
     },
     {
      "key": "ig/18040925675242073",
-     "video": false
+     "video": false,
+     "hidden": true
     },
     {
      "key": "ig/18007132301576960",
-     "video": false
+     "video": false,
+     "hidden": true
     },
     {
      "key": "ig/18007986644732235",
-     "video": false
+     "video": false,
+     "hidden": true
     }
    ]
   },
@@ -259,7 +270,8 @@
    "items": [
     {
      "key": "ig/18055058257919621",
-     "video": false
+     "video": false,
+     "hidden": true
     },
     {
      "key": "ig/18035170991626573",
@@ -439,11 +451,13 @@
    "items": [
     {
      "key": "ig/18054012061826063",
-     "video": true
+     "video": true,
+     "hidden": true
     },
     {
      "key": "ig/18031514369334815",
-     "video": false
+     "video": false,
+     "hidden": true
     }
    ]
   },
@@ -787,11 +801,13 @@
     },
     {
      "key": "ig/17980795868531837",
-     "video": false
+     "video": false,
+     "hidden": true
     },
     {
      "key": "ig/18155491795308012",
-     "video": false
+     "video": false,
+     "hidden": true
     },
     {
      "key": "ig/18027803639014133",
@@ -799,7 +815,8 @@
     },
     {
      "key": "ig/18058740385602877",
-     "video": false
+     "video": false,
+     "hidden": true
     }
    ]
   },
@@ -1432,7 +1449,8 @@
    "items": [
     {
      "key": "ig/18262094875228393",
-     "video": false
+     "video": false,
+     "hidden": true
     },
     {
      "key": "ig/17862891534106601",
@@ -2062,7 +2080,8 @@
    "items": [
     {
      "key": "ig/18012595871504852",
-     "video": false
+     "video": false,
+     "hidden": true
     }
    ]
   },

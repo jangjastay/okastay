@@ -9,6 +9,54 @@ import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(ROOT, "data/site.json"), encoding="utf-8"))
+
+# ---------- 인스타그램(@stay_oka) 사진·영상 → 해당 갤러리·상품 사진에 자동 배치 ----------
+_igp = os.path.join(ROOT, "data", "instagram.json")
+IG = json.load(open(_igp, encoding="utf-8")) if os.path.exists(_igp) else {"posts": []}
+IG_RULES = [(r"반려견\s*수영장|강아지\s*수영|댕댕.*수영|도그\s*풀", "반려견 수영장", ["pool"]),
+            (r"불멍|캠프파이어|장작", "불멍존", ["fire"]),
+            (r"바베큐|바비큐|고기|그릴", "바베큐", ["bbq"]),
+            (r"캠핑|텐트|OKACAMP|오카캠프|캠프", "캠핑장", []),
+            (r"오카키즈|키즈|아이들|물놀이장|에어바운스|짚라인|미끄럼틀", "키즈 물놀이장", ["kids"]),
+            (r"수영장|풀장|물놀이", "대형수영장", ["pool"]),
+            (r"어질리티|운동장|놀이터|뛰어놀", "애견운동장", []),
+            (r"로비|라운지|카페|매점|편의점|간식", "로비", ["cafe"]),
+            (r"객실|룸|침대|숙소|객실 내부|\d{3}호", "2층 객실", []),
+            (r"벚꽃|노을|풍경|유채|산책", "주변 풍경", [])]
+IG_VIDEOS = []
+
+
+def _ig_merge():
+    import re as _re
+    have = {k for _, k in D["gallery"]}
+    pmap = {p["slug"]: p for p in D["day_products"]}
+    for post in reversed(IG["posts"]):  # 오래된 것부터 넣어서 최신 사진이 갤러리 맨 뒤(=홈 "새로 올라온 사진")로
+        if post.get("hidden"):
+            continue
+        cap = post.get("caption") or ""
+        label, prods = "반려견과 함께", []
+        for rx, lb, pr in IG_RULES:
+            if _re.search(rx, cap):
+                label, prods = lb, pr
+                break
+        for it in post["items"]:
+            if it.get("hidden") or not os.path.exists(os.path.join(ROOT, "assets", "img", it["key"] + "-s.jpg")):
+                continue
+            if it["video"]:
+                continue
+            if it["key"] not in have:
+                D["gallery"].append([label, it["key"]]); have.add(it["key"])
+            for pr in prods:
+                if pr in pmap and it["key"] not in pmap[pr]["photos"]:
+                    pmap[pr]["photos"].append(it["key"])
+        if any(i["video"] and not i.get("hidden") for i in post["items"]) and post.get("permalink"):
+            m = _re.search(r"instagram\.com/(?:[^/]+/)?(reel|p|tv)/([^/?#]+)", post["permalink"])
+            if m:
+                t = _re.sub(r"[^\w\s가-힣·,.!?~()-]", "", cap.split("\n")[0]).strip()[:40] or "오카맨션 영상"
+                IG_VIDEOS.append((m.group(2), t, "reel" if m.group(1) != "p" else "p"))
+
+
+_ig_merge()
 S, POL = D["site"], D["policy"]
 BASE = ""  # 사용자 도메인(okastay.kr) 연결 기준. github.io/okastay 로 미리보기할 땐 "/okastay"
 TODAY = datetime.date.today().isoformat()
@@ -725,7 +773,7 @@ def build_index():
 <section class="trust"><div class="wrap trust-in">
   <div class="t-score"><b>★ {S.get('naver_rating', '')}</b><span>네이버 방문자 리뷰 {D.get('review_total', '')}건</span></div>
   <ul class="t-kw">{"".join(f'<li>"{e(k)}" <b>{n}</b></li>' for k, n in (S.get('naver_keywords') or [])[:4])}</ul>
-  <ul class="t-num"><li><b>{len(D['rooms'])}</b>객실</li><li><b>{len(D['gallery'])}</b>실제 사진</li><li><b>{len(S.get('instagram_reels', [])) + 1}</b>영상</li><li><b>{len(SPACES)}</b>공간</li><li><b>{len(STORIES) + len(BREEDS)}</b>글</li></ul>
+  <ul class="t-num"><li><b>{len(D['rooms'])}</b>객실</li><li><b>{len(D['gallery'])}</b>실제 사진</li><li><b>{len(ALL_REELS()) + 1}</b>영상</li><li><b>{len(SPACES)}</b>공간</li><li><b>{len(STORIES) + len(BREEDS)}</b>글</li></ul>
   <p class="t-upd">{datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y.%m.%d")} 업데이트</p>
 </div></section>
 
@@ -1073,10 +1121,18 @@ def build_day():
 
 # ---------- 사진·이벤트 ----------
 
+def ALL_REELS():
+    seen, out = set(), []
+    for x in list(IG_VIDEOS) + [tuple(r) for r in S.get("instagram_reels", [])]:
+        if x[0] not in seen:
+            seen.add(x[0]); out.append(x)
+    return out
+
+
 def reel_grid(items, kind="reel"):
     return '<div class="reels">' + "".join(
-        f'<figure><iframe src="https://www.instagram.com/{kind}/{e(c)}/embed/" title="오카맨션 인스타그램 영상 — {e(t)}" loading="lazy" allowtransparency="true" scrolling="no"></iframe><figcaption>{e(t)}</figcaption></figure>'
-        for c, t in items) + '</div>'
+        f'<figure><iframe src="https://www.instagram.com/{(x[2] if len(x) > 2 else kind)}/{e(x[0])}/embed/" title="오카맨션 인스타그램 영상 — {e(x[1])}" loading="lazy" allowtransparency="true" scrolling="no"></iframe><figcaption>{e(x[1])}</figcaption></figure>'
+        for x in items) + '</div>'
 
 GALLERY_CATS = [("객실", ["2층 객실", "301호", "독채 1호", "캠핑스테이"]),
                 ("반려견", ["애견운동장", "애견운동장 야경", "301호 단독 애견운동장", "반려견 수영장", "반려견 포토존", "반려견 어메니티", "반려견과 함께", "반려견과 바베큐", "반려견과 바베큐룸"]),
@@ -1111,7 +1167,7 @@ def build_gallery():
     body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">PHOTOS</p><h1>오카맨션 실제 사진 · 영상</h1>
 <p>보정이나 합성 없이 실제 오카맨션 모습 그대로 담았습니다.</p></div></section>
 <section class="sec pt0"><div class="wrap">{tiles}</div></section>{ev_sec}
-<section class="sec" id="videos"><div class="wrap"><h2>인스타그램 영상</h2>{reel_grid(S.get("instagram_reels", []))}</div></section>
+<section class="sec" id="videos"><div class="wrap"><h2>인스타그램 영상</h2>{reel_grid(ALL_REELS())}</div></section>
 {f'<section class="sec tint"><div class="wrap"><h2>손님이 올린 오카맨션</h2><p>@stay_oka를 태그해 주신 손님 게시물이에요. 인스타그램 원본 그대로 보여드려요.</p>{reel_grid(S["guest_posts"], "p")}</div></section>' if S.get("guest_posts") else ""}
 <section class="sec"><div class="wrap narrow center"><h2>영상으로 보기</h2>
 <div class="video" data-yt="{e(S['youtube_video'])}"><img src="https://i.ytimg.com/vi/{e(S['youtube_video'])}/hqdefault.jpg" alt="오카맨션 소개 영상" loading="lazy"><button class="play" aria-label="영상 재생">▶</button></div>

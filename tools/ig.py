@@ -19,7 +19,7 @@ SPACES = json.load(open(os.path.join(ROOT, "data", "spaces.json"), encoding="utf
 OUT_IMG = os.path.join(ROOT, "assets", "ig")
 os.makedirs(OUT_IMG, exist_ok=True)
 
-BAN = re.compile(r"guest-photo|토토가|풀파티|party|night-event")
+BAN = re.compile(r"^ig/|guest-photo|토토가|풀파티|party|night-event")
 BASE_TAGS = ["#오카맨션", "#청주애견펜션", "#청주펜션", "#미원펜션", "#충북펜션", "#애견동반펜션", "#청주아이랑", "#청주가볼만한곳"]
 
 
