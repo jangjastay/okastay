@@ -1653,7 +1653,9 @@ def build_regions():
             tier, plan = "1박2일", [("1일차", f"점심 무렵 출발 → {POL['checkin']} 입실 → 저녁 바베큐·불멍"), ("2일차 오전", f"수영장·키즈시설(시즌 운영)이나 애견운동장에서 놀고 {POL['checkout']} 퇴실"), ("돌아가는 길", "근처 " + "·".join(near[:3]) + " 들르기")]
             lead = f"{nm}에서 직선거리 약 {km}km라 주말 1박2일 여행으로 오시는 거리예요."
         plan_html = "".join(f"<li><b>{e(t)}</b> — {e(x)}</li>" for t, x in plan)
-        pick = [rv[(i * 7 + k * 13) % len(rv)] for k in range(3)] if rv else []
+        keys = [w for w in nm.split("·") if w]
+        mention = [r for r in NAVER_RV if any(w in r["text"] for w in keys)]  # 그 도시를 언급한 실제 후기 먼저
+        pick = (mention + [rv[(i * 7 + k * 13) % len(rv)] for k in range(3)])[:3] if rv else mention[:3]
         rvh = "".join(naver_card(r) for r in pick)
         rel = [l for l in LANDINGS if c["slug"].split("-")[0] in l["slug"]]
         rel_html = "".join(f'<a class="chip-link" href="{BASE}/cheongju/{l["slug"]}.html">{e(l["kw"])}</a>' for l in rel)
