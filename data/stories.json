@@ -930,6 +930,10 @@
    [
     "애견펜션에서 다른 손님 강아지와 같이 놀게 해도 되나요?",
     "상대 보호자에게 먼저 물어보고, 두 아이가 편해 보일 때만 잠깐씩 어울리게 해 주세요. 오카맨션 인조잔디 애견운동장처럼 여럿이 쓰는 곳에서는 간식과 장난감을 꺼내 두지 않는 게 좋아요. 다른 개와 마주치지 않고 따로 놀고 싶다면, 단독 루프탑 애견운동장이 딸린 301호를 예약 전에 010-7369-1855로 문의해 보세요."
+   ],
+   [
+    "털이 많이 빠지는 강아지인데, 객실에서 따로 신경 쓸 게 있나요?",
+    "출발 전에 빗질을 충분히 해 두고, 침구 위에는 집에서 쓰던 담요를 깔아 주면 털이 덜 퍼져요. 퇴실 11:00 전에 돌돌이로 한 번 정리해 두면 다음 손님도 기분 좋게 쓸 수 있어요. 자세한 요령은 아래 털 빠짐 매너 글을 참고해 주세요."
    ]
   ],
   "links": [
@@ -937,7 +941,9 @@
    "/guide.html",
    "/rooms/",
    "/story/dog-marking-new-place.html",
-   "/story/dog-barking-new-place.html"
+   "/story/dog-barking-new-place.html",
+   "/story/dog-shedding-pension.html",
+   "/story/dog-petiquette-travel.html"
   ],
   "sources": [],
   "date": "2026-11-18"
@@ -1002,6 +1008,10 @@
    [
     "반려견 수영장에 사람이 같이 들어갈 수 있나요? 사람 수영장은 어떻게 이용하나요?",
     "처음 물에 들어가는 강아지라면 보호자가 곁에서 몸을 받쳐 주는 게 가장 안심돼요. 오카맨션은 반려견 전용 수영장과 사람용 대형 야외수영장이 나뉘어 있어요. 대형 야외수영장은 반려견이 들어갈 수 없고, 1인 10,000원(24개월 미만 무료)을 현장에서 결제해요."
+   ],
+   [
+    "강아지가 물을 무서워하면 수영장에 억지로 넣어야 하나요?",
+    "아니요. 물 앞에서 꼬리를 내리거나 뒷걸음질 치면 그날은 발만 적시고 끝내도 충분해요. 억지로 넣으면 다음에도 물을 피하게 될 수 있어요. 물놀이 대신 인조잔디 애견운동장이나 어질리티에서 뛰어놀게 하고, 다음 여행 때 다시 천천히 시도해 보세요."
    ]
   ],
   "links": [
@@ -1009,7 +1019,9 @@
    "/dog/french-bulldog.html",
    "/story/dog-travel-checklist.html",
    "/story/dog-after-trip-care.html",
-   "/story/senior-dog-travel.html"
+   "/story/senior-dog-travel.html",
+   "/story/dog-emergency-travel.html",
+   "/story/dog-health-check-before-trip.html"
   ],
   "sources": [],
   "date": "2026-11-18"
@@ -3425,7 +3437,8 @@
   "links": [
    "/day/warm-pool.html",
    "/story/kids-campfire-safety.html",
-   "/story/cheongju-winter-pension.html"
+   "/story/cheongju-winter-pension.html",
+   "/cheongju/cheongju-kids-pension.html"
   ],
   "sources": [],
   "date": "2026-12-01"
@@ -3994,7 +4007,8 @@
    "/day/pool.html",
    "/day/deck.html",
    "/rooms/",
-   "/reserve.html"
+   "/reserve.html",
+   "/cheongju/cheongju-kids-pension.html"
   ],
   "sources": [
    [
