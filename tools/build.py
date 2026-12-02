@@ -15,6 +15,14 @@ TODAY = datetime.date.today().isoformat()
 PAGES = []  # sitemap용
 
 
+def asset_v(rel):
+    import hashlib
+    try:
+        return hashlib.md5(open(os.path.join(ROOT, rel), "rb").read()).hexdigest()[:8]
+    except OSError:
+        return "0"
+
+
 def e(x):
     return html.escape(str(x), quote=True)
 
@@ -130,7 +138,7 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
 <link rel="icon" href="{BASE}/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="{BASE}/assets/css/style.css">
+<link rel="stylesheet" href="{BASE}/assets/css/style.css?v={asset_v('assets/css/style.css')}">
 <script type="application/ld+json">{json.dumps(lds, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -164,8 +172,8 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
 <a class="fab" href="{BASE}/reserve.html">예약 신청</a>
 <a class="call-fab" href="tel:{e(S['phone'])}" aria-label="전화 예약 {e(S['phone'])}">☎<span>전화</span></a>
 <script src="{BASE}/assets/js/config.js"></script>
-<script src="{BASE}/assets/js/main.js" defer></script>
-{"".join(f'<script src="{BASE}/assets/js/{s}" defer></script>' for s in scripts)}
+<script src="{BASE}/assets/js/main.js?v={asset_v('assets/js/main.js')}" defer></script>
+{"".join(f'<script src="{BASE}/assets/js/{s}?v={asset_v("assets/js/" + s)}" defer></script>' for s in scripts)}
 </body>
 </html>
 """
