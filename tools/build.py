@@ -764,7 +764,7 @@ def finder_cards():
     out.append(pick_card("stay", "rooms", f"객실 숙박 · {rooms_n}개 객실", "반려견과 함께 자는 2층 객실, 루프탑 애견운동장 301호, 독채",
                          "rooms/ig-room-1", "", f"입실 {POL['checkin']} · 퇴실 {POL['checkout']}", "/rooms/", "/reserve.html?type=stay", "family kids couple pet"))
     out.append(pick_card("stay", "camp", "캠핑 · 캠핑스테이", "개인 텐트 야영사이트, 방갈로+개별 캠핑사이트 캠핑스테이 1·2",
-                         "g/cheongju-campsite-03", "", "소규모로 운영해 여유로워요", "/camp/", "/camp/", "family kids couple"))
+                         "g/cheongju-campsite-03", "캠핑사이트 평일 40,000원 · 주말 60,000원", "총 5개 사이트 · 최대 6인", "/camp/", "/camp/", "family kids couple"))
     return "".join(out)
 
 
@@ -1217,6 +1217,8 @@ def build_day():
 <aside class="side">
   <h3 class="small-h">요금</h3><p class="price big">{e(p['price_text'])}</p>
   <ul class="dots">{det}</ul>
+  {('<h3 class="small-h">포함 사항</h3><ul class="dots">' + "".join(f"<li>{e(x)}</li>" for x in p["includes"]) + '</ul>') if p.get("includes") else ""}
+  {('<h3 class="small-h">이용 안내 · 안전수칙</h3><ul class="dots rules">' + "".join(f"<li>{e(x)}</li>" for x in p["rules"]) + '</ul>') if p.get("rules") else ""}
   {price_note()}
   <a class="btn lg block" href="{BASE}/reserve.html?type=day&product={p['slug']}">{e(p['name'])} 예약 신청</a>
   <div class="btn-row">{contact_btns()}</div>
@@ -1732,8 +1734,8 @@ def build_camp():
 
     cards = [
         card("g/cheongju-campsite-03", "야영장 · 개인 텐트", "일반 캠핑사이트",
-             ["개인 텐트를 가져와 이용하는 야영사이트", "야영장업 등록 사이트 3면", "요금·이용시간·전기·차량 조건은 상담 후 안내"],
-             _ask_btns("카톡 문의", short=True)),
+             ["총 5개 사이트 · 사이트 4m × 8m (32㎡)", "평일 40,000원 · 주말 60,000원", "기준 4인 · 최대 6인", "사이트별 전기 사용 가능 · 차량 1대 주차", "매너타임 23:00 ~ 익일 08:00"],
+             _ask_btns("카톡 예약 문의", short=True)),
         stay(cs["campstay1"]) if "campstay1" in cs else "",
         stay(cs["campstay2"]) if "campstay2" in cs else "",
         card("g/campfire-zone-01", "당일 · 숙박 없이", "당일 캠프닉",
@@ -1741,9 +1743,10 @@ def build_camp():
              f'<a class="btn" href="{BASE}/day/deck.html">상품 보기</a><a class="btn ghost" href="{BASE}/reserve.html?type=day&product=deck">예약 신청</a>'),
     ]
     guide = [("일반 캠핑사이트와 캠핑스테이는 다른 상품이에요", "일반 캠핑사이트는 텐트를 직접 가져와 치는 야영장이고, 캠핑스테이는 방갈로 숙소에 개별 캠핑사이트가 붙은 숙박 상품이에요. 당일 캠프닉은 숙박 없이 낮에 이용하는 공간 대여예요."),
+             ("일반 캠핑사이트 이용 안내", "사이트별 전기 사용이 가능하고, 사이트당 차량 1대 주차, 최대 6인까지 이용할 수 있어요. 매너타임은 밤 11시부터 다음 날 오전 8시까지이니 다른 이용객의 휴식을 위해 소음과 고성방가는 삼가 주세요. 강풍·우천 등 기상 상황에 따라 화재와 안전사고 예방을 위해 불멍 이용이 제한되거나 불가할 수 있어요."),
              ("예약은 이렇게", "캠핑스테이 1·2는 온라인 예약 신청으로, 일반 캠핑사이트는 카카오톡이나 전화로 날짜·인원·차량 대수를 알려주시면 가능 여부를 확인해 드려요."),
              ("반려견과 함께", POL["pet_rule"] + ". 대형견은 사전 문의 후 안내드려요."),
-             ("캠핑하면서 같이 쓰는 시설", "키즈 놀이시설·물놀이장(시즌 운영), 반려견 운동장, 바베큐, 불멍존, 로비 매점을 함께 이용할 수 있어요. 시설별 이용 조건과 요금은 각 안내 페이지를 확인해 주세요.")]
+             ("캠핑하면서 같이 쓰는 시설", "키즈 놀이터(겨울에도 이용 가능, 악천후 시 제한), 반려견 운동장, 바베큐, 불멍존, 로비 매점을 함께 이용할 수 있어요. 시설별 이용 조건과 요금은 각 안내 페이지를 확인해 주세요.")]
     gd = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in guide)
     mix = [("키즈 놀이시설", "/day/kids.html", "kids/overview"), ("반려견 운동장", "/rooms/301.html", "pet/insta-dogpool-swim"), ("바베큐", "/day/bbq.html", "day/bbq-set"),
            ("불멍존", "/day/fire.html", "g/campfire-zone-02"), ("카페·매점", "/day/cafe.html", "site/ig-lobby"), ("객실 숙박", "/rooms/", "rooms/ig-room-1")]
@@ -1773,7 +1776,7 @@ def build_camp():
 
 def build_group():
     kinds = [("가족 모임", "site/okamansion-aerial-pool", "여러 가족이 함께 오는 날", ["객실 여러 개를 나란히 예약", "바베큐·불멍으로 저녁 모임", "아이는 키즈시설, 강아지는 애견존"]),
-             ("어린이집 · 유치원", "kids/overview", "아이들 체험 나들이", ["키즈 놀이시설·물놀이장(시즌 운영)", "보호자·선생님 휴식 공간", "인원과 시간에 맞춰 공간 안내"]),
+             ("어린이집 · 유치원", "kids/overview", "아이들 체험 나들이", ["키즈 놀이터(겨울에도 운영 · 악천후 시 제한)", "보호자·선생님 휴식 공간", "인원과 시간에 맞춰 공간 안내"]),
              ("기업 · 동호회", "day/ig-bigpool", "워크숍 · 야유회", ["숙박 + 바베큐 단체 식사", "데크존·로비 공용 공간", "인원과 일정에 맞춰 견적 안내"])]
     cards = "".join(f'<article class="cp-card"><div class="cp-img">{img(ph, t + " 단체예약 - 오카맨션", sizes="(max-width:760px) 100vw, 33vw")}</div><div class="cp-body"><p class="kicker">{e(sub)}</p><h3>{e(t)}</h3><ul class="cp-li">{"".join(f"<li>{e(x)}</li>" for x in li)}</ul></div></article>' for t, ph, sub, li in kinds)
     steps = ["방문 날짜와 숙박 여부(당일·1박)", "어른·아이 인원, 반려견 동반 여부", "필요한 공간(객실 수, 바베큐, 데크, 키즈시설)", "도착·출발 예정 시간"]
@@ -1813,13 +1816,13 @@ def build_regions():
     for i, c in enumerate(live):
         nm, km = c["name"], c["km"]
         if km <= 45:
-            tier, plan = "당일치기", [("오후", "도착해서 키즈 놀이시설·수영장(시즌 운영)이나 애견운동장에서 놀기"), ("저녁", "바베큐로 저녁 먹고 불멍"), ("밤", f"돌아가거나, 하룻밤 자고 다음 날 {POL['checkout']} 퇴실 전까지 한 번 더 놀기")]
+            tier, plan = "당일치기", [("오후", "도착해서 키즈 놀이터(사계절)·수영장(시즌 운영)이나 애견운동장에서 놀기"), ("저녁", "바베큐로 저녁 먹고 불멍"), ("밤", f"돌아가거나, 하룻밤 자고 다음 날 {POL['checkout']} 퇴실 전까지 한 번 더 놀기")]
             lead = f"{nm}에서 직선거리 약 {km}km라 당일치기로도 여유 있게 다녀갈 수 있어요."
         elif km <= 90:
-            tier, plan = "1박2일", [("1일차 오후", f"{POL['checkin']} 입실 후 수영장·키즈시설(시즌 운영) 또는 애견운동장"), ("1일차 저녁", "실내·야외 바베큐, 불멍"), ("2일차 오전", f"아침 산책 후 {POL['checkout']} 퇴실, 근처 " + "·".join(near[:2]) + " 들르기")]
+            tier, plan = "1박2일", [("1일차 오후", f"{POL['checkin']} 입실 후 키즈 놀이터(사계절)·수영장(시즌 운영) 또는 애견운동장"), ("1일차 저녁", "실내·야외 바베큐, 불멍"), ("2일차 오전", f"아침 산책 후 {POL['checkout']} 퇴실, 근처 " + "·".join(near[:2]) + " 들르기")]
             lead = f"{nm}에서 직선거리 약 {km}km예요. 당일도 가능하지만 아이·강아지와 함께라면 1박2일이 편해요."
         else:
-            tier, plan = "1박2일", [("1일차", f"점심 무렵 출발 → {POL['checkin']} 입실 → 저녁 바베큐·불멍"), ("2일차 오전", f"수영장·키즈시설(시즌 운영)이나 애견운동장에서 놀고 {POL['checkout']} 퇴실"), ("돌아가는 길", "근처 " + "·".join(near[:3]) + " 들르기")]
+            tier, plan = "1박2일", [("1일차", f"점심 무렵 출발 → {POL['checkin']} 입실 → 저녁 바베큐·불멍"), ("2일차 오전", f"키즈 놀이터(사계절)·수영장(시즌 운영)이나 애견운동장에서 놀고 {POL['checkout']} 퇴실"), ("돌아가는 길", "근처 " + "·".join(near[:3]) + " 들르기")]
             lead = f"{nm}에서 직선거리 약 {km}km라 주말 1박2일 여행으로 오시는 거리예요."
         plan_html = "".join(f"<li><b>{e(t)}</b> — {e(x)}</li>" for t, x in plan)
         keys = [w for w in nm.split("·") if w]

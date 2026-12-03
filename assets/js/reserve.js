@@ -131,7 +131,14 @@
       $('bigdogs').disabled = false;
       dt.textContent = state.start ? fmt(state.start) + ' 당일 이용' : '이용 날짜를 골라주세요.';
       if (state.start) {
-        if (p.price) { rows.push([p.name, won(p.price)]); total += p.price; }
+        if (p.price) {
+          rows.push([p.name, won(p.price)]); total += p.price;
+          if (p.base_people) {
+            var ppl = adults + kids, ex = Math.max(0, ppl - p.base_people);
+            if (p.max_people && ppl > p.max_people) notes.push('최대 ' + p.max_people + '인까지 이용할 수 있어요.');
+            if (ex) { rows.push(['추가 인원 ' + ex + '명', won(ex * p.extra_fee)]); total += ex * p.extra_fee; }
+          }
+        }
         else { rows.push([p.name + ' (' + p.price_text + ')', '확인 후 안내']); unknown = true; }
         if (dogs + big) notes.push('당일 이용 반려견 동반 요금은 확인 연락 때 안내드려요.');
         if (!C.dayPriceConfirmed) notes.push('당일 요금은 현재 게시 금액 기준이에요.');
