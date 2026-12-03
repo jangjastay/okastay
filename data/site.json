@@ -885,6 +885,8 @@
    "photos": [
     "day/bbq-set",
     "day/bbq-meat",
+    "g/indoor-bbq-03",
+    "g/indoor-bbq-02",
     "day/bbq",
     "day/bbq-outdoor2",
     "day/bbq-indoor",
@@ -919,6 +921,8 @@
    "photos": [
     "day/fire",
     "day/fire-marshmallow",
+    "g/campfire-zone-05",
+    "g/campfire-zone-04",
     "day/fire4",
     "day/fire-indoor",
     "day/fire2",
@@ -11028,6 +11032,34 @@
   [
    "에어바운스",
    "g/cheongju-air-bounce-pool-155"
+  ],
+  [
+   "반려견 포토존",
+   "g/pet-photozone-07"
+  ],
+  [
+   "실내 바베큐장",
+   "g/indoor-bbq-02"
+  ],
+  [
+   "실내 바베큐장",
+   "g/indoor-bbq-03"
+  ],
+  [
+   "불멍존",
+   "g/campfire-zone-04"
+  ],
+  [
+   "불멍존",
+   "g/campfire-zone-05"
+  ],
+  [
+   "애견운동장 야경",
+   "g/cheongju-dog-playground-night-06"
+  ],
+  [
+   "애견운동장 야경",
+   "g/cheongju-dog-playground-night-07"
   ]
  ],
  "review_total": 358
