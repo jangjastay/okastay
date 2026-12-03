@@ -898,6 +898,7 @@ def build_index():
   <div class="vid-grid solo">
     <div class="video" data-yt="{e(S['youtube_video'])}"><img src="https://i.ytimg.com/vi/{e(S['youtube_video'])}/hqdefault.jpg" alt="오카맨션 애견동반 펜션 소개 영상" loading="lazy"><button class="play" aria-label="오카맨션 소개 영상 재생">▶</button></div>
   </div>
+  {own_videos(limit=None) and ('<div class="ovids-home">' + own_videos_pick(['drone-overview', 'drone-water-park', 'big-pool-day', 'retriever-swim', 'deck-night-1', 'fire-marshmallow']).replace('<div class="ovids">', '').rsplit('</div>', 1)[0] + '</div><p class="center"><a class="more light" href="' + BASE + '/gallery.html#oka-videos">영상 ' + str(len(VIDEOS)) + '개 전체 보기 ›</a></p>')}
 </div></section>
 
 <section class="trust"><div class="wrap trust-in">
@@ -1232,7 +1233,7 @@ def build_day():
 <nav class="crumb"><a href="{BASE}/">홈</a> › <a href="{BASE}/day/">당일 이용</a> › {e(p['name'])}</nav>
 <p class="eyebrow dark">당일 이용</p><h1>{e(p['name'])}</h1><p>{e(p['short'])}</p></div></section>
 <section class="sec pt0"><div class="wrap split detail">
-<div>{gallery_strip(p.get('photos', []), p['name'])}</div>
+<div>{gallery_strip(p.get('photos', []), p['name'])}{own_videos({'kids': ['kids'], 'pool': ['pool'], 'warm-pool': ['warm-pool'], 'deck': ['night'], 'fire': ['fire'], 'bbq': ['fire'], 'cafe': ['cafe']}.get(p['slug'], ['x']), 4)}</div>
 <aside class="side">
   <h3 class="small-h">요금</h3><p class="price big">{e(p['price_text'])}</p>
   <ul class="dots">{det}</ul>
@@ -1261,6 +1262,27 @@ def ALL_REELS():
         if x[0] not in seen:
             seen.add(x[0]); out.append(x)
     return out
+
+
+VIDEOS = json.load(open(os.path.join(ROOT, "data", "videos.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data", "videos.json")) else []
+
+
+def own_videos(cats=None, limit=None):
+    vs = [v for v in VIDEOS if not cats or v["cat"] in cats][:limit]
+    if not vs:
+        return ""
+    return '<div class="ovids">' + "".join(
+        f'<figure><video src="{BASE}/assets/video/{v["file"]}.mp4" poster="{BASE}/assets/video/{v["file"]}.jpg" muted playsinline loop preload="none" controls aria-label="{e(v["title"])}"></video><figcaption>{e(v["title"])}</figcaption></figure>'
+        for v in vs) + '</div>'
+
+
+def own_videos_pick(files):
+    keep = VIDEOS
+    try:
+        globals()["VIDEOS"] = [v for f in files for v in keep if v["file"] == f]
+        return own_videos()
+    finally:
+        globals()["VIDEOS"] = keep
 
 
 def reel_grid(items, kind="reel"):
@@ -1301,6 +1323,7 @@ def build_gallery():
     body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">PHOTOS</p><h1>오카맨션 실제 사진 · 영상</h1>
 <p>보정이나 합성 없이 실제 오카맨션 모습 그대로 담았습니다.</p></div></section>
 <section class="sec pt0"><div class="wrap">{tiles}</div></section>{ev_sec}
+<section class="sec" id="oka-videos"><div class="wrap"><h2>오카에서 찍은 영상</h2><p class="h-sub">직접 찍은 실제 영상이에요. 손님 얼굴은 모자이크했어요.</p>{own_videos()}</div></section>
 <section class="sec" id="videos"><div class="wrap"><h2>인스타그램 영상</h2>{reel_grid(ALL_REELS())}</div></section>
 {f'<section class="sec tint"><div class="wrap"><h2>손님이 올린 오카맨션</h2><p>@stay_oka를 태그해 주신 손님 게시물이에요. 인스타그램 원본 그대로 보여드려요.</p>{reel_grid(S["guest_posts"], "p")}</div></section>' if S.get("guest_posts") else ""}
 <section class="sec"><div class="wrap narrow center"><h2>영상으로 보기</h2>
