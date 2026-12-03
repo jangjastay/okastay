@@ -217,37 +217,67 @@
   });
 })();
 
-/* 앱 설치 (홈 화면·바탕화면에 추가) */
+/* 앱 설치 (홈 화면·바탕화면에 추가) — 가능한 곳은 한 번에 설치 */
 (function () {
   var btn = document.querySelector('.app-add'); if (!btn) return;
   var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   if (standalone) { btn.hidden = true; return; }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () { });
-  var deferred = null;
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; btn.classList.add('ready'); });
-  window.addEventListener('appinstalled', function () { btn.hidden = true; deferred = null; });
+  var deferred = null, waiters = [];
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; btn.classList.add('ready'); waiters.splice(0).forEach(function (f) { f(); }); });
+  window.addEventListener('appinstalled', function () { btn.hidden = true; deferred = null; closeSheet(); });
   var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var inapp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line|DaumApps|everytimeApp/i.test(ua), mob = /Mobi|Android|iPhone|iPad/i.test(ua);
-  function guide() {
-    var steps;
-    if (inapp) steps = ios ? ['오른쪽 아래(또는 위) <b>⋯ 메뉴</b>를 눌러요', '<b>Safari로 열기</b>를 골라요', 'Safari에서 <b>공유 버튼 <i class="ico-share"></i></b> → <b>홈 화면에 추가</b>']
-                                 : ['오른쪽 위 <b>⋮ 메뉴</b>를 눌러요', '<b>다른 브라우저로 열기</b>(Chrome·삼성 인터넷)를 골라요', '다시 <b>앱 설치</b> 버튼을 누르면 바로 설치돼요'];
-    else if (ios) steps = ['아래(또는 위) 주소창 옆 <b>공유 버튼 <i class="ico-share"></i></b>을 눌러요', '목록을 내려 <b>홈 화면에 추가</b>를 눌러요', '오른쪽 위 <b>추가</b>를 누르면 끝!'];
-    else if (mob) steps = ['오른쪽 위 <b>⋮ 메뉴</b>를 눌러요', '<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 눌러요', '<b>설치</b>를 누르면 끝!'];
-    else steps = ['주소창 오른쪽 끝 <b>설치 아이콘 ⊕</b>을 누르면 바탕화면 앱으로 설치돼요', '아이콘이 없으면 <b>Ctrl + D</b>(맥은 ⌘ + D)로 즐겨찾기에 추가하세요', '크롬·엣지 메뉴 <b>⋮ → 저장 및 공유 → 바로가기 만들기</b>도 가능해요'];
-    var w = document.createElement('div'); w.className = 'app-sheet'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
-    w.innerHTML = '<div class="as-in"><button type="button" class="as-x" aria-label="닫기">✕</button>' +
-      '<div class="as-head"><img src="/assets/app/icon-192.png" alt="" width="64" height="64"><div><b>오카맨션</b><span>okastay.kr · 앱처럼 바로 열기</span></div></div>' +
-      '<p class="as-t">' + (mob ? '홈 화면에 오카 앱 추가하기' : '바탕화면·즐겨찾기에 추가하기') + '</p>' +
-      '<ol>' + steps.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>' +
-      '<button type="button" class="as-ok">확인</button></div>';
-    document.body.appendChild(w);
-    var close = function () { w.remove(); };
-    w.addEventListener('click', function (e) { if (e.target === w || e.target.closest('.as-x,.as-ok')) close(); });
-    document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
+  var android = /Android/i.test(ua), kakao = /KAKAOTALK/i.test(ua), inapp = kakao || /NAVER|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|; wv\)/i.test(ua);
+  var iosSafari = ios && !inapp && !/CriOS|FxiOS|EdgiOS|Whale|NAVER/i.test(ua);
+  var here = location.origin + '/?install=1';
+  var sheet = null;
+  function closeSheet() { if (sheet) { sheet.remove(); sheet = null; } }
+  function install() {
+    if (!deferred) return false;
+    var d = deferred; deferred = null;
+    d.prompt(); d.userChoice.then(function (r) { if (r.outcome === 'accepted') btn.hidden = true; });
+    return true;
+  }
+  // 아이폰 Safari: 애플이 자동 설치를 막아 둠 → 공유 버튼 위치를 화살표로 콕 집어 줌
+  function iosTip() {
+    closeSheet();
+    sheet = document.createElement('div'); sheet.className = 'ios-tip';
+    sheet.innerHTML = '<img src="/assets/app/icon-96.png" alt="" width="40" height="40"><p>아래 <b><i class="ico-share"></i> 공유</b> → <b>홈 화면에 추가</b>만 누르면 끝!</p><button type="button" aria-label="닫기">✕</button><i class="tip-arrow"></i>';
+    document.body.appendChild(sheet);
+    sheet.querySelector('button').onclick = closeSheet;
+    setTimeout(closeSheet, 15000);
+  }
+  // 안드로이드 크롬에서 열렸을 때: 버튼 한 번으로 설치되는 카드
+  function oneTap() {
+    closeSheet();
+    sheet = document.createElement('div'); sheet.className = 'app-sheet';
+    sheet.innerHTML = '<div class="as-in"><button type="button" class="as-x" aria-label="닫기">✕</button><div class="as-head"><img src="/assets/app/icon-192.png" alt="" width="64" height="64"><div><b>오카맨션</b><span>홈 화면에 앱으로 설치</span></div></div><button type="button" class="as-ok">설치하기</button></div>';
+    document.body.appendChild(sheet);
+    sheet.addEventListener('click', function (e) {
+      if (e.target.closest('.as-ok')) { install(); closeSheet(); }
+      else if (e.target === sheet || e.target.closest('.as-x')) closeSheet();
+    });
+  }
+  function toast(msg) {
+    closeSheet(); sheet = document.createElement('div'); sheet.className = 'ios-tip plain'; sheet.innerHTML = '<p>' + msg + '</p><button type="button" aria-label="닫기">✕</button>';
+    document.body.appendChild(sheet); sheet.querySelector('button').onclick = closeSheet; setTimeout(closeSheet, 6000);
   }
   btn.addEventListener('click', function () {
-    if (deferred) { deferred.prompt(); deferred.userChoice.then(function (r) { if (r.outcome === 'accepted') btn.hidden = true; deferred = null; }); }
-    else guide();
+    if (install()) return;
+    // 카톡·네이버·인스타 안에서는 설치가 막혀 있어 → 바로 크롬/Safari로 넘겨서 거기서 설치
+    if (kakao) { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(here); return; }
+    if (inapp && android) { location.href = 'intent://' + here.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(here) + ';end'; return; }
+    if (ios) { if (iosSafari) iosTip(); else toast('아이폰은 <b>Safari</b>에서 열어야 홈 화면에 추가돼요. 주소창의 <b>⋯</b> → <b>Safari로 열기</b>'); return; }
+    // 크롬·엣지·삼성 인터넷: 설치 준비가 몇 초 늦게 될 수 있어 잠깐 기다렸다 바로 설치
+    btn.classList.add('wait');
+    var done = false, t = setTimeout(function () { if (done) return; done = true; btn.classList.remove('wait');
+      toast(android ? '크롬 메뉴 <b>⋮</b> → <b>앱 설치</b>를 눌러 주세요.' : '주소창 오른쪽 <b>설치 아이콘 ⊕</b>을 누르거나 <b>Ctrl+D</b>로 즐겨찾기에 추가하세요.'); }, 2500);
+    waiters.push(function () { if (done) return; done = true; clearTimeout(t); btn.classList.remove('wait'); install(); });
   });
+  // 카톡 등에서 넘어온 경우(?install=1): 바로 설치 화면
+  if (/[?&]install=1/.test(location.search)) {
+    history.replaceState(null, '', location.pathname);
+    if (iosSafari) setTimeout(iosTip, 600);
+    else if (deferred) oneTap(); else waiters.push(oneTap);
+  }
 })();
