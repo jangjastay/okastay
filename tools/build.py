@@ -194,6 +194,13 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#24382c">
 <link rel="icon" href="{BASE}/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{BASE}/assets/app/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{BASE}/assets/app/apple-touch-icon.png">
+<link rel="manifest" href="{BASE}/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="오카맨션">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="{BASE}/assets/css/style.css?v={asset_v('assets/css/style.css')}">
@@ -204,6 +211,7 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="{BASE}/" aria-label="{e(S['name'])} 홈"><b>OKA</b><span>오카맨션</span></a>
+    <button class="app-add" type="button" aria-label="오카맨션을 홈 화면·바탕화면에 앱으로 추가" title="홈 화면·바탕화면에 추가"><img src="{BASE}/assets/app/icon-96.png" alt="" width="22" height="22"><span>앱 설치</span></button>
     <nav class="nav" aria-label="주요 메뉴">{nav}</nav>
     <div class="top-r"><a class="top-tel" href="tel:{e(S['phone'])}" aria-label="전화 예약 {e(S['phone'])}">{e(S['phone'])}</a><a class="top-book" href="{BASE}/reserve.html">예약 신청</a></div>
     <a class="m-ask-top" href="{e(S['kakao_channel'])}" target="_blank" rel="noopener" aria-label="카카오톡 상담">카톡 상담</a>
@@ -1661,6 +1669,33 @@ def build_fun():
            "청주 애견펜션 오카맨션에 다녀간 강아지들의 사진 명예의 전당. 우리 강아지 사진을 올려 주세요.", body, scripts=("fun.js",))
 
 
+def build_app():
+    man = {"name": "오카맨션 OKA", "short_name": "오카맨션", "description": "청주 미원 애견동반·키즈 펜션 오카맨션 — 체험·숙박·캠핑 예약",
+           "lang": "ko", "start_url": "/?utm_source=app&utm_medium=homescreen", "scope": "/", "display": "standalone",
+           "background_color": "#F7F5EF", "theme_color": "#24382C", "id": "/",
+           "icons": [{"src": "/assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+                     {"src": "/assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+                     {"src": "/assets/app/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+                     {"src": "/assets/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+           "shortcuts": [{"name": "체험 예약", "url": "/reserve.html?type=day&utm_source=app", "icons": [{"src": "/assets/app/icon-96.png", "sizes": "96x96"}]},
+                         {"name": "캠핑·숙박", "url": "/stay/?utm_source=app", "icons": [{"src": "/assets/app/icon-96.png", "sizes": "96x96"}]},
+                         {"name": "이용안내", "url": "/guide.html?utm_source=app", "icons": [{"src": "/assets/app/icon-96.png", "sizes": "96x96"}]}]}
+    open(os.path.join(ROOT, "manifest.webmanifest"), "w", encoding="utf-8").write(json.dumps(man, ensure_ascii=False, indent=1))
+    open(os.path.join(ROOT, "sw.js"), "w", encoding="utf-8").write("""// 오카맨션 앱 — 항상 최신 내용을 먼저, 끊기면 저장본
+var C = 'oka-v1';
+self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(C).then(function (c) { return c.addAll(['/', '/assets/app/icon-192.png']); })); });
+self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== C; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });
+self.addEventListener('fetch', function (e) {
+  var r = e.request, u = new URL(r.url);
+  if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.indexOf('/admin') === 0) return;
+  if (r.mode === 'navigate') {
+    e.respondWith(fetch(r).then(function (res) { var cp = res.clone(); caches.open(C).then(function (c) { c.put(r, cp); }); return res; })
+      .catch(function () { return caches.match(r).then(function (m) { return m || caches.match('/'); }); }));
+  }
+});
+""")
+
+
 def build_misc():
     body = f"""<section class="page-head"><div class="wrap narrow center"><h1>페이지를 찾을 수 없어요</h1>
 <p>주소가 바뀌었거나 없는 페이지입니다.</p><div class="btn-row center"><a class="btn" href="{BASE}/">처음으로</a><a class="btn ghost" href="{BASE}/reserve.html">예약 신청</a></div></div></section>"""
@@ -1865,6 +1900,6 @@ def build_regions():
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "assets/js"), exist_ok=True)
-    build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_news(); build_camp(); build_group(); build_regions(); build_season(); build_stay(); build_misc()
+    build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_news(); build_camp(); build_group(); build_regions(); build_season(); build_stay(); build_app(); build_misc()
     import runpy; runpy.run_path(os.path.join(ROOT, 'tools', 'ig.py'))
     print(f"{len(PAGES)} pages built")

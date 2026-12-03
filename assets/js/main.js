@@ -171,7 +171,7 @@
     var ref = document.referrer || '', host = '', q = '';
     try { var u = new URL(ref); host = u.hostname; q = u.searchParams.get('query') || u.searchParams.get('q') || u.searchParams.get('oquery') || ''; } catch (e) { }
     var sp = new URLSearchParams(location.search), utm = sp.get('utm_source') || '';
-    var UTM = { instagram: '인스타그램', ig: '인스타그램', kakao: '카카오', naver: '네이버', blog: '네이버 블로그', place: '네이버 플레이스', danggeun: '당근', google: '구글' };
+    var UTM = { instagram: '인스타그램', ig: '인스타그램', kakao: '카카오', naver: '네이버', blog: '네이버 블로그', place: '네이버 플레이스', danggeun: '당근', google: '구글', app: '앱(홈 화면)' };
     var src = utm ? (UTM[utm.toLowerCase()] || utm) :
       /blog\.naver/.test(host) ? '네이버 블로그' : /map\.naver|place\.naver|m\.place/.test(host) ? '네이버 지도' : /naver/.test(host) ? '네이버 검색' : /google/.test(host) ? '구글' : /daum|kakao/.test(host) ? (/pf\.kakao|kakao\.com/.test(host) ? '카카오' : '다음') :
       /bing/.test(host) ? '빙' : /instagram/.test(host) ? '인스타그램' : /facebook|fb\./.test(host) ? '페이스북' : /youtube/.test(host) ? '유튜브' :
@@ -214,5 +214,40 @@
       [].forEach.call(sec.querySelectorAll('.ss-p'), function (p) { p.hidden = p.dataset.s !== k; });
     };
     sec.addEventListener('click', function (ev) { var b = ev.target.closest('.ss-tabs button'); if (b) show(b.dataset.s); });
+  });
+})();
+
+/* 앱 설치 (홈 화면·바탕화면에 추가) */
+(function () {
+  var btn = document.querySelector('.app-add'); if (!btn) return;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (standalone) { btn.hidden = true; return; }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () { });
+  var deferred = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; btn.classList.add('ready'); });
+  window.addEventListener('appinstalled', function () { btn.hidden = true; deferred = null; });
+  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var inapp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line|DaumApps|everytimeApp/i.test(ua), mob = /Mobi|Android|iPhone|iPad/i.test(ua);
+  function guide() {
+    var steps;
+    if (inapp) steps = ios ? ['오른쪽 아래(또는 위) <b>⋯ 메뉴</b>를 눌러요', '<b>Safari로 열기</b>를 골라요', 'Safari에서 <b>공유 버튼 <i class="ico-share"></i></b> → <b>홈 화면에 추가</b>']
+                                 : ['오른쪽 위 <b>⋮ 메뉴</b>를 눌러요', '<b>다른 브라우저로 열기</b>(Chrome·삼성 인터넷)를 골라요', '다시 <b>앱 설치</b> 버튼을 누르면 바로 설치돼요'];
+    else if (ios) steps = ['아래(또는 위) 주소창 옆 <b>공유 버튼 <i class="ico-share"></i></b>을 눌러요', '목록을 내려 <b>홈 화면에 추가</b>를 눌러요', '오른쪽 위 <b>추가</b>를 누르면 끝!'];
+    else if (mob) steps = ['오른쪽 위 <b>⋮ 메뉴</b>를 눌러요', '<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 눌러요', '<b>설치</b>를 누르면 끝!'];
+    else steps = ['주소창 오른쪽 끝 <b>설치 아이콘 ⊕</b>을 누르면 바탕화면 앱으로 설치돼요', '아이콘이 없으면 <b>Ctrl + D</b>(맥은 ⌘ + D)로 즐겨찾기에 추가하세요', '크롬·엣지 메뉴 <b>⋮ → 저장 및 공유 → 바로가기 만들기</b>도 가능해요'];
+    var w = document.createElement('div'); w.className = 'app-sheet'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+    w.innerHTML = '<div class="as-in"><button type="button" class="as-x" aria-label="닫기">✕</button>' +
+      '<div class="as-head"><img src="/assets/app/icon-192.png" alt="" width="64" height="64"><div><b>오카맨션</b><span>okastay.kr · 앱처럼 바로 열기</span></div></div>' +
+      '<p class="as-t">' + (mob ? '홈 화면에 오카 앱 추가하기' : '바탕화면·즐겨찾기에 추가하기') + '</p>' +
+      '<ol>' + steps.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>' +
+      '<button type="button" class="as-ok">확인</button></div>';
+    document.body.appendChild(w);
+    var close = function () { w.remove(); };
+    w.addEventListener('click', function (e) { if (e.target === w || e.target.closest('.as-x,.as-ok')) close(); });
+    document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
+  }
+  btn.addEventListener('click', function () {
+    if (deferred) { deferred.prompt(); deferred.userChoice.then(function (r) { if (r.outcome === 'accepted') btn.hidden = true; deferred = null; }); }
+    else guide();
   });
 })();

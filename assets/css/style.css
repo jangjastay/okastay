@@ -810,3 +810,27 @@ body{font-size:16.5px}
 @media(max-width:360px){.mm-q{grid-template-columns:1fr 1fr 1fr}.mm-groups{column-gap:12px}}
 @media(min-width:761px){.top-in{position:relative}.nav-dd.all{position:static}
   .nav-dd.all .dd-menu.wide{left:50%!important;right:auto!important;transform:translateX(-50%);top:calc(100% - 2px)!important}}
+/* ===== 앱 설치 버튼 ===== */
+.app-add{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px 0 5px;margin-left:-10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--forest);font-family:inherit;font-weight:700;font-size:.8rem;line-height:1;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;flex:0 0 auto;box-shadow:0 1px 2px rgba(20,30,24,.06);transition:border-color .15s,box-shadow .15s}
+.app-add img{width:22px;height:22px;border-radius:6px;display:block}
+.app-add:hover{border-color:var(--forest);box-shadow:0 2px 8px rgba(36,56,44,.14)}
+.app-add[hidden]{display:none}
+@media(min-width:761px) and (max-width:1120px){.app-add span{display:none}.app-add{padding:0 5px;margin-left:-4px}}
+@media(max-width:760px){.app-add{height:34px;margin-left:0;padding:0 10px 0 5px;font-size:.78rem}.logo span{display:none!important}}
+@media(min-width:380px) and (max-width:760px){.logo span{display:inline!important;font-size:.74rem;margin-left:4px}.logo b{font-size:1.25rem}}
+@media(max-width:340px){.app-add span{display:none}.app-add{padding:0 5px}}
+.app-sheet{position:fixed;inset:0;z-index:300;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,26,22,.45);animation:asf .18s ease}
+.as-in{position:relative;width:min(440px,100%);background:#fff;border-radius:22px 22px 0 0;padding:22px 22px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:asu .22s ease}
+@media(min-width:761px){.app-sheet{align-items:center}.as-in{border-radius:22px}}
+.as-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:var(--bg);color:var(--sub);font-size:1rem;cursor:pointer}
+.as-head{display:flex;align-items:center;gap:14px}.as-head img{border-radius:15px;box-shadow:0 4px 14px rgba(36,56,44,.25)}
+.as-head b{display:block;font-size:1.15rem;color:var(--ink)}.as-head span{font-size:.82rem;color:var(--sub)}
+.as-t{margin:18px 0 10px;font-weight:800;color:var(--forest)}
+.app-sheet ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.app-sheet li{counter-increment:s;position:relative;padding:10px 0 10px 38px;border-top:1px solid var(--line);font-size:.93rem;line-height:1.5;color:var(--ink)}
+.app-sheet li:first-child{border-top:0}
+.app-sheet li::before{content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;background:var(--forest);color:#fff;font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.ico-share{display:inline-block;width:14px;height:16px;vertical-align:-2px;border:2px solid currentColor;border-top:0;border-radius:2px;position:relative;margin:0 2px}
+.ico-share::before{content:"↑";position:absolute;left:50%;top:-9px;transform:translateX(-50%);font-style:normal;font-weight:800;font-size:13px;line-height:1}
+.as-ok{width:100%;height:48px;margin-top:14px;border:0;border-radius:14px;background:var(--forest);color:#fff;font-family:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+@keyframes asf{from{opacity:0}}@keyframes asu{from{transform:translateY(24px);opacity:0}}
