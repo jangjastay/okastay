@@ -848,3 +848,4 @@ body{font-size:16.5px}
 .ios-tip button{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:var(--bg);color:var(--sub);cursor:pointer}
 .ios-tip .tip-arrow{position:absolute;left:50%;bottom:-8px;width:16px;height:16px;background:#fff;transform:translateX(-50%) rotate(45deg)}
 .ios-tip.plain{padding-left:16px}
+.ss-xmas{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.ss-xmas .chip-link{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--forest);font-weight:700;font-size:.88rem;text-decoration:none}

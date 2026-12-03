@@ -798,6 +798,9 @@ def trip_finder():
 </div></section>"""
 
 
+XMAS_LINKS = [("🎄 강아지랑 크리스마스", "/cheongju/cheongju-christmas-dog-pension.html"), ("아이랑 크리스마스", "/cheongju/cheongju-christmas-kids-pension.html"), ("연말 가족여행", "/cheongju/cheongju-year-end-family-trip.html")]
+
+
 def season_block(full=False):
     cs = cur_season()
     pm = {p["slug"]: p for p in D["day_products"]}
@@ -809,6 +812,7 @@ def season_block(full=False):
                    f'<div class="ss-hero">{img(x["photo"], x["name"] + " 오카맨션 — " + x["title"], sizes="(max-width:760px) 100vw, 50vw")}</div>'
                    f'<div class="ss-txt"><p class="ss-k">{e(x["name"])}의 오카</p><h3>{e(x["title"])}</h3><p>{e(x["sub"])}</p>'
                    f'<div class="ss-picks">{picks}</div>'
+                   + ("".join(f'<a class="chip-link" href="{BASE}{h}">{e(t)} ›</a>' for t, h in XMAS_LINKS) and f'<div class="ss-xmas">' + "".join(f'<a class="chip-link" href="{BASE}{h}">{e(t)} ›</a>' for t, h in XMAS_LINKS) + '</div>' if x["key"] == "winter" and datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).month == 12 else "") +
                    f'<p class="note">계절 추천이에요. 실제 운영 여부와 요금은 방문 날짜 기준으로 예약 때 안내드려요. 확정된 행사는 <a href="{BASE}/news/">소식</a>에 올려요.</p></div></div>')
     return f"""<section class="sec seasons" id="season"><div class="wrap">
   <div class="h-head"><p class="eyebrow dark">FOUR SEASONS</p><h2>사계절 오카</h2><p class="h-sub">계절마다 새로운 숲속 여행. 다른 계절도 미리 볼 수 있어요.</p></div>
