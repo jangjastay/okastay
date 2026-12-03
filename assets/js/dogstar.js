@@ -27,7 +27,7 @@
   function getModels() {
     if (models) return models;
     models = load('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js')
-      .then(function () { return Promise.all([load('https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js'), load('https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@0.1.0/dist/blazeface.min.js')]); })
+      .then(function () { return Promise.all([load('https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js'), load('https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@0.0.7/dist/blazeface.min.js')]); })
       .then(function () { return Promise.all([window.mobilenet.load({ version: 2, alpha: 1.0 }), window.blazeface.load()]); })
       .then(function (m) { return { net: m[0], face: m[1] }; });
     models.catch(function () { models = null; });
