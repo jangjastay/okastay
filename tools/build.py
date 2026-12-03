@@ -732,6 +732,13 @@ def core4(title=True):
 SEASONS = json.load(open(os.path.join(ROOT, "data", "seasons.json"), encoding="utf-8"))
 
 
+# 12월(연말)에는 겨울 대표 사진을 크리스마스 사진으로 — 1월 첫 빌드부터 자동으로 원래 사진
+if datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).month == 12:
+    for _x in SEASONS["seasons"]:
+        if _x.get("photo_dec"):
+            _x["photo"] = _x["photo_dec"]
+
+
 def cur_season():
     ov = SEASONS.get("override")
     if ov:
@@ -1519,6 +1526,26 @@ def news_card(n, full=True):
             f'{f"<em>{e(b)}</em>" if b else ""}</div><h3>{title}</h3>{per}{txt}{more}</div></article>')
 
 
+def build_news_posts():
+    for n in NEWS["notices"]:
+        if not n.get("slug"):
+            continue
+        ph = n.get("photos", [])
+        paras = "".join(f"<p>{e(t)}</p>" for t in n.get("body", n["text"].split("\n")))
+        grid = "".join(f'<figure>{img(k, c, sizes="(max-width:760px) 100vw, 50vw")}<figcaption>{e(c)}</figcaption></figure>' for k, c in ph)
+        links = "".join(f'<a class="btn ghost" href="{BASE}{h}">{e(t)}</a>' for t, h in n.get("links", []))
+        body = f"""<section class="page-head"><div class="wrap narrow"><nav class="crumb"><a href="{BASE}/">홈</a> › <a href="{BASE}/news/">소식</a></nav>
+<p class="eyebrow dark">{e(n["kind"])} · {n["date"].replace("-", ".")}</p><h1>{e(n["title"])}</h1></div></section>
+<section class="sec pt0"><div class="wrap narrow post">{paras}<div class="post-grid">{grid}</div>
+<div class="btn-row">{links}</div><div class="btn-row">{contact_btns()}</div>
+<p><a class="more" href="{BASE}/news/">‹ 소식 목록으로</a></p></div></section>"""
+        ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": n["title"], "datePublished": n["date"],
+               "image": [f"{S['url']}/assets/img/{k}.jpg" for k, _ in ph], "author": {"@type": "Organization", "name": S["name"]}},
+              breadcrumb([("홈", "/"), ("소식", "/news/"), (n["title"], f"/news/{n['slug']}.html")])]
+        layout(f"/news/{n['slug']}.html", f"{n['title']} | {S['name']} 소식", n["text"].replace("\n", " ")[:150], body,
+               og_img=ph[0][0] if ph else n.get("img"), jsonld=ld)
+
+
 def build_news():
     ns = news_items()
     blogs = [b for b in NEWS["blog"] if not NEWS_BAN.search(b["title"])]
@@ -1900,6 +1927,6 @@ def build_regions():
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "assets/js"), exist_ok=True)
-    build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_news(); build_camp(); build_group(); build_regions(); build_season(); build_stay(); build_app(); build_misc()
+    build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_news(); build_news_posts(); build_camp(); build_group(); build_regions(); build_season(); build_stay(); build_app(); build_misc()
     import runpy; runpy.run_path(os.path.join(ROOT, 'tools', 'ig.py'))
     print(f"{len(PAGES)} pages built")
