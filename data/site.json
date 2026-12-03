@@ -682,7 +682,7 @@
    ]
   }
  ],
- "day_price_confirmed": false,
+ "day_price_confirmed": true,
  "day_products": [
   {
    "slug": "warm-pool",
