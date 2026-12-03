@@ -786,7 +786,11 @@
     "g/cheongju-kids-playground-70",
     "g/cheongju-kids-playground-71",
     "g/cheongju-air-bounce-pool-154",
-    "g/cheongju-air-bounce-pool-155"
+    "g/cheongju-air-bounce-pool-155",
+    "g/cheongju-kids-water-park-1052",
+    "g/cheongju-air-bounce-pool-156",
+    "g/cheongju-kids-water-park-1053",
+    "g/cheongju-kids-playground-72"
    ]
   },
   {
@@ -860,7 +864,8 @@
     "g/deck-zone-03",
     "g/parasol-zone-03",
     "g/deck-zone-04",
-    "g/deck-zone-57"
+    "g/deck-zone-57",
+    "g/deck-zone-58"
    ]
   },
   {
@@ -899,7 +904,8 @@
     "g/cheongju-bbq-02",
     "g/cheongju-outdoor-bbq-02",
     "g/cheongju-bbq-03",
-    "g/cheongju-outdoor-bbq-03"
+    "g/cheongju-outdoor-bbq-03",
+    "g/cheongju-bbq-17"
    ]
   },
   {
@@ -966,7 +972,8 @@
     "g/lobby-lounge-02",
     "g/cafe-store-03",
     "g/lobby-lounge-03",
-    "g/cafe-store-04"
+    "g/cafe-store-04",
+    "g/cafe-store-62"
    ]
   }
  ],
@@ -11060,6 +11067,66 @@
   [
    "애견운동장 야경",
    "g/cheongju-dog-playground-night-07"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-1052"
+  ],
+  [
+   "에어바운스",
+   "g/cheongju-air-bounce-pool-156"
+  ],
+  [
+   "키즈 물놀이장",
+   "g/cheongju-kids-water-park-1053"
+  ],
+  [
+   "반려견 수영장",
+   "g/cheongju-dog-pool-01"
+  ],
+  [
+   "바베큐",
+   "g/cheongju-bbq-17"
+  ],
+  [
+   "데크존",
+   "g/deck-zone-58"
+  ],
+  [
+   "카페·편의점",
+   "g/cafe-store-62"
+  ],
+  [
+   "애견운동장 야경",
+   "g/cheongju-dog-playground-night-08"
+  ],
+  [
+   "캠핑장",
+   "g/cheongju-campsite-10"
+  ],
+  [
+   "반려견과 함께",
+   "g/cheongju-dog-friendly-pension-23"
+  ],
+  [
+   "반려견과 함께",
+   "g/cheongju-dog-friendly-pension-24"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-34"
+  ],
+  [
+   "키즈 놀이터",
+   "g/cheongju-kids-playground-72"
+  ],
+  [
+   "반려견과 함께",
+   "g/cheongju-dog-friendly-pension-25"
+  ],
+  [
+   "반려견과 함께",
+   "g/cheongju-dog-friendly-pension-26"
   ]
  ],
  "review_total": 358
