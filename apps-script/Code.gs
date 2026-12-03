@@ -102,6 +102,7 @@ function doGet(e) {
   if (a === 'ical') return icalOut_(e.parameter.room);
   if (a === 'dogs') return json_({ dogs: dogsPublic_() });
   if (a === 'igmedia') return json_(igMedia_());
+  if (a === 'dogcards') return json_(cardsPublic_(+e.parameter.p || 0));
   return json_(blocked_());
 }
 
@@ -112,6 +113,7 @@ function doPost(e) {
     var d = JSON.parse(e.postData.contents);
     if (d.admin) return json_(admin_(d));
     if (d.dog_submit) return json_(dogSubmit_(d));
+    if (d.dog_card) return json_(cardSubmit_(d));
     if (!d.name || !d.phone || !d.checkin) return json_({ ok: false, message: '필수 항목이 비었어요.' });
     var sh = book_().getSheetByName(SHEET_REQ);
     // 같은 사람이 10분 안에 같은 날짜로 다시 보낸 것은 한 번만 저장
@@ -634,4 +636,42 @@ function tplCheckDeposit() {
   Logger.log('HTTP ' + r.code + ' | 상태=' + t.status + ' | 이름=' + t.name + ' | 코멘트=' + JSON.stringify(t.comments || t.errorMessage || ''));
   if (t.status === 'APPROVED') { setSetting_('템플릿ID_입금대기', id); Logger.log('설정 템플릿ID_입금대기 교체 완료'); }
   Logger.log('입금계좌 설정: ' + (String(S['입금계좌'] || '').trim() ? '채워짐' : '비어있음'));
+}
+
+
+// ===== 댕댕 스타 카드 (댕댕이 놀이터) — 카드 이미지를 드라이브에 저장하고 도감(게시판)에 자동 등록 =====
+// 숨기려면 '댕댕카드' 시트 B열(공개)을 N 으로 바꾸면 돼요.
+var SHEET_CARDS = '댕댕카드';
+function cardSheet_() {
+  var b = book_(), sh = b.getSheetByName(SHEET_CARDS);
+  if (!sh) { sh = b.insertSheet(SHEET_CARDS); sh.appendRow(['등록시각', '공개(Y/N)', '방문자', '이름', '견종', '등급', '별점', '파일ID']); sh.setFrozenRows(1); }
+  return sh;
+}
+function cardSubmit_(d) {
+  var cache = CacheService.getScriptCache(), vid = String(d.vid || 'x').slice(0, 40);
+  var nv = Number(cache.get('card_v_' + vid) || 0), ng = Number(cache.get('card_g') || 0);
+  if (nv >= 6) return { ok: false, message: '오늘은 카드를 충분히 만들었어요. 내일 또 만들어 주세요!' };
+  if (ng >= 300) return { ok: false, message: '지금 카드가 많이 올라오고 있어요. 잠시 후 다시 해 주세요.' };
+  var m = String(d.image || '').match(/^data:image\/jpeg;base64,(.+)$/);
+  if (!m || m[1].length > 1500000) return { ok: false, message: '카드 이미지를 확인해 주세요.' };
+  var name = String(d.name || '').replace(/[<>]/g, '').trim().slice(0, 12) || '이름 비밀';
+  var blob = Utilities.newBlob(Utilities.base64Decode(m[1]), 'image/jpeg', 'card-' + Date.now() + '.jpg');
+  var file = dogFolder_().createFile(blob);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  cardSheet_().appendRow([new Date(), 'Y', vid, name, String(d.breed || '').slice(0, 20), String(d.tier || '').slice(0, 10), Number(d.stars) || 0, file.getId()]);
+  cache.put('card_v_' + vid, String(nv + 1), 21600); cache.put('card_g', String(ng + 1), 3600);
+  cache.remove('cards_0');
+  return { ok: true, img: 'https://lh3.googleusercontent.com/d/' + file.getId() + '=w540' };
+}
+function cardsPublic_(p) {
+  var cache = CacheService.getScriptCache(), key = 'cards_' + p, hit = cache.get(key);
+  if (hit) return JSON.parse(hit);
+  var sh = book_().getSheetByName(SHEET_CARDS);
+  var rows = sh ? sh.getDataRange().getValues().slice(1).filter(function (r) { return String(r[1]).toUpperCase() !== 'N' && r[7]; }).reverse() : [];
+  var per = 24, out = { total: rows.length, page: p, cards: rows.slice(p * per, p * per + per).map(function (r) {
+    return { name: r[3], breed: r[4], tier: r[5], stars: r[6], img: 'https://lh3.googleusercontent.com/d/' + r[7] + '=w540',
+      when: r[0] instanceof Date ? Utilities.formatDate(r[0], 'Asia/Seoul', 'M월 d일') : '' };
+  }) };
+  try { cache.put(key, JSON.stringify(out), 60); } catch (x) { }
+  return out;
 }

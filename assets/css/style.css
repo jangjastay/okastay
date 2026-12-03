@@ -849,3 +849,22 @@ body{font-size:16.5px}
 .ios-tip .tip-arrow{position:absolute;left:50%;bottom:-8px;width:16px;height:16px;background:#fff;transform:translateX(-50%) rotate(45deg)}
 .ios-tip.plain{padding-left:16px}
 .ss-xmas{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.ss-xmas .chip-link{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--forest);font-weight:700;font-size:.88rem;text-decoration:none}
+/* ===== 댕댕 스타 카드 ===== */
+.ds-pick{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:34px 18px;border:2px dashed #d8c28a;border-radius:22px;background:linear-gradient(160deg,#fff8e4,#ffeec7);cursor:pointer;text-align:center}
+.ds-pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ds-cam{font-size:2.6rem;line-height:1}.ds-pick b{font-size:1.15rem;color:var(--ink)}.ds-pick small{color:var(--sub)}
+.ds-msg{min-height:1.4em;margin:12px 2px;font-weight:700;color:var(--forest)}.ds-msg.bad{color:#b4472f}
+.ds-form{display:grid;gap:12px;margin-top:6px}
+.ds-stage img{width:100%;max-height:420px;object-fit:contain;border-radius:16px;background:#f2efe6}
+.ds-ai{margin:0;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.ds-form select,.ds-form input[type=text],.ds-form #ds-name{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:#fff}
+.ds-chk{display:flex;gap:8px;align-items:center;font-size:.92rem}.ds-chk small{color:var(--sub)}
+.ds-out{margin-top:22px;text-align:center}
+.ds-card{width:min(100%,420px);height:auto;aspect-ratio:5/7;border-radius:20px;box-shadow:0 18px 40px rgba(30,30,20,.28);animation:dsIn .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes dsIn{from{transform:rotateY(80deg) scale(.85);opacity:0}}
+.ds-posted{font-weight:800;color:var(--forest);min-height:1.3em}
+.ds-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 10px}
+.ds-detail{font-size:.92rem;line-height:1.6;color:var(--ink)}
+.ds-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.ds-c{margin:0}.ds-c img{width:100%;aspect-ratio:5/7;object-fit:cover;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.14);background:#eee}
+.ds-c figcaption{display:flex;flex-direction:column;margin-top:6px;font-size:.84rem}.ds-c figcaption span{color:var(--sub);font-size:.78rem}

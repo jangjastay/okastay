@@ -262,7 +262,7 @@ MENU_CORE = [("즐길 거리", "수영장 · 바베큐 · 불멍", "/day/"), ("�
 MENU_GROUPS = [("이용 안내", [("이용안내 · 규정", "/guide.html"), ("예약 신청", "/reserve.html"), ("자주 묻는 질문", "/guide.html#faq"), ("지역별 오시는 길", "/from/")]),
                ("둘러보기", [("공간 둘러보기", "/space/"), ("사진 · 영상", "/gallery.html"), ("실제 후기", "/reviews.html"), ("소식", "/news/")]),
                ("여행 정보", [("여행 가이드", "/story/"), ("청주 펜션 찾기", "/cheongju/"), ("견종별 여행", "/dog/"), ("객실 전체", "/rooms/")]),
-               ("댕댕이 놀이터", [("강아지 나이 계산", "/fun/dog-age.html"), ("여행 타입 테스트", "/fun/dog-type/"), ("오늘의 댕댕 지수", "/fun/today.html"), ("입실 가능 확인", "/fun/breed-check.html"), ("전체 보기", "/fun/")])]
+               ("댕댕이 놀이터", [("댕댕 스타 카드", "/fun/dog-star.html"), ("강아지 나이 계산", "/fun/dog-age.html"), ("여행 타입 테스트", "/fun/dog-type/"), ("오늘의 댕댕 지수", "/fun/today.html"), ("입실 가능 확인", "/fun/breed-check.html"), ("전체 보기", "/fun/")])]
 _IC = {"home": '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
        "cal": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
        "tent": '<path d="M3 20h18M12 4 4 20M12 4l8 16M12 13l-3 7M12 13l3 7"/>',
@@ -1574,6 +1574,7 @@ def build_news():
 
 
 FUN_PAGES = [
+    ("dog-star.html", "🌟", "댕댕 스타 카드", "사진 한 장으로 견종 판별 + 전생 연예인 카드"),
     ("dog-age.html", "🎂", "강아지 나이 계산기", "우리 강아지, 사람 나이로 몇 살일까?"),
     ("dog-type/", "🧪", "우리 개 여행 타입 테스트", "8문항으로 알아보는 여행 성향 · 결과 공유"),
     ("today.html", "🌤️", "오늘의 댕댕 지수", "청주 미원 날씨로 보는 산책·물놀이·불멍 지수"),
@@ -1590,6 +1591,39 @@ def fun_nav(cur=""):
 
 def fun_data_tag(obj):
     return '<script type="application/json" id="fun-data">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def build_dogstar():
+    breeds = [{k: b[k] for k in ("slug", "name", "size", "kg", "life", "origin", "energy", "swim", "traits")} for b in BREEDS] if "BREEDS" in globals() else []
+    body = f"""<section class="page-head"><div class="wrap narrow"><p class="eyebrow dark">DOG STAR CARD</p><h1>댕댕 스타 카드 — 우리 강아지, 사람이었다면 어떤 스타?</h1>
+<p>강아지 사진 한 장이면 AI가 견종을 알아보고, 전생 연예인 스타일 · 전생 직업 · 사람 나이 · 장래희망 · 별점이 담긴 카드를 만들어 줘요. 만든 카드는 아래 <b>댕댕 카드 도감</b>에 자동으로 올라가요.</p>{fun_nav("dog-star.html")}</div></section>
+<section class="sec pt0"><div class="wrap narrow" id="dogstar">
+  <label class="ds-pick"><input type="file" id="ds-file" accept="image/*"><span class="ds-cam">📷</span><b>강아지 사진 찍기 · 고르기</b><small>얼굴과 몸이 크게 나온 사진일수록 정확해요</small></label>
+  <p id="ds-msg" class="ds-msg" aria-live="polite"></p>
+  <div id="ds-form" class="ds-form" hidden>
+    <div id="ds-stage" class="ds-stage"></div>
+    <p id="ds-ai" class="ds-ai"></p>
+    <label class="field">견종<select id="ds-breed"></select></label>
+    <label class="field">이름<input id="ds-name" maxlength="10" placeholder="예: 콩이"></label>
+    <label class="ds-chk"><input type="checkbox" id="ds-post" checked> 만든 카드를 댕댕 카드 도감에 올리기 <small>(사람 얼굴은 자동 모자이크)</small></label>
+    <button type="button" class="btn lg block" id="ds-make">✨ 스타 카드 만들기</button>
+  </div>
+  <div id="ds-out" class="ds-out" hidden>
+    <canvas id="ds-card" class="ds-card" width="720" height="1008" aria-label="댕댕 스타 카드"></canvas>
+    <p id="ds-posted" class="ds-posted"></p>
+    <div class="ds-btns"><button type="button" class="btn" id="ds-share">공유하기</button><button type="button" class="btn ghost" id="ds-save">이미지 저장</button><button type="button" class="btn ghost" id="ds-again">다른 사진으로</button></div>
+    <p class="ds-detail" id="ds-detail"></p>
+    <p class="note">견종은 AI가 사진으로 추정한 결과라 틀릴 수 있어요. 견종 정보(원산지·몸무게·수명)는 실제 견종 자료이고, 연예인 스타일·전생 직업·사람 나이·장래희망·별점은 재미로 만든 랜덤 결과예요. 같은 사진·이름이면 같은 결과가 나와요.</p>
+  </div>
+</div></section>
+<section class="sec tint"><div class="wrap"><div class="h-head"><h2>댕댕 카드 도감</h2><p class="h-sub" id="ds-count"></p></div>
+<div class="ds-board" id="ds-board"><p class="note">도감을 불러오는 중…</p></div>
+<p class="center"><button type="button" class="btn ghost" id="ds-more" hidden>더 보기</button></p>
+<p class="note">사진은 강아지로 인식된 사진만 올라가고, 사람 얼굴은 자동으로 모자이크돼요. 내 카드를 내리고 싶으면 카카오톡 채널로 알려 주세요.</p></div></section>
+<script>window.DOGSTAR_BREEDS={json.dumps(breeds, ensure_ascii=False)};</script>"""
+    layout("/fun/dog-star.html", f"댕댕 스타 카드 — 강아지 사진으로 견종 판별·전생 연예인 테스트 | {S['name']}",
+           "강아지 사진 한 장으로 AI 견종 판별과 '사람이었다면 어떤 스타?' 카드 만들기. 전생 직업·사람 나이·장래희망·별점까지, 댕댕 카드 도감에 자동 등록.",
+           body, scripts=("dogstar.js",))
 
 
 def build_fun():
@@ -1931,6 +1965,6 @@ def build_regions():
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "assets/js"), exist_ok=True)
-    build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_news(); build_news_posts(); build_camp(); build_group(); build_regions(); build_season(); build_stay(); build_app(); build_misc()
+    build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_dogstar(); build_news(); build_news_posts(); build_camp(); build_group(); build_regions(); build_season(); build_stay(); build_app(); build_misc()
     import runpy; runpy.run_path(os.path.join(ROOT, 'tools', 'ig.py'))
     print(f"{len(PAGES)} pages built")
