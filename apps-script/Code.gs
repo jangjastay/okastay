@@ -617,3 +617,21 @@ function igMedia_() {
   try { c.put('igmedia', JSON.stringify(res), 1800); } catch (x) { }
   return res;
 }
+
+// 솔라피 템플릿 심사 상태 확인 → 승인 시 설정 자동 교체 (비밀값은 로그에 남기지 않음)
+function solapiGet_(S, path) {
+  var key = String(S['솔라피 API Key']).trim(), secret = String(S['솔라피 API Secret']).trim();
+  var date = new Date().toISOString(), salt = Utilities.getUuid().replace(/-/g, '');
+  var sig = Utilities.computeHmacSha256Signature(date + salt, secret).map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
+  var r = UrlFetchApp.fetch('https://api.solapi.com' + path, { muteHttpExceptions: true,
+    headers: { Authorization: 'HMAC-SHA256 apiKey=' + key + ', date=' + date + ', salt=' + salt + ', signature=' + sig } });
+  var j = {}; try { j = JSON.parse(r.getContentText()); } catch (x) { }
+  return { code: r.getResponseCode(), body: j };
+}
+function tplCheckDeposit() {
+  var id = 'KA01TP261202005510763IIwriLocUQE', S = settings_();
+  var r = solapiGet_(S, '/kakao/v2/templates/' + id), t = r.body || {};
+  Logger.log('HTTP ' + r.code + ' | 상태=' + t.status + ' | 이름=' + t.name + ' | 코멘트=' + JSON.stringify(t.comments || t.errorMessage || ''));
+  if (t.status === 'APPROVED') { setSetting_('템플릿ID_입금대기', id); Logger.log('설정 템플릿ID_입금대기 교체 완료'); }
+  Logger.log('입금계좌 설정: ' + (String(S['입금계좌'] || '').trim() ? '채워짐' : '비어있음'));
+}
