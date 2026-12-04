@@ -143,5 +143,15 @@
   "file": "kids-water-group",
   "title": "오카키즈 물놀이 시간",
   "cat": "kids"
+ },
+ {
+  "file": "xmas-campfire-night",
+  "title": "크리스마스 불멍존 야경",
+  "cat": "fire"
+ },
+ {
+  "file": "xmas-dog-yard",
+  "title": "크리스마스 장식 애견운동장",
+  "cat": "pet"
  }
 ]

@@ -905,7 +905,8 @@
     "g/cheongju-outdoor-bbq-02",
     "g/cheongju-bbq-03",
     "g/cheongju-outdoor-bbq-03",
-    "g/cheongju-bbq-17"
+    "g/cheongju-bbq-17",
+    "g/indoor-bbq-05"
    ]
   },
   {
@@ -937,7 +938,11 @@
     "g/cheongju-campsite-night-01",
     "g/campfire-zone-02",
     "g/cheongju-campsite-night-02",
-    "g/campfire-zone-03"
+    "g/campfire-zone-03",
+    "g/campfire-zone-06",
+    "g/campfire-zone-09",
+    "g/campfire-zone-08",
+    "g/indoor-bbq-04"
    ]
   },
   {
@@ -973,7 +978,11 @@
     "g/cafe-store-03",
     "g/lobby-lounge-03",
     "g/cafe-store-04",
-    "g/cafe-store-62"
+    "g/cafe-store-62",
+    "g/cafe-store-65",
+    "g/cafe-store-64",
+    "g/lobby-lounge-35",
+    "g/okamansion-entrance-13"
    ]
   }
  ],
@@ -11127,6 +11136,82 @@
   [
    "반려견과 함께",
    "g/cheongju-dog-friendly-pension-26"
+  ],
+  [
+   "애견운동장 야경",
+   "g/cheongju-dog-playground-night-09"
+  ],
+  [
+   "애견운동장",
+   "g/cheongju-dog-playground-29"
+  ],
+  [
+   "불멍존",
+   "g/campfire-zone-06"
+  ],
+  [
+   "불멍존",
+   "g/campfire-zone-07"
+  ],
+  [
+   "불멍존",
+   "g/campfire-zone-08"
+  ],
+  [
+   "불멍존",
+   "g/campfire-zone-09"
+  ],
+  [
+   "실내 벽난로",
+   "g/indoor-bbq-04"
+  ],
+  [
+   "실내 바베큐장",
+   "g/indoor-bbq-05"
+  ],
+  [
+   "카페·편의점",
+   "g/cafe-store-63"
+  ],
+  [
+   "카페·편의점",
+   "g/cafe-store-64"
+  ],
+  [
+   "카페·편의점",
+   "g/cafe-store-65"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-35"
+  ],
+  [
+   "로비",
+   "g/lobby-lounge-36"
+  ],
+  [
+   "입구",
+   "g/okamansion-entrance-13"
+  ],
+  [
+   "입구",
+   "g/okamansion-entrance-14"
+  ],
+  [
+   "주변 풍경",
+   "g/miwon-okhwa-scenery-08"
+  ],
+  [
+   "주변 풍경",
+   "g/miwon-okhwa-scenery-09"
+  ],
+  [
+   "주변 풍경",
+   "g/miwon-okhwa-scenery-10"
+  ],
+  [
+   "반려견과 함께",
+   "g/cheongju-dog-friendly-pension-27"
   ]
  ],
  "review_total": 358
