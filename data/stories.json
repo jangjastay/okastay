@@ -1037,7 +1037,8 @@
    "/story/dog-emergency-travel.html",
    "/story/dog-health-check-before-trip.html",
    "/dog/boston-terrier.html",
-   "/cheongju/cheongju-dog-pool.html"
+   "/cheongju/cheongju-dog-pool.html",
+   "/dog/labrador-retriever.html"
   ],
   "sources": [],
   "date": "2026-11-18"
@@ -1136,7 +1137,8 @@
    "/story/dog-campfire-safety.html",
    "/dog/japanese-spitz.html",
    "/story/christmas-dog-pension.html",
-   "/story/rainy-day-pet-pension.html"
+   "/story/rainy-day-pet-pension.html",
+   "/dog/alaskan-malamute.html"
   ],
   "sources": [],
   "date": "2026-11-19"
@@ -1373,7 +1375,8 @@
   "links": [
    "/story/cheongju-day-bbq.html",
    "/story/pet-pension-manners.html",
-   "/story/dog-travel-checklist.html"
+   "/story/dog-travel-checklist.html",
+   "/dog/labrador-retriever.html"
   ],
   "sources": [
    [
@@ -2920,7 +2923,8 @@
    "/dog/japanese-spitz.html",
    "/story/dog-pool-first-time.html",
    "/dog/alaskan-malamute.html",
-   "/dog/welsh-corgi.html"
+   "/dog/welsh-corgi.html",
+   "/dog/siberian-husky.html"
   ],
   "sources": [],
   "date": "2026-11-28"
@@ -4448,7 +4452,9 @@
    "/story/dog-deicer-paw-care.html",
    "/story/dog-winter-travel.html",
    "/space/dog-agility-yard.html",
-   "/rooms/301.html"
+   "/rooms/301.html",
+   "/dog/alaskan-malamute.html",
+   "/dog/siberian-husky.html"
   ],
   "sources": [],
   "date": "2026-12-04"
