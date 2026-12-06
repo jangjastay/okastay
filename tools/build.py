@@ -1239,6 +1239,7 @@ def build_day():
   <ul class="dots">{det}</ul>
   {('<h3 class="small-h">포함 사항</h3><ul class="dots">' + "".join(f"<li>{e(x)}</li>" for x in p["includes"]) + '</ul>') if p.get("includes") else ""}
   {('<h3 class="small-h">이용 안내 · 안전수칙</h3><ul class="dots rules">' + "".join(f"<li>{e(x)}</li>" for x in p["rules"]) + '</ul>') if p.get("rules") else ""}
+  {('<div class="preview-box"><h3 class="small-h">' + e(p["preview"]["title"]) + '</h3><p class="muted">' + e(p["preview"]["note"]) + '</p><div class="post-grid">' + "".join(f'<figure>{img(k, c, sizes="(max-width:760px) 100vw, 33vw")}<figcaption>{e(c)} · 완성 예상 이미지</figcaption></figure>' for k, c in p["preview"]["photos"]) + '</div></div>') if p.get("preview") else ""}
   {price_note()}
   <a class="btn lg block" href="{BASE}/reserve.html?type=day&product={p['slug']}">{e(p['name'])} 예약 신청</a>
   <div class="btn-row">{contact_btns()}</div>

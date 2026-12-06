@@ -876,3 +876,5 @@ body{font-size:16.5px}
 .ovids-home{grid-template-columns:repeat(3,1fr)}
 @media(max-width:760px){.ovids-home{grid-template-columns:repeat(2,1fr)}.ovids{grid-template-columns:repeat(2,1fr)}}
 .detail .ovids{grid-template-columns:repeat(2,1fr)}
+.preview-box{margin:28px 0 8px;padding:18px;border:1px dashed #b9c4b4;border-radius:14px;background:#f7f9f4}
+.preview-box .muted{font-size:14px;color:#5b6658;margin:4px 0 12px}
