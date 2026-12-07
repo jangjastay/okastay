@@ -302,3 +302,9 @@
     else if (/pf\.kakao\.com|kakao\.com\/_|open\.kakao/.test(h)) okaConv('kakao');
   }, true);
 })();
+
+/* 영상: 하나를 틀면 다른 영상은 멈춤 (소리 겹침 방지) */
+document.addEventListener('play', function (ev) {
+  if (ev.target.tagName !== 'VIDEO') return;
+  [].forEach.call(document.querySelectorAll('video'), function (v) { if (v !== ev.target && !v.paused) v.pause(); });
+}, true);
