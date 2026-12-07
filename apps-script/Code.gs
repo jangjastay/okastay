@@ -597,7 +597,20 @@ function stats_(d) {
   if (req && req.getLastRow() > 1) req.getRange(2, 1, req.getLastRow() - 1, 1).getValues().forEach(function (x) {
     if (x[0] instanceof Date) { var dd = Utilities.formatDate(x[0], 'Asia/Seoul', 'yyyy-MM-dd'); if (dd >= since) reqs.push(dd); }
   });
-  return { ok: true, since: since, visits: out, igPosts: igN, requests: reqs };
+  var ads = [], adsTerms = [], adsUpdated = '';
+  var as = book_().getSheetByName('구글광고');
+  if (as && as.getLastRow() > 1) {
+    adsUpdated = String(as.getRange(1, 8).getDisplayValue() || '');
+    as.getRange(2, 1, as.getLastRow() - 1, 5).getValues().forEach(function (r) {
+      var dd = r[0] instanceof Date ? Utilities.formatDate(r[0], 'Asia/Seoul', 'yyyy-MM-dd') : String(r[0]);
+      if (dd && dd >= since) ads.push({ d: dd, imp: Number(r[1]) || 0, clk: Number(r[2]) || 0, cost: Number(r[3]) || 0, conv: Number(r[4]) || 0 });
+    });
+  }
+  var at = book_().getSheetByName('구글광고검색어');
+  if (at && at.getLastRow() > 1) at.getRange(2, 1, Math.min(at.getLastRow() - 1, 40), 5).getValues().forEach(function (r) {
+    if (r[0]) adsTerms.push({ q: String(r[0]), imp: Number(r[1]) || 0, clk: Number(r[2]) || 0, cost: Number(r[3]) || 0, conv: Number(r[4]) || 0 });
+  });
+  return { ok: true, since: since, visits: out, igPosts: igN, requests: reqs, ads: ads, adsTerms: adsTerms, adsUpdated: adsUpdated };
 }
 
 

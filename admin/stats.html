@@ -62,6 +62,22 @@ function load(){
 function count(arr,f){var m={};arr.forEach(function(x){var k=f(x)||'(없음)';m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
 function bars(list,total,lim){total=total||1;return list.slice(0,lim||12).map(function(x){var p=Math.round(x[1]*100/total);return '<div class="bar"><span class="t" title="'+esc(x[0])+'">'+esc(x[0])+'</span><span class="b"><i style="width:'+Math.max(p,2)+'%"></i></span><span class="n">'+x[1]+' · '+p+'%</span></div>'}).join('')||'<p class="muted">아직 기록이 없어요.</p>'}
 function kday(d){return d.slice(5).replace('-','/')}
+function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
+function adsCard(){
+  var a=data.ads||[],tm=data.adsTerms||[],gv=data.visits.filter(function(x){return x.s==='구글 광고'}).length;
+  if(!a.length&&!tm.length)return '<div class="card"><h2>구글 광고</h2><p class="muted">아직 광고 실적이 없어요. 광고가 노출되기 시작하면 매시간 자동으로 채워져요.</p><p>광고로 들어온 방문자: <b>'+gv+'</b>명</p></div>';
+  var imp=0,clk=0,cost=0,conv=0;a.forEach(function(x){imp+=x.imp;clk+=x.clk;cost+=x.cost;conv+=x.conv});
+  var mx=Math.max.apply(null,a.map(function(x){return x.imp}).concat([1]));
+  var rows=a.slice().reverse().map(function(x){return '<tr><td>'+kday(x.d)+'</td><td class="r">'+x.imp+'</td><td class="r">'+x.clk+'</td><td class="r">'+(x.imp?(x.clk*100/x.imp).toFixed(1)+'%':'-')+'</td><td class="r">'+won(x.cost)+'</td><td class="r">'+x.conv+'</td></tr>'}).join('');
+  var chart='<div class="chart">'+a.map(function(x){return '<div style="height:'+(x.imp*100/mx)+'%;background:var(--bl)" title="'+x.d+' 노출 '+x.imp+' · 클릭 '+x.clk+'">'+(a.length<=31&&x.clk?'<span>'+x.clk+'</span>':'')+'</div>'}).join('')+'</div>'+
+    '<div class="xl">'+a.map(function(x,i){return '<i>'+((a.length<=14||i%Math.ceil(a.length/10)===0)?kday(x.d):'')+'</i>'}).join('')+'</div><p class="muted">막대 = 노출수, 숫자 = 클릭수</p>';
+  return '<div class="card"><h2>구글 광고 <span class="muted">— '+(data.adsUpdated?esc(data.adsUpdated)+' 갱신':'')+'</span></h2>'+
+   '<div class="tiles"><div class="tile"><small>노출수</small><b>'+imp.toLocaleString()+'</b></div><div class="tile"><small>클릭수</small><b>'+clk.toLocaleString()+'</b></div>'+
+   '<div class="tile"><small>클릭률</small><b>'+(imp?(clk*100/imp).toFixed(1):'0')+'%</b></div><div class="tile"><small>광고비 · 평균 CPC</small><b style="font-size:1.1rem">'+won(cost)+'</b><small>'+(clk?won(cost/clk):'-')+'</small></div>'+
+   '<div class="tile"><small>전환 · 광고 방문자</small><b>'+conv+'</b><small>홈페이지 집계 '+gv+'명</small></div></div>'+chart+
+   '<table style="margin-top:10px"><tr><th>날짜</th><th class="r">노출</th><th class="r">클릭</th><th class="r">클릭률</th><th class="r">비용</th><th class="r">전환</th></tr>'+rows+'</table>'+
+   (tm.length?'<h2 style="margin-top:14px">실제 검색어 (최근 30일)</h2><table><tr><th>검색어</th><th class="r">노출</th><th class="r">클릭</th><th class="r">비용</th></tr>'+tm.slice(0,20).map(function(x){return '<tr><td>'+esc(x.q)+'</td><td class="r">'+x.imp+'</td><td class="r">'+x.clk+'</td><td class="r">'+won(x.cost)+'</td></tr>'}).join('')+'</table>':'')+'</div>';
+}
 function render(){
   var v=data.visits,today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
   var byDay={};for(var i=0;i<days;i++){var d=new Date(Date.now()+9*3600000-i*86400000).toISOString().slice(0,10);byDay[d]=0}
@@ -84,7 +100,7 @@ function render(){
    '<div class="card"><h2>날짜별 방문자 <span class="muted">— 같은 사람은 하루 1명으로만 셉니다</span></h2>'+chart+'</div>'+
    '<div class="grid2"><div class="card"><h2>어디서 들어왔나 (유입 경로)</h2>'+bars(src,tot)+'</div><div class="card"><h2>처음 본 페이지</h2>'+bars(page,tot,12)+'</div></div>'+
    '<div class="grid2"><div class="card"><h2>들어온 주소 (사이트별)</h2>'+bars(refs,refs.reduce(function(a,b){return a+b[1]},0),12)+'</div><div class="card"><h2>기기 · 검색어</h2>'+bars(dev,tot)+(q.length?'<h2 style="margin-top:14px">검색어 (네이버 등에서 넘어온 경우만)</h2>'+bars(q,q.reduce(function(a,b){return a+b[1]},0),10):'')+'</div></div>'+
-   g+
+   adsCard()+g+
    '<div class="card"><h2>최근 방문 기록</h2><table><tr><th>날짜</th><th>방문자</th><th>유입</th><th>첫 페이지</th></tr>'+
    v.slice(-80).reverse().map(function(x){return '<tr><td>'+kday(x.d)+' '+esc(x.t)+'</td><td>#'+esc(x.v)+' <span class="muted">'+esc(x.m)+'</span></td><td>'+esc(x.s)+(x.q?'<div class="muted">"'+esc(x.q)+'"</div>':'')+'</td><td>'+esc(x.p)+'</td></tr>'}).join('')+'</table>'+
    '<p class="muted">방문자는 이름·전화번호 없이 기기마다 만든 임의 번호(끝 4자리)로만 구분해요. 사장님·직원이 관리자 화면에 로그인한 기기는 집계에서 빠져요.</p></div></main>';
