@@ -1,0 +1,73 @@
+{
+ "bichon-frise": [
+  "pet/ig-agility-dog",
+  "nv/rv2-14",
+  "g/cheongju-dog-friendly-pension-05",
+  "g/cheongju-dog-friendly-pension-03",
+  "g/okamansion-guest-photo-108",
+  "g/okamansion-guest-photo-185",
+  "g/okamansion-guest-photo-222",
+  "g/okamansion-guest-photo-235",
+  "g/okamansion-guest-photo-258",
+  "g/cheongju-dog-friendly-pension-27",
+  "nv/nv-66",
+  "pet/dog-bbq"
+ ],
+ "maltese": [
+  "g/cheongju-dog-friendly-pension-09",
+  "g/okamansion-guest-photo-100",
+  "g/okamansion-guest-photo-200",
+  "g/pet-photozone-01"
+ ],
+ "toy-poodle": [
+  "pet/ig-yard-dog",
+  "g/okamansion-guest-photo-177",
+  "g/okamansion-guest-photo-182",
+  "g/okamansion-guest-photo-216",
+  "pet/poodles",
+  "g/okamansion-guest-photo-263"
+ ],
+ "pomeranian": [
+  "g/okamansion-guest-photo-178",
+  "g/okamansion-guest-photo-198",
+  "g/cheongju-dog-friendly-pension-07",
+  "g/okamansion-guest-photo-254",
+  "g/okamansion-guest-photo-048"
+ ],
+ "japanese-spitz": [
+  "g/cheongju-dog-friendly-pension-15",
+  "g/cheongju-dog-friendly-pension-20"
+ ],
+ "shih-tzu": [
+  "g/cheongju-dog-friendly-pension-25",
+  "g/cheongju-dog-friendly-pension-26",
+  "g/cheongju-dog-friendly-pension-06"
+ ],
+ "golden-retriever": [
+  "g/okamansion-guest-photo-037",
+  "g/okamansion-guest-photo-038",
+  "g/okamansion-guest-photo-039"
+ ],
+ "jindo": [
+  "g/cheongju-dog-friendly-pension-23",
+  "g/cheongju-dog-friendly-pension-01",
+  "pet/maltese"
+ ],
+ "shiba-inu": [
+  "g/okamansion-guest-photo-230",
+  "nv/nv-62"
+ ],
+ "dachshund": [
+  "pet/ig-dogs-bed"
+ ],
+ "chihuahua": [
+  "g/okamansion-guest-photo-180"
+ ],
+ "yorkshire-terrier": [
+  "g/okamansion-guest-photo-101"
+ ],
+ "maltipoo": [
+  "g/cheongju-dog-friendly-pension-02",
+  "g/okamansion-guest-photo-270"
+ ]
+}

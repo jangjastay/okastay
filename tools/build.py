@@ -464,6 +464,7 @@ def build_stories():
 
 # ---------- 견종별 여행 가이드 ----------
 BREEDS = json.load(open(os.path.join(ROOT, "data", "breeds.json"), encoding="utf-8"))
+BREED_OWN = json.load(open(os.path.join(ROOT, "data", "breed_photos.json"), encoding="utf-8"))  # 오카맨션에 다녀간 실제 견종 사진
 BREED_PHOTOS = ["pet/lawn", "pet/agility", "pet/dog-pool", "pet/poodles", "pet/amenity", "pet/dog-bbq", "rooms/2f-dog"]
 
 
@@ -481,7 +482,8 @@ def breed_stay(b):
 def build_breeds():
     for i, b in enumerate(BREEDS):
         stay_li, stay_txt = breed_stay(b)
-        ph = [BREED_PHOTOS[(i + k) % len(BREED_PHOTOS)] for k in (0, 3)]
+        own = [k for k in BREED_OWN.get(b["slug"], []) if os.path.exists(os.path.join(ROOT, "assets", "img", k + ".jpg"))]
+        ph = own[:8] if own else [BREED_PHOTOS[(i + k) % len(BREED_PHOTOS)] for k in (0, 3)]
         name = b["name"]
         rvs = [r for r in D["reviews"] if name.replace(" ", "")[:3] in r["text"].replace(" ", "")][:6]
         same = [o for o in BREEDS if o["slug"] != b["slug"] and o["size"] == b["size"]][:4] or [o for o in BREEDS if o["slug"] != b["slug"]][:4]
@@ -496,7 +498,7 @@ def build_breeds():
 <section class="sec pt0"><div class="wrap"><article class="story">
 <h2>{e(name)} 기본 정보</h2><table class="kv">{facts}</table>
 <h2>{e(name)}의 역사</h2><p>{e(b['history'])}</p>
-{swipe(ph, name + "와 함께하는 애견동반 여행")}
+{(f'<h2>오카맨션에 다녀간 {e(name)} 친구들</h2><p>실제로 오카맨션에 놀러 온 {e(name)} 사진이에요.</p>' if own else '') + swipe(ph, ("오카맨션에 다녀간 " + name) if own else (name + "와 함께하는 애견동반 여행"))}
 <h2>{e(name)} 성격과 특징</h2><ul class="dots">{"".join(f"<li>{e(t)}</li>" for t in b['traits'])}</ul>
 {"".join(f"<h2>{e(h)}</h2><p>{e(t)}</p>" for h, t in b.get("extra", []))}
 <h2>{e(name)}와 여행할 때 팁</h2><ul class="dots">{"".join(f"<li>{e(t)}</li>" for t in b['tips'])}</ul>
@@ -521,9 +523,9 @@ def build_breeds():
     for sz in ["소형", "소형~중형", "중형", "대형"]:
         items = [b for b in BREEDS if b["size"] == sz]
         if items:
-            groups += f'<h2>{sz}견</h2><div class="btn-row">' + "".join(f'<a class="btn ghost" href="{BASE}/dog/{b["slug"]}.html">{e(b["name"])}</a>' for b in items) + "</div>"
+            groups += f'<h2>{sz}견</h2><div class="btn-row">' + "".join(f'<a class="btn ghost" href="{BASE}/dog/{b["slug"]}.html">{e(b["name"])}{" 📷" if BREED_OWN.get(b["slug"]) else ""}</a>' for b in items) + "</div>"
     body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">DOG GUIDE</p><h1>견종별 여행 가이드</h1>
-<p>우리 아이 견종에 맞는 여행 팁, 수영 가능 여부, 함께 묵을 수 있는 객실을 견종별로 정리했어요. 12kg 미만 소형견은 전 객실, 대형견은 301호에서 함께할 수 있어요.</p></div></section>
+<p>우리 아이 견종에 맞는 여행 팁, 수영 가능 여부, 함께 묵을 수 있는 객실을 견종별로 정리했어요. 12kg 미만 소형견은 전 객실, 대형견은 301호에서 함께할 수 있어요. 📷 표시는 오카맨션에 실제로 다녀간 친구들 사진이 있는 견종이에요.</p></div></section>
 <section class="sec pt0"><div class="wrap">{groups}</div></section>"""
     layout("/dog/", f"견종별 여행 가이드 | 애견동반 펜션 {S['name']}", "말티즈, 푸들, 포메라니안, 웰시코기, 진돗개, 골든 리트리버 등 견종별 성격·역사·여행 팁과 애견동반 펜션 이용 안내.", body)
 
