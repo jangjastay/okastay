@@ -1990,5 +1990,5 @@ def build_regions():
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "assets/js"), exist_ok=True)
     build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_dogstar(); build_news(); build_news_posts(); build_camp(); build_group(); build_regions(); build_season(); build_stay(); build_app(); build_misc()
-    import runpy; runpy.run_path(os.path.join(ROOT, 'tools', 'ig.py'))
+    import runpy; runpy.run_path(os.path.join(ROOT, 'tools', 'ig.py')); runpy.run_path(os.path.join(ROOT, 'tools', 'gbp.py'))
     print(f"{len(PAGES)} pages built")
