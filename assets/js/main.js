@@ -172,7 +172,7 @@
     try { var u = new URL(ref); host = u.hostname; q = u.searchParams.get('query') || u.searchParams.get('q') || u.searchParams.get('oquery') || ''; } catch (e) { }
     var sp = new URLSearchParams(location.search), utm = sp.get('utm_source') || '';
     var UTM = { instagram: '인스타그램', ig: '인스타그램', kakao: '카카오', naver: '네이버', blog: '네이버 블로그', place: '네이버 플레이스', danggeun: '당근', google: '구글', app: '앱(홈 화면)' };
-    var src = (utm === 'google' && sp.get('utm_medium') === 'gbp') ? '구글 비즈니스' : utm ? (UTM[utm.toLowerCase()] || utm) :
+    var src = (utm === 'google' && sp.get('utm_medium') === 'gbp') ? '구글 비즈니스' : (sp.get('gclid') || (utm === 'google' && sp.get('utm_medium') === 'cpc')) ? '구글 광고' : utm ? (UTM[utm.toLowerCase()] || utm) :
       /blog\.naver/.test(host) ? '네이버 블로그' : /map\.naver|place\.naver|m\.place/.test(host) ? '네이버 지도' : /naver/.test(host) ? '네이버 검색' : /google/.test(host) ? '구글' : /daum|kakao/.test(host) ? (/pf\.kakao|kakao\.com/.test(host) ? '카카오' : '다음') :
       /bing/.test(host) ? '빙' : /instagram/.test(host) ? '인스타그램' : /facebook|fb\./.test(host) ? '페이스북' : /youtube/.test(host) ? '유튜브' :
       /okastay\.kr/.test(host) ? '직접' : host ? host.replace(/^www\./, '') : '직접';
