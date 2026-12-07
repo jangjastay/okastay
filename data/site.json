@@ -168,10 +168,10 @@
   ],
   "kakao_channel_home": "https://pf.kakao.com/_AJYNX",
   "google_ads": {
-   "id": "",
-   "label_reserve": "",
-   "label_kakao": "",
-   "label_tel": "",
+   "id": "AW-18610235639",
+   "label_reserve": "EtrMCNSO6MYdEPfRhqpF",
+   "label_kakao": "G4WkCNeO6MYdEPfRhqpF",
+   "label_tel": "bKq6CNqO6MYdEPfRhqpF",
    "_help": "구글 애즈 → 목표 → 전환에서 만든 전환 ID(AW-로 시작)와 라벨을 넣으면 사이트 전체에 자동 적용"
   }
  },
