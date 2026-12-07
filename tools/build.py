@@ -1793,7 +1793,8 @@ def build_misc():
     # config.js — 화면 스크립트가 쓰는 값
     cfg = {"appsScriptUrl": S["apps_script_url"], "phone": S["phone"], "kakao": S["kakao_channel"],
            "bank": S["bank"], "policy": POL, "rooms": D["rooms"], "dayProducts": D["day_products"],
-           "addons": D["addons"], "dayPriceConfirmed": D["day_price_confirmed"]}
+           "addons": D["addons"], "dayPriceConfirmed": D["day_price_confirmed"],
+           "gads": {k: v for k, v in S.get("google_ads", {}).items() if not k.startswith("_")}}
     open(os.path.join(ROOT, "assets/js/config.js"), "w", encoding="utf-8").write(
         "/* tools/build.py 가 data/site.json 으로 자동 생성 — 직접 고치지 마세요 */\nwindow.OKA=" + json.dumps(cfg, ensure_ascii=False) + ";\n")
 

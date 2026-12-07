@@ -281,3 +281,24 @@
     else if (deferred) oneTap(); else waiters.push(oneTap);
   }
 })();
+
+/* 구글 애즈 전환 추적 — data/site.json site.google_ads 에 AW- ID를 넣으면 켜짐 */
+(function () {
+  var G = (window.OKA || {}).gads || {};
+  window.okaConv = function () { };
+  if (!G.id) return;
+  var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + G.id; document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', G.id);
+  window.okaConv = function (kind) {
+    var l = G['label_' + kind]; if (!l) return;
+    gtag('event', 'conversion', { send_to: G.id + '/' + l });
+  };
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (/^tel:/.test(h)) okaConv('tel');
+    else if (/pf\.kakao\.com|kakao\.com\/_|open\.kakao/.test(h)) okaConv('kakao');
+  }, true);
+})();

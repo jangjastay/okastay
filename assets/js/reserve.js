@@ -222,6 +222,7 @@
     btn.disabled = true; btn.textContent = '보내는 중…';
     var body = JSON.stringify(data);
     var done = function () {
+      try { window.okaConv && okaConv('reserve'); } catch (e) { }
       btn.textContent = '신청 완료';
       show('<b>예약 신청이 접수됐어요.</b><br>빈 객실을 확인해 <b>' + data.phone + '</b>로 연락드릴게요. 안내받은 계좌로 입금하시면 예약이 확정됩니다.');
     };
