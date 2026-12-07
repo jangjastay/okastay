@@ -67,6 +67,21 @@ function adsCard(){
   var a=data.ads||[],tm=data.adsTerms||[],gv=data.visits.filter(function(x){return x.s==='구글 광고'}).length;
   if(!a.length&&!tm.length)return '<div class="card"><h2>구글 광고</h2><p class="muted">아직 광고 실적이 없어요. 광고가 노출되기 시작하면 매시간 자동으로 채워져요.</p><p>광고로 들어온 방문자: <b>'+gv+'</b>명</p></div>';
   var imp=0,clk=0,cost=0,conv=0;a.forEach(function(x){imp+=x.imp;clk+=x.clk;cost+=x.cost;conv+=x.conv});
+  var ctr=imp?clk*100/imp:0,cpc=clk?cost/clk:0,cpa=conv?cost/conv:0,req=data.requests.length,cpv=gv?cost/gv:0;
+  function grade(v,good,ok,rev){if(!v)return '<span class="muted">데이터 부족</span>';var g=rev?(v<=good?2:v<=ok?1:0):(v>=good?2:v>=ok?1:0);return ['<b style="color:#c94a3d">나쁨</b>','<b style="color:#d9703a">보통</b>','<b style="color:#2f8f5b">좋음</b>'][g]}
+  var verdict=!imp?'아직 노출 전이에요. 구글 검토가 끝나면 시작돼요.':
+    (clk>=20&&!conv)?'클릭은 나오는데 문의·예약이 없어요. 검색어를 보고 엉뚱한 단어를 빼야 해요.':
+    (ctr<3)?'광고가 보여도 잘 안 눌려요. 광고 문구·키워드를 손볼 때예요.':
+    (cpc>1000)?'클릭 단가가 비싸요. 상한(800원)·키워드를 조정할 때예요.':
+    (conv&&cpa<=10000)?'효율 좋아요. 예산이나 클릭 상한을 올려 더 받아도 돼요.':'정상 범위예요. 1~2주 데이터를 더 모아 봐요.';
+  var eff='<div class="card" style="background:#f7f9f4;margin:10px 0"><h2>효율 <span class="muted">— 기간 합계 기준</span></h2>'+
+    '<table><tr><th>지표</th><th class="r">값</th><th class="r">평가</th><th>기준</th></tr>'+
+    '<tr><td>클릭률 (CTR)</td><td class="r">'+ctr.toFixed(1)+'%</td><td class="r">'+grade(ctr,6,3)+'</td><td class="muted">6%↑ 좋음 · 3%↓ 나쁨</td></tr>'+
+    '<tr><td>클릭당 비용 (CPC)</td><td class="r">'+(clk?won(cpc):'-')+'</td><td class="r">'+grade(cpc,600,1000,1)+'</td><td class="muted">600원↓ 좋음 · 1,000원↑ 나쁨</td></tr>'+
+    '<tr><td>문의·예약 1건당 비용</td><td class="r">'+(conv?won(cpa):'-')+'</td><td class="r">'+grade(cpa,10000,25000,1)+'</td><td class="muted">1만원↓ 좋음 · 2.5만원↑ 나쁨</td></tr>'+
+    '<tr><td>광고 방문자 1명당 비용</td><td class="r">'+(gv?won(cpv):'-')+'</td><td class="r"></td><td class="muted">홈페이지 집계 기준</td></tr>'+
+    '<tr><td>전환율 (클릭→문의·예약)</td><td class="r">'+(clk?(conv*100/clk).toFixed(1)+'%':'-')+'</td><td class="r">'+grade(clk?conv*100/clk:0,5,2)+'</td><td class="muted">5%↑ 좋음 · 2%↓ 나쁨</td></tr>'+
+    '</table><p style="margin:10px 0 0"><b>한줄 진단:</b> '+verdict+'</p><p class="muted">전체 예약 신청 '+req+'건 중 광고 전환 '+conv+'건</p></div>';
   var mx=Math.max.apply(null,a.map(function(x){return x.imp}).concat([1]));
   var rows=a.slice().reverse().map(function(x){return '<tr><td>'+kday(x.d)+'</td><td class="r">'+x.imp+'</td><td class="r">'+x.clk+'</td><td class="r">'+(x.imp?(x.clk*100/x.imp).toFixed(1)+'%':'-')+'</td><td class="r">'+won(x.cost)+'</td><td class="r">'+x.conv+'</td></tr>'}).join('');
   var chart='<div class="chart">'+a.map(function(x){return '<div style="height:'+(x.imp*100/mx)+'%;background:var(--bl)" title="'+x.d+' 노출 '+x.imp+' · 클릭 '+x.clk+'">'+(a.length<=31&&x.clk?'<span>'+x.clk+'</span>':'')+'</div>'}).join('')+'</div>'+
@@ -74,7 +89,7 @@ function adsCard(){
   return '<div class="card"><h2>구글 광고 <span class="muted">— '+(data.adsUpdated?esc(data.adsUpdated)+' 갱신':'')+'</span></h2>'+
    '<div class="tiles"><div class="tile"><small>노출수</small><b>'+imp.toLocaleString()+'</b></div><div class="tile"><small>클릭수</small><b>'+clk.toLocaleString()+'</b></div>'+
    '<div class="tile"><small>클릭률</small><b>'+(imp?(clk*100/imp).toFixed(1):'0')+'%</b></div><div class="tile"><small>광고비 · 평균 CPC</small><b style="font-size:1.1rem">'+won(cost)+'</b><small>'+(clk?won(cost/clk):'-')+'</small></div>'+
-   '<div class="tile"><small>전환 · 광고 방문자</small><b>'+conv+'</b><small>홈페이지 집계 '+gv+'명</small></div></div>'+chart+
+   '<div class="tile"><small>전환 · 광고 방문자</small><b>'+conv+'</b><small>홈페이지 집계 '+gv+'명</small></div></div>'+eff+chart+
    '<table style="margin-top:10px"><tr><th>날짜</th><th class="r">노출</th><th class="r">클릭</th><th class="r">클릭률</th><th class="r">비용</th><th class="r">전환</th></tr>'+rows+'</table>'+
    (tm.length?'<h2 style="margin-top:14px">실제 검색어 (최근 30일)</h2><table><tr><th>검색어</th><th class="r">노출</th><th class="r">클릭</th><th class="r">비용</th></tr>'+tm.slice(0,20).map(function(x){return '<tr><td>'+esc(x.q)+'</td><td class="r">'+x.imp+'</td><td class="r">'+x.clk+'</td><td class="r">'+won(x.cost)+'</td></tr>'}).join('')+'</table>':'')+'</div>';
 }
