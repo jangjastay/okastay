@@ -97,7 +97,8 @@
    "청주 아이랑 놀거리",
    "청주 물놀이장",
    "청주 키즈 수영장",
-   "청주 야외 키즈카페"
+   "청주 야외 키즈카페",
+   "청주 놀거리"
   ],
   "cover": "kids/overview",
   "topic": "kids",
@@ -142,6 +143,13 @@
     [
      "cafe/store",
      "cafe/slush"
+    ]
+   ],
+   [
+    "청주 놀거리, 강아지까지 데려간다면",
+    "아이 놀거리를 찾다 보면 집에 두고 오기 아쉬운 강아지가 마음에 걸리곤 해요. 오카맨션은 전 객실 반려견 동반이라(12kg 미만 소형견 2마리까지, 1마리 20,000원) 아이가 키즈존에서 노는 동안 강아지는 인조잔디 애견운동장이나 반려견 전용 수영장에서 시간을 보낼 수 있어요. 다만 대형 야외수영장은 반려견이 들어갈 수 없으니 물놀이 시간은 아이와 강아지 동선을 나눠 두면 편해요.",
+    [
+     "pet/yard"
     ]
    ]
   ],
@@ -1859,7 +1867,8 @@
    "/story/dog-barking-new-place.html",
    "/dog/boston-terrier.html",
    "/story/dog-agility-beginner.html",
-   "/cheongju/cheongju-aegyeon-pension.html"
+   "/cheongju/cheongju-aegyeon-pension.html",
+   "/cheongju/cheongju-dog-friendly-hotel.html"
   ],
   "sources": [],
   "date": "2026-11-23"
@@ -2418,7 +2427,8 @@
    "/story/two-dogs-travel.html",
    "/cheongju/cheongju-aegyeon-pension.html",
    "/dog/beagle.html",
-   "/dog/welsh-corgi.html"
+   "/dog/welsh-corgi.html",
+   "/cheongju/cheongju-dog-friendly-hotel.html"
   ],
   "sources": [],
   "date": "2026-11-26"
@@ -3520,7 +3530,8 @@
    "/day/warm-pool.html",
    "/story/kids-campfire-safety.html",
    "/story/cheongju-winter-pension.html",
-   "/cheongju/cheongju-kids-pension.html"
+   "/cheongju/cheongju-kids-pension.html",
+   "/story/cheongju-kids-day-trip.html"
   ],
   "sources": [],
   "date": "2026-12-01"
@@ -3688,7 +3699,8 @@
   "links": [
    "/rooms/campstay1.html",
    "/story/dog-campfire-safety.html",
-   "/story/dog-travel-checklist.html"
+   "/story/dog-travel-checklist.html",
+   "/cheongju/cheongju-glamping.html"
   ],
   "sources": [],
   "date": "2026-12-01"
@@ -3942,7 +3954,8 @@
   "links": [
    "/rooms/campstay1.html",
    "/rooms/campstay2.html",
-   "/reserve.html"
+   "/reserve.html",
+   "/cheongju/cheongju-glamping.html"
   ],
   "sources": [
    [
@@ -4090,7 +4103,8 @@
    "/day/deck.html",
    "/rooms/",
    "/reserve.html",
-   "/cheongju/cheongju-kids-pension.html"
+   "/cheongju/cheongju-kids-pension.html",
+   "/story/cheongju-kids-day-trip.html"
   ],
   "sources": [
    [
