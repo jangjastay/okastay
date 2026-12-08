@@ -5,6 +5,11 @@
    "id": "room-standard",
    "status": "대기 중(검토)",
    "photo": false
+  },
+  {
+   "id": "story-dog-pool-first-time",
+   "date": "2026-12-08",
+   "n": 1
   }
  ]
 }
