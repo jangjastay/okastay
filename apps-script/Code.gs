@@ -471,8 +471,8 @@ function igCall_(method, path, params) {
   return j;
 }
 
-function igWait_(id, tok) {
-  for (var i = 0; i < 20; i++) {
+function igWait_(id, tok, tries) {
+  for (var i = 0; i < (tries || 20); i++) {
     var st = igCall_('get', id, { fields: 'status_code', access_token: tok }).status_code;
     if (st === 'FINISHED') return;
     if (st === 'ERROR' || st === 'EXPIRED') throw new Error('사진 처리 실패: ' + st);
@@ -528,7 +528,17 @@ function igPost(force, onlyFresh) {
     var round = 0; while (q.every(function (x) { return (done[x.id] || 0) > round; })) round++;
     if (onlyFresh === true && round > 0) return;
     var p = q.filter(function (x) { return (done[x.id] || 0) <= round; })[0], creation;  // 아직 안 올린 것부터, 다 올렸으면 처음부터 다시
-    if (p.images.length === 1) {
+    var reelDone = false;
+    if (p.video) {  // 릴스: 사진 슬라이드 + 오카맨션이 직접 만든 배경음악 (실패하면 아래 사진 게시로)
+      try {
+        creation = igCall_('post', uid + '/media', { media_type: 'REELS', video_url: p.video, caption: p.caption, share_to_feed: 'true', thumb_offset: '1000', access_token: tok }).id;
+        igWait_(creation, tok, 40);
+        reelDone = true;
+      } catch (rx) { creation = null; }
+    }
+    if (reelDone) {
+      // 릴스 준비 끝
+    } else if (p.images.length === 1) {
       creation = igCall_('post', uid + '/media', { image_url: p.images[0], caption: p.caption, access_token: tok }).id;
     } else {
       var kids = p.images.slice(0, 10).map(function (u) {
@@ -537,11 +547,12 @@ function igPost(force, onlyFresh) {
       });
       creation = igCall_('post', uid + '/media', { media_type: 'CAROUSEL', children: kids.join(','), caption: p.caption, access_token: tok }).id;
     }
-    igWait_(creation, tok);
+    if (!reelDone) igWait_(creation, tok);
     var media = igCall_('post', uid + '/media_publish', { creation_id: creation, access_token: tok }).id;
     var link = '';
     try { link = igCall_('get', media, { fields: 'permalink', access_token: tok }).permalink || ''; } catch (x) { }
     log.appendRow([stamp, n, p.id, '게시 완료', link]);
+    if (p.video && !reelDone) Logger.log('릴스 실패 → 사진으로 게시: ' + p.id);
   } catch (err) {
     log.appendRow([stamp, n, '', '실패: ' + err.message, '']);
   }

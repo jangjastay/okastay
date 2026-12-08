@@ -2009,4 +2009,8 @@ if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "assets/js"), exist_ok=True)
     build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_dogstar(); build_news(); build_news_posts(); build_camp(); build_group(); build_regions(); build_season(); build_stay(); build_app(); build_misc()
     import runpy; runpy.run_path(os.path.join(ROOT, 'tools', 'ig.py')); runpy.run_path(os.path.join(ROOT, 'tools', 'gbp.py'))
+    try:  # 인스타 릴스 영상(배경음악 포함) — ffmpeg 없으면 건너뜀, 사진 게시로 대체됨
+        runpy.run_path(os.path.join(ROOT, 'tools', 'reels.py'), run_name='__main__')
+    except Exception as ex:
+        print('reels 건너뜀:', ex)
     print(f"{len(PAGES)} pages built")
