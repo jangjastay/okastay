@@ -144,7 +144,7 @@ function note(row){
   });
 }
 function blockView(){
-  var opts=(C.rooms||[]).map(function(r){return '<option value="'+esc(r.slug)+'">'+esc(r.name)+'</option>'}).join('')+
+  var opts='<option value="*rooms">숙박 객실 전체</option><option value="*all">전체 (숙박 + 당일 상품 전부)</option>'+(C.rooms||[]).map(function(r){return '<option value="'+esc(r.slug)+'">'+esc(r.name)+'</option>'}).join('')+
     (C.dayProducts||[]).map(function(p){return '<option value="'+esc(p.slug)+'">당일 · '+esc(p.name)+'</option>'}).join('');
   var list=(data.blocks||[]).slice().reverse().map(function(b){return '<div class="blk"><span><b>'+esc(b.id)+'</b> '+esc(b.from)+(b.to?' ~ '+esc(b.to):'')+'<br><small>'+esc(b.why||'')+'</small></span><button data-unblk="'+b.row+'" data-id="'+esc(b.id)+'">풀기</button></div>'}).join('');
   return '<div class="card"><h3 style="margin:0 0 6px">날짜 막기</h3><p style="color:#66706a;font-size:.88rem;margin:0">야놀자·네이버·전화로 들어온 예약을 막아 두면 홈피 달력에 마감으로 떠요.</p>'+
@@ -166,6 +166,14 @@ function dogSet(row,fid,v){ if(v==='삭제'&&!confirm('이 사진을 삭제할�
 function addBlock(){
   var b={admin:'block',id:$('#bid').value,from:$('#bfrom').value,to:$('#bto').value,why:$('#bwhy').value};
   if(!b.from) return toast('시작 날짜를 고르세요');
+  if(b.id.charAt(0)==='*'){
+    var ids=(C.rooms||[]).map(function(r){return r.slug});
+    if(b.id==='*all') ids=ids.concat((C.dayProducts||[]).map(function(p){return p.slug}));
+    if(!confirm(ids.length+'개를 한꺼번에 막을까요?'))return;
+    var ok=0,i=0,next=function(){ if(i>=ids.length){toast(ok+'개 막았어요');load();return}
+      var x={admin:'block',id:ids[i++],from:b.from,to:b.to,why:b.why}; api(x).then(function(j){if(j.ok)ok++;next()},next)};
+    return next();
+  }
   api(b).then(function(j){toast(j.ok?'막았어요':(j.message||'실패'));load()});
 }
 function unblock(row,id){ if(!confirm(id+' 막기를 풀까요?'))return; api({admin:'unblock',row:row,id:id}).then(function(j){toast(j.ok?'풀었어요':'실패');load()}); }
