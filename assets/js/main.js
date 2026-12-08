@@ -150,8 +150,12 @@
 (function () {
   var m = document.getElementById('m-menu'); if (!m) return;
   var burger = document.querySelector('.m-burger');
-  function open() { var t = document.querySelector('.top'); if (t) document.documentElement.style.setProperty('--m-top', Math.round(t.getBoundingClientRect().bottom) + 'px'); m.hidden = false; document.body.classList.add('m-lock'); if (burger) burger.setAttribute('aria-expanded', 'true'); }
-  function close() { m.hidden = true; document.body.classList.remove('m-lock'); if (burger) burger.setAttribute('aria-expanded', 'false'); }
+  var sy = 0, B = document.body;
+  // 메뉴가 열려 있는 동안 뒤 페이지가 따라 움직이지 않게 고정 (아이폰 사파리 포함)
+  function lock() { sy = window.scrollY || window.pageYOffset || 0; B.style.position = 'fixed'; B.style.top = (-sy) + 'px'; B.style.left = '0'; B.style.right = '0'; B.style.width = '100%'; B.classList.add('m-lock'); document.documentElement.classList.add('m-lock'); }
+  function unlock() { B.style.position = ''; B.style.top = ''; B.style.left = ''; B.style.right = ''; B.style.width = ''; B.classList.remove('m-lock'); document.documentElement.classList.remove('m-lock'); window.scrollTo(0, sy); }
+  function open() { var t = document.querySelector('.top'); if (t) document.documentElement.style.setProperty('--m-top', Math.round(t.getBoundingClientRect().bottom) + 'px'); m.hidden = false; lock(); if (burger) burger.setAttribute('aria-expanded', 'true'); }
+  function close() { if (m.hidden) return; m.hidden = true; unlock(); if (burger) burger.setAttribute('aria-expanded', 'false'); }
   document.querySelectorAll('.m-burger,.m-open').forEach(function (b) { b.addEventListener('click', function () { if (m.hidden) open(); else close(); }); });
   m.querySelector('.m-close').addEventListener('click', close);
   m.addEventListener('click', function (e) { if (e.target === m) close(); });
