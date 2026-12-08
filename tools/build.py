@@ -1290,7 +1290,7 @@ def own_videos(cats=None, limit=None):
     if not vs:
         return ""
     return '<div class="ovids">' + "".join(
-        f'<figure><video src="{BASE}/assets/video/{v["file"]}.mp4" poster="{BASE}/assets/video/{v["file"]}.jpg" playsinline loop preload="none" controls aria-label="{e(v["title"])}"></video><figcaption>{e(v["title"])}</figcaption></figure>'
+        f'<figure><video src="{BASE}/assets/video/{v["file"]}.mp4?v=a2" poster="{BASE}/assets/video/{v["file"]}.jpg" playsinline loop preload="none" controls aria-label="{e(v["title"])}"></video><figcaption>{e(v["title"])}</figcaption></figure>'
         for v in vs) + '</div>'
 
 
