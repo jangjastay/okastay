@@ -85,10 +85,25 @@ def img(key, alt, cls="", eager=False, sizes="(max-width:720px) 100vw, 50vw"):
     if not os.path.exists(os.path.join(ROOT, "assets", "img", key + "-s.jpg")):
         print("WARN missing image", key)
         return ""
-    lazy = "" if eager else 'loading="lazy"'
+    lazy = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    w, h = _img_size(key)
+    wh = f'width="{w}" height="{h}" ' if w else ""
     return (f'<img class="{cls}" src="{BASE}/assets/img/{key}-s.jpg" '
             f'srcset="{BASE}/assets/img/{key}-s.jpg 720w, {BASE}/assets/img/{key}.jpg 1600w" sizes="{sizes}" '
-            f'alt="{e(alt)}" {lazy} decoding="async">')
+            f'{wh}alt="{e(alt)}" {lazy} decoding="async">')
+
+
+_IMG_WH = {}
+def _img_size(key):
+    """작은 사진(-s.jpg)의 가로·세로 — 화면이 덜컹거리지 않게(CLS) img에 넣는다."""
+    if key not in _IMG_WH:
+        try:
+            from PIL import Image
+            with Image.open(os.path.join(ROOT, "assets", "img", key + "-s.jpg")) as im:
+                _IMG_WH[key] = im.size
+        except Exception:
+            _IMG_WH[key] = (0, 0)
+    return _IMG_WH[key]
 
 
 def room_checkin(r):
