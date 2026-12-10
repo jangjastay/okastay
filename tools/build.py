@@ -1895,7 +1895,7 @@ def build_camp():
     mix_html = "".join(f'<a class="cat" href="{BASE}{h}">{img(ph, t, sizes="(max-width:760px) 50vw, 16vw")}<div class="cat-t"><b>{e(t)}</b></div></a>' for t, h, ph in mix)
     lslugs = {l["slug"] for l in LANDINGS}
     rel = [(t, h) for t, h in [("청주 캠핑", "/cheongju/cheongju-camping-stay.html"), ("청주 캠프닉", "/cheongju/cheongju-campnic.html"), ("청주 글램핑", "/cheongju/cheongju-glamping.html"),
-                               ("청주 불멍", "/cheongju/cheongju-winter-fire.html"), ("충북 캠핑스테이", "/cheongju/chungbuk-camping-stay.html"), ("대전 근교 캠핑스테이", "/cheongju/daejeon-near-camping-stay.html")]
+                               ("청주 불멍", "/cheongju/cheongju-winter-fire.html"), ("청주 겨울 캠핑", "/cheongju/cheongju-winter-camping.html"), ("청주 차박", "/cheongju/cheongju-car-camping.html")]
            if h.split("/")[-1][:-5] in lslugs]
     rel += [(t["title"].split(" — ")[0], f"/story/{t['slug']}.html") for t in STORIES if t["slug"] in ("cheongju-kids-camping-stay", "dog-camping-first-time", "kids-campfire-safety", "dog-campfire-safety")]
     gal = [k for l, k in D["gallery"] if l in ("캠핑장", "캠핑스테이", "불멍존")][:12]
