@@ -83,13 +83,14 @@
    "/story/pet-pension-manners.html",
    "/story/large-dog-stay-guide.html",
    "/story/pet-pension-weight-limit.html",
-   "/story/dog-1night-schedule.html"
+   "/story/dog-1night-schedule.html",
+   "/cheongju/cheongju-aegyeon-pension.html"
   ],
   "date": "2026-11-17"
  },
  {
   "slug": "cheongju-kids-day-trip",
-  "title": "청주 아이랑 갈만한 곳 — 물놀이·짚라인·모래놀이 하루 코스",
+  "title": "청주 아이랑 갈만한 곳·놀거리 — 물놀이·짚라인·모래놀이 하루",
   "h1": "청주 아이랑 갈만한 곳, 하루 종일 노는 야외 키즈 놀이터",
   "desc": "청주 아이랑 갈만한 곳 찾는다면 — 키즈 물놀이장, 에어바운스, 짚라인, 모래놀이, 물감놀이까지 한곳에서. 부모는 데크존에서 쉬고 아이는 신나게 노는 오카맨션 키즈존.",
   "keywords": [
@@ -131,7 +132,7 @@
    ],
    [
     "부모는 데크존에서 쉬어요",
-    "놀이터가 한눈에 보이는 데크존과 파라솔존에서 아이를 지켜보며 쉴 수 있어요. 숙박 손님은 데크존 4인 25,000원, 파라솔존 4인 15,000원 할인가로 이용할 수 있어요.",
+    "놀이터가 한눈에 보이는 데크·파라솔존에서 아이를 지켜보며 쉴 수 있어요. 요금은 올데이 기준 주중 40,000원, 주말 80,000원이고, 해 질 무렵부터 쓰는 야간은 29,000원부터예요.",
     [
      "day/deck-a",
      "day/parasol2"
@@ -143,6 +144,13 @@
     [
      "cafe/store",
      "cafe/slush"
+    ]
+   ],
+   [
+    "청주 놀거리, 도착 시간에 맞춰 이렇게 골라 보세요",
+    "점심을 먹고 출발하는 가족이라면 오카키즈 오후권(15,000원)으로 짚라인과 모래놀이를 먼저 즐기고, 해가 길게 남은 날엔 오후종일권(20,000원)으로 저녁 무렵까지 이어 가면 돼요. 더운 날 물에 들어가고 싶다면 대형 야외수영장(1인 10,000원, 24개월 미만 무료, 현장결제)을 더하고, 저녁을 먹은 뒤에도 아이 힘이 남아 있으면 야간권(10,000원)으로 한 번 더 놀 수 있어요. 하루 일정이 길어지면 아예 1박으로 바꿔 입실 15:00에 맞춰 와도 좋아요.",
+    [
+     "kids/zipline"
     ]
    ],
    [
@@ -738,7 +746,8 @@
    "/story/senior-dog-travel.html",
    "/story/puppy-first-trip.html",
    "/story/rainy-day-pet-pension.html",
-   "/cheongju/cheongju-dog-friendly-hotel.html"
+   "/cheongju/cheongju-dog-friendly-hotel.html",
+   "/cheongju/cheongju-aegyeon-pension.html"
   ],
   "sources": [],
   "date": "2026-11-18"
@@ -1659,7 +1668,8 @@
    "/story/dog-bbq-food-safety.html",
    "/story/dog-winter-travel.html",
    "/story/pension-bbq-checklist.html",
-   "/story/christmas-dog-pension.html"
+   "/story/christmas-dog-pension.html",
+   "/cheongju/cheongju-glamping.html"
   ],
   "sources": [],
   "date": "2026-11-22"
@@ -2278,7 +2288,8 @@
   "links": [
    "/story/cheongju-day-bbq.html",
    "/story/dog-bbq-food-safety.html",
-   "/story/kids-pension-checklist.html"
+   "/story/kids-pension-checklist.html",
+   "/cheongju/cheongju-glamping.html"
   ],
   "sources": [],
   "date": "2026-11-25"
@@ -3467,7 +3478,8 @@
    "/story/dog-campfire-safety.html",
    "/story/kids-pension-checklist.html",
    "/story/cheongju-winter-pension.html",
-   "/story/cheongju-day-bbq.html"
+   "/story/cheongju-day-bbq.html",
+   "/story/cheongju-kids-day-trip.html"
   ],
   "sources": [],
   "date": "2026-11-30"
@@ -3982,7 +3994,8 @@
    "/rooms/campstay2.html",
    "/reserve.html",
    "/cheongju/cheongju-glamping.html",
-   "/cheongju/cheongju-kids-pension.html"
+   "/cheongju/cheongju-kids-pension.html",
+   "/story/cheongju-kids-day-trip.html"
   ],
   "sources": [
    [
