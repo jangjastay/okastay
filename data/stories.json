@@ -191,7 +191,8 @@
    "/story/daejeon-near-pet-kids-pension.html",
    "/cheongju/cheongju-kids-pension.html",
    "/story/kids-and-dog-travel.html",
-   "/story/year-end-family-pension.html"
+   "/story/year-end-family-pension.html",
+   "/cheongju/cheongju-weekday-pension.html"
   ],
   "date": "2026-11-17"
  },
@@ -286,7 +287,8 @@
    "/story/dog-bbq-food-safety.html",
    "/story/cheongju-winter-pension.html",
    "/story/pension-bbq-checklist.html",
-   "/story/pet-pension-extra-fees.html"
+   "/story/pet-pension-extra-fees.html",
+   "/cheongju/cheongju-weekday-pension.html"
   ],
   "date": "2026-11-17"
  },
@@ -442,7 +444,9 @@
    "/story/dog-winter-travel.html",
    "/story/dog-bbq-food-safety.html",
    "/cheongju/cheongju-warm-pool-pension.html",
-   "/story/cheongju-day-bbq.html"
+   "/story/cheongju-day-bbq.html",
+   "/cheongju/cheongju-winter-date.html",
+   "/story/pension-bbq-checklist.html"
   ],
   "date": "2026-11-17"
  },
@@ -1402,7 +1406,8 @@
    "/story/cheongju-day-bbq.html",
    "/story/pet-pension-manners.html",
    "/story/dog-travel-checklist.html",
-   "/dog/labrador-retriever.html"
+   "/dog/labrador-retriever.html",
+   "/story/pension-bbq-checklist.html"
   ],
   "sources": [
    [
@@ -2262,6 +2267,13 @@
     ]
    ],
    [
+    "야외 바베큐 준비물, 바깥에서 구울 때 하나 더",
+    "야외 바베큐는 바람과 기온이 변수예요. 해가 지면 생각보다 금방 쌀쌀해지니 얇은 겉옷이나 무릎담요를 하나 챙기고, 연기가 옷에 배는 게 신경 쓰이면 갈아입을 상의를 따로 두세요. 머리끈과 손 닦을 수건, 음식을 덮어 둘 뚜껑 있는 용기도 바깥에서 특히 쓸모가 많아요. 오카맨션 야외 바베큐장은 30,000원이고, 날씨가 애매하면 실내 바베큐장(10,000원)으로 바꿔 쓸 수 있는지 예약할 때 함께 물어봐 주세요.",
+    [
+     "day/bbq-outdoor2"
+    ]
+   ],
+   [
     "아이와 함께라면",
     "불 가까이에는 어른 한 명이 꼭 붙어 있고, 아이 자리는 그릴 반대편에 따로 잡아 주세요. 아이용 숟가락·포크와 앞치마, 갈아입을 옷 한 벌을 챙기면 소스나 기름이 튀어도 걱정이 덜해요. 고기가 익는 동안 아이들은 마시멜로를 굽거나 근처 키즈 놀이터에서 놀게 하면 기다리는 시간도 즐거워요.",
     [
@@ -2289,6 +2301,10 @@
    [
     "숯이나 그릴을 가져가야 하나요?",
     "바베큐 장비 대여(10,000원)를 신청하시면 따로 챙기지 않으셔도 돼요."
+   ],
+   [
+    "야외 바베큐 준비물 중 현장에서 사거나 빌릴 수 있는 건 무엇인가요?",
+    "그릴과 숯 같은 장비는 바베큐 장비 대여(10,000원)로, 고기는 간편 고기세트(65,000원)로 해결할 수 있어요. 음료나 간단한 먹거리는 24시 무인 편의점에서 살 수 있어요. 쌈채소나 즐겨 먹는 소스, 겉옷은 집에서 챙겨 오시는 게 좋아요."
    ]
   ],
   "links": [
@@ -2555,7 +2571,8 @@
   "links": [
    "/rooms/301.html",
    "/story/dog-winter-travel.html",
-   "/story/dog-bbq-food-safety.html"
+   "/story/dog-bbq-food-safety.html",
+   "/cheongju/cheongju-winter-date.html"
   ],
   "sources": [
    [
