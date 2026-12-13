@@ -656,6 +656,11 @@ def build_landings():
         faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in L["faq"])
         others = "".join(f'<a href="{BASE}/cheongju/{o["slug"]}.html">{e(o["kw"])}</a>' for o in LANDINGS if o["slug"] != L["slug"])
         rel = [o for o in STORIES if L["topic"] in (o.get("topic"),) or any(w in o["title"] for w in L["kw"].split()[-1:])][:3]
+        core = L["kw"].replace("청주 ", "").replace(" 펜션", "").replace(" ", "")
+        brd = [b for b in BREEDS if len(core) >= 2 and L["topic"] == "pet" and core in b["name"].replace(" ", "")] if core not in ("애견", "강아지") else []
+        brd_html = (f'<h2>견종 가이드</h2><div class="breed-chips">'
+                    + "".join(f'<a class="chip-link" href="{BASE}/dog/{b["slug"]}.html">{e(b["name"])} 성격·여행 팁</a>' for b in brd)
+                    + "</div>") if brd else ""
         mg = L.get("merged") or []
         merged_html = (f'<h2>이렇게 찾아오셔도 오카맨션이에요</h2><div class="faq">'
                        + "".join(f"<details><summary>{e(m['kw'])}</summary><p>{e(m['intro'])}</p></details>" for m in mg)
@@ -671,6 +676,7 @@ def build_landings():
 <section class="sec"><div class="wrap narrow"><h2>자주 묻는 질문</h2><div class="faq">{faq}</div>
 <h2>위치</h2><p>{e(S['address'])} · <a href="https://map.naver.com/p/search/{e(S['name'])}" target="_blank" rel="noopener">네이버 지도</a> · <a href="https://www.google.com/maps/search/?api=1&query={(str(S['lat'])+','+str(S['lng'])) if S.get('lat') and S.get('lng') else urllib.parse.quote(S['address'])}" target="_blank" rel="noopener">구글 지도</a></p>
 {f'<h2>함께 읽어보세요</h2>{story_cards(rel)}' if rel else ''}
+{brd_html}
 {merged_html}
 <h2>다른 검색어로 보기</h2><div class="breed-chips">{others}</div></div></section>"""
         ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": L["title"], "description": L["desc"], "url": f"{S['url']}/cheongju/{L['slug']}.html",
