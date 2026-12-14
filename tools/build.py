@@ -657,7 +657,7 @@ def build_landings():
         others = "".join(f'<a href="{BASE}/cheongju/{o["slug"]}.html">{e(o["kw"])}</a>' for o in LANDINGS if o["slug"] != L["slug"])
         rel = [o for o in STORIES if L["topic"] in (o.get("topic"),) or any(w in o["title"] for w in L["kw"].split()[-1:])][:3]
         core = L["kw"].replace("청주 ", "").replace(" 펜션", "").replace(" ", "")
-        core = {"카발리에": "캐벌리어", "미니핀": "미니어처핀셔"}.get(core, core)  # 검색어 표기 ↔ 견종 가이드 표기
+        core = {"카발리에": "캐벌리어", "미니핀": "미니어처핀셔", "셸티": "셔틀랜드쉽독"}.get(core, core)  # 검색어 표기 ↔ 견종 가이드 표기
         brd = [b for b in BREEDS if len(core) >= 2 and L["topic"] == "pet" and core in b["name"].replace(" ", "")] if core not in ("애견", "강아지") else []
         brd_html = (f'<h2>견종 가이드</h2><div class="breed-chips">'
                     + "".join(f'<a class="chip-link" href="{BASE}/dog/{b["slug"]}.html">{e(b["name"])} 성격·여행 팁</a>' for b in brd)
