@@ -450,7 +450,7 @@ def build_stories():
         faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in s["faq"])
         tp = topic_map.get(s.get("topic"), s.get("topic"))
         rvs = [r for r in D["reviews"] if tp in r.get("topics", [])][:6]
-        names = dict(LINK_NAMES, **{f"/story/{o['slug']}.html": o["h1"] for o in STORIES}, **{f"/dog/{o['slug']}.html": o["name"] + " 여행 가이드" for o in BREEDS}, **{f"/cheongju/{o['slug']}.html": o["h1"].split(" — ")[0] for o in LANDINGS})
+        names = dict(LINK_NAMES, **{f"/story/{o['slug']}.html": o["h1"] for o in STORIES}, **{f"/dog/{o['slug']}.html": o["name"] + " 여행 가이드" for o in BREEDS}, **{f"/cheongju/{o['slug']}.html": o["h1"].split(" — ")[0] for o in LANDINGS}, **{f"/space/{o['slug']}.html": o["h1"] + " 둘러보기" for o in SPACES})
         links = "".join(f'<li><a href="{BASE}{u}">{e(names.get(u, u))}</a></li>' for u in s.get("links", []))
         srcs = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in s.get("sources", []))
         srcs = f'<h2>참고한 자료</h2><ul class="dots">{srcs}</ul><p class="note">운영 시간·요금은 바뀔 수 있으니 방문 전 공식 안내를 확인해 주세요.</p>' if srcs else ""
