@@ -903,7 +903,7 @@ def winter_warm():
     kv = next((v for v in VIDEOS if v["file"].startswith("karaoke")), None)
     karaoke_media = (f'<video src="{BASE}/assets/video/{kv["file"]}.mp4" poster="{BASE}/assets/video/{kv["file"]}.jpg" muted loop playsinline autoplay preload="metadata" aria-label="{e(kv["title"])}"></video>'
                      if kv else img(newest("노래방", "g/indoor-bbq-05"), "오카맨션 실내 바베큐장 노래방", sizes="(max-width:760px) 100vw, 50vw"))
-    tiles = [(karaoke_media, "바베큐장 노래방", "고기 굽고, 노래 부르고. 반짝이는 조명 아래 우리끼리 겨울 파티.", "/day/bbq.html", True),
+    tiles = [(karaoke_media, "실내 바베큐장 노래방", "고기 굽고, 노래 부르고. 추운 날에도 실내 바베큐장에서 우리끼리 파티.", "/day/bbq.html", True),
              (img(newest("실내 벽난로", "g/indoor-bbq-04"), "장작 난로가 있는 실내 바베큐장", sizes="(max-width:760px) 50vw, 25vw"), "장작 난로 실내 바베큐장", "바람 막힌 텐트 안, 장작 난로 곁에서 따뜻하게.", "/day/bbq.html", False),
              (img(newest("불멍존", "g/campfire-zone-07"), "겨울밤 불멍존", sizes="(max-width:760px) 50vw, 25vw"), "겨울밤 불멍", "장작 타는 소리 들으며 마시멜로 하나.", "/day/fire.html", False),
              (img("g/cheongju-warm-pool-04", "밤에도 따뜻한 온수풀", sizes="(max-width:760px) 50vw, 25vw"), "온수풀 & 사우나 텐트", "우리 가족끼리 쓰는 2시간, 따끈하게.", "/day/warm-pool.html", False),
@@ -913,7 +913,7 @@ def winter_warm():
     strip = ("<div class=ww-new><p>새로 올라온 겨울 사진</p><div class=ww-strip>" + "".join(f'<a href="{BASE}/gallery.html#g0">{img(k, "오카맨션 겨울 사진", sizes="140px")}</a>' for k in fresh) + "</div></div>") if len(fresh) >= 4 else ""
     return f"""<section class="sec ww" id="warm-winter"><div class="wrap">
   <div class="h-head"><p class="eyebrow">WARM WINTER · 겨울에도 따뜻하게</p><h2>추운 날일수록, 오카맨션은 따뜻해요</h2>
-  <p class="h-sub">바베큐장 노래방, 장작 난로, 불멍, 온수풀 & 사우나 텐트 — 밖이 추워도 신나게 놀다 가세요.</p></div>
+  <p class="h-sub">실내 바베큐장 노래방, 장작 난로, 불멍, 온수풀 & 사우나 텐트 — 밖이 추워도 신나게 놀다 가세요.</p></div>
   <div class="ww-grid">{cards}</div>{strip}
 </div></section>"""  # 겨울엔 메인에서 숨김 (여름 시즌 상품)
 
@@ -973,6 +973,10 @@ def trip_finder():
 XMAS_LINKS = [("🎄 강아지랑 크리스마스", "/cheongju/cheongju-christmas-dog-pension.html"), ("아이랑 크리스마스", "/cheongju/cheongju-christmas-kids-pension.html"), ("연말 가족여행", "/cheongju/cheongju-year-end-family-trip.html")]
 
 
+KARAOKE = {"spring": "봄엔 실내 바베큐장 노래방에서 고기 굽고 노래까지", "summer": "여름밤엔 야외 노래방에서 신나게",
+           "autumn": "가을엔 실내 바베큐장 노래방에서 우리끼리 파티", "winter": "겨울엔 따뜻한 실내 바베큐장 노래방에서"}
+
+
 def season_block(full=False):
     cs = cur_season()
     pm = {p["slug"]: p for p in D["day_products"]}
@@ -984,6 +988,7 @@ def season_block(full=False):
                    f'<div class="ss-hero">{img(x["photo"], x["name"] + " 오카맨션 — " + x["title"], sizes="(max-width:760px) 100vw, 50vw")}</div>'
                    f'<div class="ss-txt"><p class="ss-k">{e(x["name"])}의 오카</p><h3>{e(x["title"])}</h3><p>{e(x["sub"])}</p>'
                    f'<div class="ss-picks">{picks}</div>'
+                   + f'<a class="ss-kara" href="{BASE}/day/bbq.html">🎤 {KARAOKE[x["key"]]}</a>'
                    + ("".join(f'<a class="chip-link" href="{BASE}{h}">{e(t)} ›</a>' for t, h in XMAS_LINKS) and f'<div class="ss-xmas">' + "".join(f'<a class="chip-link" href="{BASE}{h}">{e(t)} ›</a>' for t, h in XMAS_LINKS) + '</div>' if x["key"] == "winter" and datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).month == 12 else "") +
                    f'<p class="note">계절 추천이에요. 실제 운영 여부와 요금은 방문 날짜 기준으로 예약 때 안내드려요. 확정된 행사는 <a href="{BASE}/news/">소식</a>에 올려요.</p></div></div>')
     return f"""<section class="sec seasons" id="season"><div class="wrap">
@@ -1461,7 +1466,7 @@ def reel_grid(items, kind="reel"):
         f'<figure><iframe src="https://www.instagram.com/{(x[2] if len(x) > 2 else kind)}/{e(x[0])}/embed/" title="오카맨션 인스타그램 영상 — {e(x[1])}" loading="lazy" allowtransparency="true" scrolling="no"></iframe><figcaption>{e(x[1])}</figcaption></figure>'
         for x in items) + '</div>'
 
-GALLERY_CATS = [("겨울 · 노래방 · 크리스마스", ["노래방", "크리스마스", "사우나 텐트", "겨울 풍경"]),
+GALLERY_CATS = [("노래방 · 크리스마스 · 겨울", ["노래방", "야외 노래방", "크리스마스", "사우나 텐트", "겨울 풍경"]),
                 ("객실", ["2층 객실", "301호", "독채 1호", "캠핑스테이"]),
                 ("반려견", ["애견운동장", "애견운동장 야경", "301호 단독 애견운동장", "반려견 수영장", "반려견 포토존", "반려견 어메니티", "반려견과 함께", "반려견과 바베큐", "반려견과 바베큐룸"]),
                 ("아이 · 키즈", ["오카키즈", "키즈 놀이터", "키즈 물놀이장", "짚라인", "에어바운스", "슬라이드 풀", "모래놀이", "물감놀이", "미꾸라지 잡기"]),

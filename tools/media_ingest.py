@@ -24,7 +24,7 @@ VID_EXT = {".mp4", ".mov", ".m4v"}
 # AI 생성·합성·캡처로 보이는 파일명은 올리지 않음(갤러리는 실제 사진만)
 AI_PAT = re.compile(r"assets_task_|remix|simple_compose|aiblurface|완성예상|예상이미지|_AI_|chatgpt|dall|midjourney|sora|모델메인|썸네일|thumbnail|요금표|가격표|메뉴|포스터|screenshot|스크린샷", re.I)
 # 라벨 규칙: 파일명/폴더명 키워드 → 갤러리 분류 (위에서부터 먼저 맞는 것)
-RULES = [("노래방|노래|마이크|karaoke", "노래방"), ("사우나", "사우나 텐트"), ("크리스마스|트리|산타|xmas", "크리스마스"),
+RULES = [("야외.{0,6}(노래방|노래)|(노래방|노래).{0,6}야외", "야외 노래방"), ("노래방|노래|마이크|karaoke", "노래방"), ("사우나", "사우나 텐트"), ("크리스마스|트리|산타|xmas", "크리스마스"),
          ("눈사람|눈썰매|설경|눈오는|snow", "겨울 풍경"), ("짚라인", "짚라인"), ("트램펄|트램폴|방방|에어바운스", "에어바운스"),
          ("온수풀|미온수", "온수풀"), ("불멍|모닥불|화로", "불멍존"), ("난로|벽난로", "실내 벽난로"),
          ("실내바베큐|실내 바베큐|텐트바베큐", "실내 바베큐장"), ("바베큐|bbq|고기", "바베큐"), ("대형수영장|대형풀|성인풀", "대형수영장"),
@@ -32,14 +32,14 @@ RULES = [("노래방|노래|마이크|karaoke", "노래방"), ("사우나", "사
          ("로비", "로비"), ("매점|카페|편의점|커피|치킨|간식", "카페·편의점"), ("파라솔", "파라솔존"), ("데크", "데크존"),
          ("객실|침실|룸", "2층 객실"), ("캠핑", "캠핑장"), ("전경|드론", "전경"), ("모래", "모래놀이"), ("물감", "물감놀이"),
          ("정글짐|놀이터|키즈카페|오카키즈", "키즈 놀이터"), ("물놀이|수영장|풀", "키즈 물놀이장"), ("리뷰|후기", "방문 후기 사진")]
-SLUG = {"노래방": "karaoke-bbq", "사우나 텐트": "sauna-tent", "크리스마스": "christmas", "겨울 풍경": "winter-scene", "짚라인": "kids-zipline",
+SLUG = {"야외 노래방": "outdoor-karaoke", "노래방": "karaoke-bbq", "사우나 텐트": "sauna-tent", "크리스마스": "christmas", "겨울 풍경": "winter-scene", "짚라인": "kids-zipline",
         "에어바운스": "air-bounce", "온수풀": "cheongju-warm-pool", "불멍존": "campfire-zone", "실내 벽난로": "indoor-fireplace",
         "실내 바베큐장": "indoor-bbq", "바베큐": "cheongju-bbq", "대형수영장": "big-pool", "애견운동장": "cheongju-dog-playground",
         "반려견 수영장": "dog-pool", "반려견과 함께": "cheongju-dog-friendly-pension", "로비": "lobby", "카페·편의점": "cafe-store",
         "파라솔존": "parasol-zone", "데크존": "deck-zone", "2층 객실": "room", "캠핑장": "cheongju-campsite", "전경": "okamansion-view",
         "모래놀이": "kids-sand-play", "물감놀이": "kids-paint-play", "키즈 놀이터": "cheongju-kids-playground",
         "키즈 물놀이장": "kids-water-play", "방문 후기 사진": "okamansion-guest-photo", "오카맨션": "okamansion"}
-VCAT = {"노래방": "night", "크리스마스": "fire", "불멍존": "fire", "실내 바베큐장": "bbq", "바베큐": "bbq", "온수풀": "warm-pool",
+VCAT = {"야외 노래방": "night", "노래방": "night", "크리스마스": "fire", "불멍존": "fire", "실내 바베큐장": "bbq", "바베큐": "bbq", "온수풀": "warm-pool",
         "사우나 텐트": "warm-pool", "애견운동장": "pet", "반려견과 함께": "pet", "반려견 수영장": "pet", "키즈 놀이터": "kids",
         "키즈 물놀이장": "kids", "에어바운스": "kids", "대형수영장": "pool", "데크존": "night"}
 
