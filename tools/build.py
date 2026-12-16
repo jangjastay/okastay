@@ -458,7 +458,7 @@ def build_stories():
         srcs = f'<h2>참고한 자료</h2><ul class="dots">{srcs}</ul><p class="note">운영 시간·요금은 바뀔 수 있으니 방문 전 공식 안내를 확인해 주세요.</p>' if srcs else ""
         others = [o for o in STORIES if o["slug"] != s["slug"]][:3]
         kw = "".join(f"<span>{e(k)}</span>" for k in s["keywords"])
-        body = f"""<section class="page-head"><div class="wrap narrow"><p class="eyebrow dark">OKA STORY</p><h1>{e(s['h1'])}</h1><p>{e(s['desc'])}</p></div></section>
+        body = f"""<section class="page-head"><div class="wrap narrow"><p class="eyebrow dark">OKA STORY</p><h1>{e(s['h1'])}</h1><p>{e(s['desc'])}</p>{story_booking_cta(s['slug'])}</div></section>
 <section class="sec pt0"><div class="wrap"><article class="story">{img(s['cover'], s['h1'], eager=True)}{secs}
 <h2>자주 묻는 질문</h2><div class="faq">{faq}</div>
 <h2>함께 보면 좋아요</h2><ul class="dots">{links}<li><a href="{BASE}/reserve.html">직접 예약 신청</a></li></ul>
@@ -670,6 +670,20 @@ def landing_booking_links(landing):
             f'<div class="btn-row">{buttons}</div></div></section>')
 
 
+LANDING_PRIMARY_CTA = {"cheongju-aegyeon-pension":["/rooms/","반려견 동반 객실·요금 보기"],"cheongju-winter-date":["/reserve.html?type=day&amp;product=bbq","당일 바베큐 예약 신청"],"cheongju-company-outing":["/group/","단체 이용·견적 문의"]}
+STORY_BOOKING_CTA = {"cheongju-day-bbq":[["/day/bbq.html","바베큐 시설·요금 보기"],["/reserve.html?type=day&amp;product=bbq","바베큐 예약 신청"]],"cheongju-kids-day-trip":[["/day/kids.html","키즈 시설·운영 안내"],["/reserve.html?type=day&amp;product=kids&amp;with=kids","키즈 이용 예약 신청"]]}
+
+def landing_primary_cta(slug):
+    url, label = LANDING_PRIMARY_CTA.get(slug, ["/reserve.html", "예약 문의"])
+    return f'<a class="btn lg" href="{BASE}{url}">{e(label)}</a>'
+
+def story_booking_cta(slug):
+    links = STORY_BOOKING_CTA.get(slug)
+    if not links:
+        return ""
+    buttons = "".join(f'<a class="btn lg{(" ghost" if i == 0 else "")}" href="{BASE}{url}">{e(label)}</a>' for i, (url,label) in enumerate(links))
+    return f'<div class="hero-cta">{buttons}</div><p class="note">시설 운영·이용 가능 여부는 방문일에 따라 달라집니다. 예약은 확인 연락과 입금 후 확정됩니다.</p>'
+
 def build_landings():
     dmap = {x["slug"]: x for x in D["day_products"]}
     for L in LANDINGS:
@@ -693,7 +707,7 @@ def build_landings():
                        + "".join(f"<details><summary>{e(m['kw'])}</summary><p>{e(m['intro'])}</p></details>" for m in mg)
                        + "</div>") if mg else ""
         body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">{e(L['kw'])}</p><h1>{e(L['h1'])}</h1><p class="lp-intro">{e(L['intro'])}</p>
-<div class="hero-cta"><a class="btn lg" href="{BASE}/reserve.html">예약 문의</a><a class="btn lg ghost" href="tel:{e(S['phone'])}">☎ 전화 예약 {e(S['phone'])}</a></div></div></section>
+<div class="hero-cta">{landing_primary_cta(L["slug"])}<a class="btn lg ghost" href="tel:{e(S['phone'])}">☎ 전화 예약 {e(S['phone'])}</a></div></div></section>
 {landing_booking_links(L)}
 <section class="sec pt0"><div class="wrap">{swipe(L['photos'], L['kw'])}
 <h2>{e(L['kw'])}, 오카맨션은 이래요</h2><div class="lp-pts">{pts}</div></div></section>
