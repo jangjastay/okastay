@@ -646,6 +646,30 @@ _rp = os.path.join(ROOT, "data", "landing_redirects.json")
 REDIRECTS = json.load(open(_rp, encoding="utf-8")) if os.path.exists(_rp) else {}
 
 
+# Priority search landing pages: connect visitors to relevant existing products.
+LANDING_BOOKING_LINKS = {
+    "cheongju-aegyeon-pension": [("반려견 운동장", "/space/dog-agility-yard.html"), ("실내 바베큐", "/day/bbq.html"), ("객실 및 요금", "/rooms/")],
+    "cheongju-winter-date": [("실내 바베큐 요금", "/day/bbq.html"), ("불멍 이용 안내", "/day/fire.html")],
+    "cheongju-kids-day-trip": [("키즈 놀이터·시즌 물놀이", "/day/kids.html"), ("데크·파라솔 공간대여", "/day/deck.html"), ("당일 바베큐", "/day/bbq.html")],
+    "cheongju-glamping": [("캠핑·캠핑스테이 시설과 요금", "/camp/")],
+    "cheongju-company-outing": [("단체대관·인원별 문의", "/group/"), ("실내외 바베큐", "/day/bbq.html"), ("데크·파라솔", "/day/deck.html")],
+    "cheongju-rainy-day-places": [("실내 바베큐 이용 안내", "/day/bbq.html"), ("카페·편의점", "/day/cafe.html"), ("객실 및 요금", "/rooms/")],
+}
+
+
+def landing_booking_links(landing):
+    links = LANDING_BOOKING_LINKS.get(landing["slug"], [])
+    if not links:
+        return ""
+    buttons = "".join(f'<a class="btn ghost" href="{BASE}{url}">{e(label)} ›</a>' for label, url in links)
+    if landing["slug"] in ("cheongju-kids-day-trip", "cheongju-winter-date", "cheongju-rainy-day-places"):
+        buttons += f'<a class="btn" href="{BASE}/reserve.html?type=day">당일 이용 예약 신청</a>'
+    return ('<section class="sec pt0"><div class="wrap narrow"><h2>공식 상품·요금 확인</h2>'
+            '<p>오카맨션 공식 홈페이지에서 시설, 요금 및 이용 조건을 확인하세요. '
+            '시설 운영 여부는 방문 날짜에 따라 달라지며 예약은 확인 연락과 입금 후 확정됩니다.</p>'
+            f'<div class="btn-row">{buttons}</div></div></section>')
+
+
 def build_landings():
     dmap = {x["slug"]: x for x in D["day_products"]}
     for L in LANDINGS:
@@ -670,6 +694,7 @@ def build_landings():
                        + "</div>") if mg else ""
         body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">{e(L['kw'])}</p><h1>{e(L['h1'])}</h1><p class="lp-intro">{e(L['intro'])}</p>
 <div class="hero-cta"><a class="btn lg" href="{BASE}/reserve.html">예약 문의</a><a class="btn lg ghost" href="tel:{e(S['phone'])}">☎ 전화 예약 {e(S['phone'])}</a></div></div></section>
+{landing_booking_links(L)}
 <section class="sec pt0"><div class="wrap">{swipe(L['photos'], L['kw'])}
 <h2>{e(L['kw'])}, 오카맨션은 이래요</h2><div class="lp-pts">{pts}</div></div></section>
 {f'<section class="sec tint"><div class="wrap"><h2>{e(L["kw"])} 객실</h2><div class="h-scroll">{"".join(room_card(r) for r in rooms)}</div><p class="note">{e(POL["pet_rule"])}. {e(POL["large_dog_rule"])}. 입실 {POL["checkin"]} · 퇴실 {POL["checkout"]}.</p></div></section>' if rooms else ''}
@@ -809,7 +834,7 @@ def hero_slides():
         out.append(f"""<div class="hs-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} / {n}" id="hs-{i + 1}">
     <picture class="hm-pic"><source media="(max-width:760px)" srcset="{BASE}/assets/img/{x['mobile']}-s.jpg 720w, {BASE}/assets/img/{x['mobile']}.jpg 900w" sizes="100vw" width="{mw}" height="{mh}">
     <img class="hm-img" src="{BASE}/assets/img/{x['pc']}.jpg" srcset="{BASE}/assets/img/{x['pc']}-s.jpg 720w, {BASE}/assets/img/{x['pc']}.jpg 1600w" sizes="100vw" width="{pw}" height="{ph}" alt="{e(x['alt'])}" {load} decoding="async"></picture>{vid}
-    <div class="wrap hm-in"><p class="hm-t">{title}</p>{"<h1 class=sr-only>청주 미원 · 옥화 애견동반 · 키즈 펜션 오카맨션</h1>" if i == 0 else ""}
+    <div class="wrap hm-in"><p class="hm-t">{title}</p>{"<h1 class=sr-only>청주 미원 · 옥화 오카맨션·오카키즈 — 당일 가족여행과 애견동반 펜션</h1>" if i == 0 else ""}
     <a class="hm-cta" href="{href}"{' tabindex="-1"' if i else ''}><span>{e(t['cta'])}</span></a></div>
   </div>""")
         dots.append(f'<button type="button" class="hs-dot" aria-label="{i + 1}번째 장면"{" aria-current=true" if i == 0 else ""}></button>')
@@ -834,7 +859,7 @@ def hero_html():
   {img(cs['photo'], '오카맨션 ' + cs['name'] + ' — ' + cs['title'], 'hero-bg', eager=True, sizes='100vw')}
   <div class="hero-shade"></div>
   <div class="wrap hero-in">
-    <h1 class="eyebrow">청주 미원 · 옥화 — 애견동반 · 키즈 펜션 오카맨션</h1>
+    <h1 class="eyebrow">청주 미원 · 옥화 오카맨션·오카키즈 — 당일 가족여행과 애견동반 펜션</h1>
     <p class="hero-t">{e(cs['title'])}</p>
     <p class="lead">누구와 와도, 오카. 한나절도, 하루도, 하룻밤도.</p>
     <div class="hero-cta"><a class="btn lg" href="#find">체험 찾아보기</a></div>
@@ -856,7 +881,7 @@ def hero_html():
     <p class="hm-script">{e(h['script'])}</p>
     <p class="hm-t">{title}</p>
     <p class="hm-sub">{e(h['sub'])}</p>
-    <h1 class="hm-h1">청주 미원 · 옥화 — 애견동반 · 키즈 펜션 오카맨션</h1>
+    <h1 class="hm-h1">청주 미원 · 옥화 오카맨션·오카키즈 — 당일 가족여행과 애견동반 펜션</h1>
     <a class="hm-cta" href="#find">{e(h['cta'])}</a>
   </div>
 </section>"""
@@ -1202,7 +1227,8 @@ def build_index():
 </div></section>
 """
     body = winter_home(reorder_home(body))
-    layout("/", f"{S['name']} | 청주 애견동반 펜션 · 키즈 수영장 · 당일 바베큐 — {S['slogan']}", S["description"], body,
+    layout("/", f"{S['name']}·오카키즈 | 청주 애견동반 펜션 · 당일 가족여행 · 키즈·캠핑",
+           "청주 미원·옥화 오카맨션 공식 홈페이지. 숙박 없이 즐기는 키즈 체험, 반려견 운동장, 바베큐·불멍, 공간대여와 캠핑·숙박의 요금 및 이용 조건을 확인하고 예약 신청하세요.", body,
            jsonld=faq_ld)
 
 
