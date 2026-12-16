@@ -799,9 +799,14 @@ def hero_slides():
         tag = "h1" if i == 0 else "p"
         href = t["href"] if t["href"].startswith("#") else BASE + t["href"]
         title = "<br>".join(e(v) for v in t["title"].split("\n"))
+        vid = ""
+        if x.get("video"):
+            v = BASE + "/assets/video/" + x["video"]
+            vid = (f'<video class="hm-vid" muted loop playsinline preload="none" aria-label="{e(x["alt"])}" '
+                   f'data-pc="{v}.mp4" data-mo="{v}-m.mp4" width="{pw}" height="{ph}"></video>')
         out.append(f"""<div class="hs-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} / {n}" id="hs-{i + 1}">
     <picture class="hm-pic"><source media="(max-width:760px)" srcset="{BASE}/assets/img/{x['mobile']}-s.jpg 720w, {BASE}/assets/img/{x['mobile']}.jpg 900w" sizes="100vw" width="{mw}" height="{mh}">
-    <img class="hm-img" src="{BASE}/assets/img/{x['pc']}.jpg" srcset="{BASE}/assets/img/{x['pc']}-s.jpg 720w, {BASE}/assets/img/{x['pc']}.jpg 1600w" sizes="100vw" width="{pw}" height="{ph}" alt="{e(x['alt'])}" {load} decoding="async"></picture>
+    <img class="hm-img" src="{BASE}/assets/img/{x['pc']}.jpg" srcset="{BASE}/assets/img/{x['pc']}-s.jpg 720w, {BASE}/assets/img/{x['pc']}.jpg 1600w" sizes="100vw" width="{pw}" height="{ph}" alt="{e(x['alt'])}" {load} decoding="async"></picture>{vid}
     <div class="wrap hm-in"><p class="hm-t">{title}</p>{"<h1 class=sr-only>청주 미원 · 옥화 애견동반 · 키즈 펜션 오카맨션</h1>" if i == 0 else ""}
     <a class="hm-cta" href="{href}"{' tabindex="-1"' if i else ''}><span>{e(t['cta'])}</span></a></div>
   </div>""")

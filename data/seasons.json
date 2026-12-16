@@ -144,12 +144,29 @@
     "alt": "따뜻한 온수풀에서 노는 아이들 — 오카맨션"
    },
    {
+    "pc": "site/w6",
+    "mobile": "site/w6-m",
+    "title": "장작 사우나 텐트에서,\n몸까지 노곤노곤.",
+    "cta": "온수풀 & 사우나 보기",
+    "href": "/day/warm-pool.html",
+    "alt": "화목 난로가 있는 사우나 텐트 내부 (완성 예상 이미지)"
+   },
+   {
     "pc": "site/w4",
     "mobile": "site/w4-m",
     "title": "장작 난로 곁에서,\n강아지와 함께 바베큐.",
     "cta": "실내 바베큐장 보기",
     "href": "/day/bbq.html",
     "alt": "장작 난로가 있는 실내 바베큐장의 반려견 — 오카맨션"
+   },
+   {
+    "pc": "site/w7",
+    "mobile": "site/w7-m",
+    "video": "hero-karaoke",
+    "title": "미러볼 아래 노래 한 곡,\n우리끼리 신나는 밤.",
+    "cta": "바베큐장 노래방 보기",
+    "href": "/day/bbq.html",
+    "alt": "미러볼 조명이 반짝이는 오카맨션 노래방 바베큐장 밤 풍경"
    },
    {
     "pc": "site/w5",

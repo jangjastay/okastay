@@ -975,3 +975,8 @@ html.m-lock{overscroll-behavior:none}body.m-lock{overflow:hidden}
 @media(max-width:760px){.ww-grid{gap:10px}.ww-c.big .ww-m{aspect-ratio:4/5}.ww-t{padding:12px}.ww-t span{font-size:.8rem}.ww-c:not(.big) .ww-t span{display:none}}
 .ss-kara{display:inline-flex;align-items:center;gap:6px;margin:12px 0 4px;padding:9px 14px;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;font-size:.92rem;text-decoration:none}
 .ss-kara:hover{background:#1A2A20}
+/* 슬라이드 영상(노래방): 사진 위에 영상이 덮이고, 재생 전엔 같은 장면 사진이 보임 */
+.hsx .hs-slide{position:relative}
+.hsx .hm-vid{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .4s}
+.hsx .hm-vid.on{opacity:1}
+@media(max-width:760px){.hsx .hm-vid{height:auto;aspect-ratio:3/4;object-fit:contain}}

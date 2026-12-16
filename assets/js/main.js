@@ -351,3 +351,11 @@ document.addEventListener('play', function (ev) {
   hs.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') nav(cur + 1); if (e.key === 'ArrowLeft') nav(cur - 1); });
   go(0); play();
 })();
+/* 슬라이드 영상: 화면 크기에 맞는 파일을 골라 보일 때만 재생 */
+(function(){var vs=document.querySelectorAll('.hsx .hm-vid');if(!vs.length)return;
+var mo=window.matchMedia('(max-width:760px)').matches;
+vs.forEach(function(v){var src=mo?v.dataset.mo:v.dataset.pc;
+  var go=function(){if(!v.src){v.src=src;}v.play().then(function(){v.classList.add('on')}).catch(function(){})};
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)go();else v.pause()})},{threshold:.3}).observe(v.closest('.hs-slide'))}
+  else go();});
+})();
