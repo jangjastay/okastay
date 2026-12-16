@@ -1,0 +1,48 @@
+name: Daily publish (예약 글 하루 1편 공개)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "10 15 * * *"   # 매일 00:10 KST — 그날 날짜의 글(data/stories.json)이 열린다
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: Build site
+        run: python3 tools/build.py
+      - name: Commit and push
+        id: commit
+        run: |
+          git config user.name jangjastay
+          git config user.email jangjastay@users.noreply.github.com
+          git add -A
+          if git diff --cached --quiet; then echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "오늘의 글 공개 ($(TZ=Asia/Seoul date +%F))"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=1" >> "$GITHUB_OUTPUT"
+      - name: Notify Naver and Bing (IndexNow)
+        if: steps.commit.outputs.changed == '1'
+        run: |
+          sleep 90
+          python3 - <<'PY'
+          import json, datetime, urllib.request, urllib.error
+          key = json.load(open("data/site.json"))["site"].get("indexnow_key", "")
+          today = (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).date().isoformat()
+          new = [s["slug"] for s in json.load(open("data/stories.json")) if s.get("date") == today]
+          urls = [f"https://okastay.kr/story/{s}.html" for s in new] + ["https://okastay.kr/story/", "https://okastay.kr/sitemap.xml"]
+          if not key or not new:
+              print("nothing to ping"); raise SystemExit(0)
+          body = json.dumps({"host": "okastay.kr", "key": key, "keyLocation": f"https://okastay.kr/{key}.txt", "urlList": urls}).encode()
+          for ep in ["https://api.indexnow.org/indexnow", "https://searchadvisor.naver.com/indexnow"]:
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(ep, data=body, headers={"Content-Type": "application/json; charset=utf-8"}), timeout=30)
+                  print(ep, r.status, urls)
+              except urllib.error.HTTPError as ex:
+                  print(ep, "error", ex.code)
+              except Exception as ex:
+                  print(ep, "error", ex)
+          PY

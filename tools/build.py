@@ -427,7 +427,9 @@ def breadcrumb(items):
 
 
 # ---------- 이야기(SEO 글) ----------
-STORIES = json.load(open(os.path.join(ROOT, "data", "stories.json"), encoding="utf-8"))
+# 날짜가 오늘(한국 시간) 이후인 글은 그날이 될 때까지 공개하지 않는다 — 매일 자동 빌드로 하루 1편씩 열린다.
+TODAY_KST = (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).date().isoformat()
+STORIES = [s for s in json.load(open(os.path.join(ROOT, "data", "stories.json"), encoding="utf-8")) if s.get("date", "") <= TODAY_KST]
 LINK_NAMES = {"/rooms/301.html": "301호 단독 애견운동장 객실", "/day/bbq.html": "바베큐 안내", "/reviews.html": "실제 이용 후기",
               "/day/kids.html": "키즈 놀이터 · 물놀이장", "/day/pool.html": "대형 야외수영장", "/day/deck.html": "데크존 · 파라솔존",
               "/day/warm-pool.html": "온수풀 대여", "/day/fire.html": "불멍", "/rooms/": "객실 안내", "/guide.html": "이용안내 · 오시는 길",
