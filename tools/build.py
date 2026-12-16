@@ -732,7 +732,7 @@ def home_news():
     bl = [b for b in NEWS["blog"] if not NEWS_BAN.search(b["title"])][:4]
     if not ns and not bl:
         return ""
-    lis = "".join(f'<li><time>{b["date"].replace("-", ".")}</time>{e(b["title"])}</li>' for b in bl)
+    lis = "".join(f'<li><time>{b["date"].replace("-", ".")}</time>' + (f'<a href="{e(b["url"])}" target="_blank" rel="noopener">{e(b["title"])}</a>' if b.get("url") else e(b["title"])) + '</li>' for b in bl)
     return f"""<section class="sec"><div class="wrap">
   <div class="h-head row"><div><p class="eyebrow dark">NEWS</p><h2>오카맨션 소식</h2><p class="h-sub">이벤트 · 알림 · 블로그 새 글</p></div><a class="more" href="{BASE}/news/">전체 보기 ›</a></div>
   <div class="nw-home">{"".join(news_card(n, full=False) for n in ns)}<ul class="nw-blog">{lis}</ul></div>
@@ -890,7 +890,32 @@ WINTER_PICKS = [("크리스마스 포토존", "g/pet-photozone-05"), ("불멍존
                 ("크리스마스 텐트", "g/indoor-bbq-05"), ("반려견과 함께", "g/cheongju-dog-friendly-pension-25"), ("불멍존", "g/campfire-zone-03"),
                 ("애견운동장 야경", "g/cheongju-dog-playground-night-09"), ("온수풀", "g/cheongju-warm-pool-04"), ("데크존 야경", "g/deck-zone-night-40"),
                 ("반려견 포토존", "g/pet-photozone-07"), ("반려견과 함께", "g/cheongju-dog-friendly-pension-24")]
-SUMMER_ONLY = {"pool"}  # 겨울엔 메인에서 숨김 (여름 시즌 상품)
+SUMMER_ONLY = {"pool"}
+WINTER_LABELS = {"노래방", "크리스마스", "사우나 텐트", "겨울 풍경", "불멍존", "실내 바베큐장", "실내 벽난로"}
+
+
+def winter_warm():
+    """겨울에만: 바베큐장 노래방 · 장작 난로 · 불멍 · 온수풀&사우나 — 실내에서도 따뜻하게 노는 오카맨션."""
+    if not is_winter():
+        return ""
+    g = D["gallery"][::-1]
+    newest = lambda lab, dflt: next((k for l, k in g if l == lab), dflt)
+    kv = next((v for v in VIDEOS if v["file"].startswith("karaoke")), None)
+    karaoke_media = (f'<video src="{BASE}/assets/video/{kv["file"]}.mp4" poster="{BASE}/assets/video/{kv["file"]}.jpg" muted loop playsinline autoplay preload="metadata" aria-label="{e(kv["title"])}"></video>'
+                     if kv else img(newest("노래방", "g/indoor-bbq-05"), "오카맨션 실내 바베큐장 노래방", sizes="(max-width:760px) 100vw, 50vw"))
+    tiles = [(karaoke_media, "바베큐장 노래방", "고기 굽고, 노래 부르고. 반짝이는 조명 아래 우리끼리 겨울 파티.", "/day/bbq.html", True),
+             (img(newest("실내 벽난로", "g/indoor-bbq-04"), "장작 난로가 있는 실내 바베큐장", sizes="(max-width:760px) 50vw, 25vw"), "장작 난로 실내 바베큐장", "바람 막힌 텐트 안, 장작 난로 곁에서 따뜻하게.", "/day/bbq.html", False),
+             (img(newest("불멍존", "g/campfire-zone-07"), "겨울밤 불멍존", sizes="(max-width:760px) 50vw, 25vw"), "겨울밤 불멍", "장작 타는 소리 들으며 마시멜로 하나.", "/day/fire.html", False),
+             (img("g/cheongju-warm-pool-04", "밤에도 따뜻한 온수풀", sizes="(max-width:760px) 50vw, 25vw"), "온수풀 & 사우나 텐트", "우리 가족끼리 쓰는 2시간, 따끈하게.", "/day/warm-pool.html", False),
+             (img(newest("크리스마스", "g/pet-photozone-05"), "크리스마스 포토존", sizes="(max-width:760px) 50vw, 25vw"), "크리스마스 포토존", "트리 앞에서 강아지와 올겨울 사진 한 장.", "/gallery.html#g0", False)]
+    cards = "".join(f'<a class="ww-c{" big" if big else ""}" href="{BASE}{h}"><div class="ww-m">{m}</div><div class="ww-t"><b>{e(t)}</b><span>{e(d)}</span></div></a>' for m, t, d, h, big in tiles)
+    fresh = [k for l, k in g if l in WINTER_LABELS][:8]
+    strip = ("<div class=ww-new><p>새로 올라온 겨울 사진</p><div class=ww-strip>" + "".join(f'<a href="{BASE}/gallery.html#g0">{img(k, "오카맨션 겨울 사진", sizes="140px")}</a>' for k in fresh) + "</div></div>") if len(fresh) >= 4 else ""
+    return f"""<section class="sec ww" id="warm-winter"><div class="wrap">
+  <div class="h-head"><p class="eyebrow">WARM WINTER · 겨울에도 따뜻하게</p><h2>추운 날일수록, 오카맨션은 따뜻해요</h2>
+  <p class="h-sub">바베큐장 노래방, 장작 난로, 불멍, 온수풀 & 사우나 텐트 — 밖이 추워도 신나게 놀다 가세요.</p></div>
+  <div class="ww-grid">{cards}</div>{strip}
+</div></section>"""  # 겨울엔 메인에서 숨김 (여름 시즌 상품)
 
 
 def home_vids():
@@ -1014,7 +1039,11 @@ def build_index():
         for t, ph, gc, link, sub, tp in cats)
     picks = D["gallery"][::-1][:11]
     if is_winter():
-        picks = [x for x in WINTER_PICKS if os.path.exists(os.path.join(ROOT, "assets", "img", x[1] + "-s.jpg"))][:11]
+        seen, picks = set(), []
+        for lb, k in [x for x in D["gallery"][::-1] if x[0] in WINTER_LABELS][:30] + WINTER_PICKS:
+            if k not in seen and os.path.exists(os.path.join(ROOT, "assets", "img", k + "-s.jpg")):
+                seen.add(k); picks.append((lb, k))
+        picks = picks[:11]
     photo_tiles = "".join(f'<button class="mh-{i}" data-full="{BASE}/assets/img/{k}.jpg" aria-label="{e(lb)} 사진 크게 보기">{img(k, lb + " - 청주 애견펜션 오카맨션 실제 사진", sizes="(max-width:760px) 50vw, 20vw")}</button>' for i, (lb, k) in enumerate(picks))
     rooms = "".join(room_card(r) for r in D["rooms"])
     days = "".join(day_card(p) for p in D["day_products"] if not (is_winter() and p["slug"] in SUMMER_ONLY))
@@ -1030,6 +1059,7 @@ def build_index():
     body = f"""
 {hero_html()}
 {trip_finder()}
+{winter_warm()}
 {season_block()}
 {stay_two()}
 
@@ -1431,13 +1461,14 @@ def reel_grid(items, kind="reel"):
         f'<figure><iframe src="https://www.instagram.com/{(x[2] if len(x) > 2 else kind)}/{e(x[0])}/embed/" title="오카맨션 인스타그램 영상 — {e(x[1])}" loading="lazy" allowtransparency="true" scrolling="no"></iframe><figcaption>{e(x[1])}</figcaption></figure>'
         for x in items) + '</div>'
 
-GALLERY_CATS = [("객실", ["2층 객실", "301호", "독채 1호", "캠핑스테이"]),
+GALLERY_CATS = [("겨울 · 노래방 · 크리스마스", ["노래방", "크리스마스", "사우나 텐트", "겨울 풍경"]),
+                ("객실", ["2층 객실", "301호", "독채 1호", "캠핑스테이"]),
                 ("반려견", ["애견운동장", "애견운동장 야경", "301호 단독 애견운동장", "반려견 수영장", "반려견 포토존", "반려견 어메니티", "반려견과 함께", "반려견과 바베큐", "반려견과 바베큐룸"]),
                 ("아이 · 키즈", ["오카키즈", "키즈 놀이터", "키즈 물놀이장", "짚라인", "에어바운스", "슬라이드 풀", "모래놀이", "물감놀이", "미꾸라지 잡기"]),
                 ("수영장 · 데크", ["대형수영장", "온수풀", "파라솔존", "데크존", "데크존 야경"]),
                 ("바베큐 · 불멍", ["바베큐", "야외 바베큐", "실내 바베큐장", "독채 전용 바베큐", "불멍존", "실내 벽난로"]),
                 ("카페 · 공용 공간", ["로비", "카페·편의점", "슬러시", "보드게임"]),
-                ("전경 · 캠핑장 · 주변", ["방문 후기 사진", "전경", "입구", "캠핑장", "캠핑장 야경", "바람개비길", "주변 풍경"])]
+                ("전경 · 캠핑장 · 주변", ["방문 후기 사진", "전경", "입구", "캠핑장", "캠핑장 야경", "바람개비길", "주변 풍경", "오카맨션"])]
 
 
 def build_gallery():
@@ -1722,7 +1753,7 @@ def build_news():
         years.setdefault(b["date"][:4], []).append(b)
     blog_html = "".join(
         f'<details class="nw-year"{" open" if i == 0 else ""}><summary>{y}년 블로그 글 {len(v)}개</summary><ul class="nw-blog">'
-        + "".join(f'<li><time>{x["date"][5:].replace("-", ".")}</time>{e(x["title"])}</li>' for x in v) + "</ul></details>"
+        + "".join(f'<li><time>{x["date"][5:].replace("-", ".")}</time>' + (f'<a href="{e(x["url"])}" target="_blank" rel="noopener">{e(x["title"])}</a>' if x.get("url") else e(x["title"])) + '</li>' for x in v) + "</ul></details>"
         for i, (y, v) in enumerate(sorted(years.items(), reverse=True)))
     body = f"""<section class="page-head"><div class="wrap narrow"><p class="eyebrow dark">NEWS</p><h1>오카맨션 소식 — 이벤트 · 알림 · 블로그</h1>
 <p>청주 애견펜션·키즈펜션 오카맨션과 오카키즈의 소식이에요. 네이버 지도에 올린 소식과 공식 블로그 글을 한곳에 모았어요. 지난 이벤트는 지금 진행하지 않을 수 있으니 예약 전에 꼭 문의해 주세요.</p></div></section>

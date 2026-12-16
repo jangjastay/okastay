@@ -1,0 +1,26 @@
+name: Naver blog sync
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 23 * * *"   # 매일 08:41 KST
+    - cron: "41 10 * * *"   # 매일 19:41 KST
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: 블로그 최신 글 가져오기
+        run: python3 tools/blog_sync.py
+      - name: 사이트 다시 만들기 · 올리기
+        run: |
+          git diff --quiet data/news.json && exit 0
+          python3 tools/build.py
+          git config user.name jangjastay
+          git config user.email jangjastay@users.noreply.github.com
+          git add -A
+          git commit -m "블로그 최신 글 반영"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -954,3 +954,22 @@ html.m-lock{overscroll-behavior:none}body.m-lock{overflow:hidden}
   .hsx .hs-arw{top:66.6vw;z-index:4}
   .hsx .hs-bar{bottom:14px;z-index:4}
 }
+/* 겨울에도 따뜻하게 (12~2월) */
+.ww{background:#1B130E;color:#F6EEE2}
+.ww .eyebrow{color:#E2BE78}.ww h2{color:#FAF4E8}.ww .h-sub{color:#D9CBB7}
+.ww-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:14px}
+.ww-c{position:relative;display:block;border-radius:16px;overflow:hidden;text-decoration:none;color:#FAF4E8;background:#2A1E16}
+.ww-c.big{grid-row:span 2}
+.ww-m{aspect-ratio:4/3;overflow:hidden}.ww-c.big .ww-m{aspect-ratio:auto;height:100%;min-height:420px}
+.ww-m img,.ww-m video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.ww-c:hover .ww-m img,.ww-c:hover .ww-m video{transform:scale(1.04)}
+.ww-t{position:absolute;left:0;right:0;bottom:0;padding:16px 16px 14px;background:linear-gradient(180deg,rgba(20,13,9,0),rgba(20,13,9,.88));display:flex;flex-direction:column;gap:3px}
+.ww-t b{font-size:1.08rem}.ww-t span{font-size:.88rem;color:#E8DCCA}
+.ww-c.big .ww-t b{font-size:1.4rem}
+.ww-grid>.ww-c:nth-child(n+4){display:block}
+.ww-grid{grid-template-areas:none}
+.ww-new{margin-top:22px}.ww-new p{font-weight:800;color:#E2BE78;margin:0 0 8px}
+.ww-strip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.ww-strip::-webkit-scrollbar{display:none}
+.ww-strip a{flex:0 0 140px;aspect-ratio:1;border-radius:10px;overflow:hidden}.ww-strip img{width:100%;height:100%;object-fit:cover}
+@media(max-width:1100px){.ww-grid{grid-template-columns:1fr 1fr}.ww-c.big{grid-column:span 2;grid-row:auto}.ww-c.big .ww-m{min-height:0;aspect-ratio:16/10}}
+@media(max-width:760px){.ww-grid{gap:10px}.ww-c.big .ww-m{aspect-ratio:4/5}.ww-t{padding:12px}.ww-t span{font-size:.8rem}.ww-c:not(.big) .ww-t span{display:none}}
