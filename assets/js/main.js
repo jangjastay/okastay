@@ -170,6 +170,13 @@
     var C = window.OKA || {};
     if (!C.appsScriptUrl || navigator.webdriver || /bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent)) return;
     if (location.pathname.indexOf('/admin') === 0 || localStorage.getItem('oka_admin_key')) return;  // 사장님·직원 방문 제외
+    // 명시적으로 표시한 점검 접속은 해당 탭에서만 통계 제외. 기존 기록은 변경하지 않음.
+    try {
+      var testMode = new URLSearchParams(location.search).get('oka_test');
+      if (testMode === '1') sessionStorage.setItem('oka_test_mode', '1');
+      if (testMode === '0') sessionStorage.removeItem('oka_test_mode');
+      if (testMode === '1' || sessionStorage.getItem('oka_test_mode') === '1') return;
+    } catch (e) { }
     var day = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
     var vid = localStorage.getItem('oka_vid');
     if (!vid) { vid = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)); localStorage.setItem('oka_vid', vid); }

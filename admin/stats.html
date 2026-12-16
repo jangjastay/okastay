@@ -65,7 +65,7 @@ function kday(d){return d.slice(5).replace('-','/')}
 function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
 function adsCard(){
   var a=data.ads||[],tm=data.adsTerms||[],gv=data.visits.filter(function(x){return x.s==='구글 광고'}).length;
-  if(!a.length&&!tm.length)return '<div class="card"><h2>구글 광고</h2><p class="muted">아직 광고 실적이 없어요. 광고가 노출되기 시작하면 매시간 자동으로 채워져요.</p><p>광고로 들어온 방문자: <b>'+gv+'</b>명</p></div>';
+  if(!a.length&&!tm.length)return '<div class="card"><h2>구글 광고</h2><p class="muted">연결된 광고 실적 자료가 없습니다. 광고 집행 여부와 실제 지출은 Google Ads에서 확인하세요.</p><p>광고로 들어온 방문자: <b>'+gv+'</b>명</p></div>';
   var imp=0,clk=0,cost=0,conv=0;a.forEach(function(x){imp+=x.imp;clk+=x.clk;cost+=x.cost;conv+=x.conv});
   var ctr=imp?clk*100/imp:0,cpc=clk?cost/clk:0,cpa=conv?cost/conv:0,req=data.requests.length,cpv=gv?cost/gv:0;
   function grade(v,good,ok,rev){if(!v)return '<span class="muted">데이터 부족</span>';var g=rev?(v<=good?2:v<=ok?1:0):(v>=good?2:v>=ok?1:0);return ['<b style="color:#c94a3d">나쁨</b>','<b style="color:#d9703a">보통</b>','<b style="color:#2f8f5b">좋음</b>'][g]}
@@ -111,7 +111,7 @@ function render(){
   var refs=count(v.filter(function(x){return x.r}),function(x){try{var u=new URL(x.r);return u.hostname.replace(/^www\./,'')+u.pathname.slice(0,30)}catch(e){return x.r}});
   var g='';
   if(gsc&&gsc.queries){var imp=0,cl=0;gsc.queries.forEach(function(x){imp+=x.impressions||0;cl+=x.clicks||0});
-    g='<div class="card"><h2>구글 검색 노출 (서치콘솔, '+esc(gsc.updated||'')+' 기준 최근 28일)</h2><p>노출 <b>'+imp+'</b>회 · 클릭 <b>'+cl+'</b>회</p><table><tr><th>검색어</th><th class="r">노출</th><th class="r">클릭</th><th class="r">순위</th></tr>'+
+    g='<div class="card"><h2>구글 검색어 상세 (저장 자료: '+esc(gsc.updated||'')+')</h2><p>저장된 검색어 행의 노출 합계 <b>'+imp+'</b>회 · 클릭 합계 <b>'+cl+'</b>회</p><p class="muted">사이트 전체 실적이 아닙니다. 비공개 검색어·페이지별 중복 집계 등의 차이가 있을 수 있으며, 자동 갱신이 확인되지 않은 자료입니다. 전체 실적은 <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Search Console</a>에서 확인하세요.</p><table><tr><th>검색어</th><th class="r">노출</th><th class="r">클릭</th><th class="r">순위</th></tr>'+
     gsc.queries.slice(0,15).map(function(x){return '<tr><td>'+esc(x.query)+'<div class="muted">'+esc((x.page||'').replace('https://okastay.kr',''))+'</div></td><td class="r">'+x.impressions+'</td><td class="r">'+x.clicks+'</td><td class="r">'+(x.position||'')+'</td></tr>'}).join('')+'</table></div>'}
   app.innerHTML='<header><b>방문 통계</b><span class="sp"></span><a href="/admin/">예약 관리</a><button id="rf">새로고침</button></header><main>'+
    '<div class="per">'+[[1,'오늘'],[7,'7일'],[30,'30일'],[90,'90일']].map(function(p){return '<button data-d="'+p[0]+'" class="'+(p[0]===days?'on':'')+'">'+p[1]+'</button>'}).join('')+'</div>'+
@@ -123,7 +123,7 @@ function render(){
    channelSalesCard()+adsCard()+g+
    '<div class="card"><h2>최근 방문 기록</h2><table><tr><th>날짜</th><th>방문자</th><th>유입</th><th>첫 페이지</th></tr>'+
    v.slice(-80).reverse().map(function(x){return '<tr><td>'+kday(x.d)+' '+esc(x.t)+'</td><td>#'+esc(x.v)+' <span class="muted">'+esc(x.m)+'</span></td><td>'+esc(x.s)+(x.q?'<div class="muted">"'+esc(x.q)+'"</div>':'')+'</td><td>'+esc(x.p)+'</td></tr>'}).join('')+'</table>'+
-   '<p class="muted">방문자는 이름·전화번호 없이 기기마다 만든 임의 번호(끝 4자리)로만 구분해요. 사장님·직원이 관리자 화면에 로그인한 기기는 집계에서 빠져요.</p></div></main>';
+   '<p class="muted">방문자는 이름·전화번호 없이 기기마다 만든 임의 번호(끝 4자리)로만 구분해요. 사장님·직원이 관리자 화면에 로그인한 기기와 명시적인 점검 모드 접속은 집계에서 제외됩니다.</p></div></main>';
   [].forEach.call(document.querySelectorAll('.per button'),function(b){b.onclick=function(){days=+b.dataset.d;load()}});
   document.getElementById('rf').onclick=load;
 }
