@@ -66,6 +66,41 @@ function ensure_(ss, name, head) {
   return sh;
 }
 
+// 별도 마이그레이션: 기존 A~U 열과 고객 데이터는 건드리지 않는다.
+var ATTR_HEAD = ['예약유입', '실제입금액'];
+var ATTR_SOURCES = ['ChatGPT(일반)','ChatGPT 광고','구글','구글 광고','구글 비즈니스','네이버','네이버 검색','네이버 블로그','네이버 플레이스','네이버 지도','빙','인스타그램','페이스북','유튜브','당근','카카오','다음','앱(홈 화면)','직접','기타','미분류'];
+function attributionReady_(sh) {
+  if (!sh || sh.getMaxColumns() < 23) return false;
+  var h = sh.getRange(1, 22, 1, 2).getValues()[0];
+  return h[0] === ATTR_HEAD[0] && h[1] === ATTR_HEAD[1];
+}
+function setupAttribution() {
+  var sh = book_().getSheetByName(SHEET_REQ);
+  if (!sh) throw new Error('기존 예약신청 시트를 확인하세요.');
+  if (attributionReady_(sh)) return;
+  if (sh.getLastColumn() > 21) throw new Error('V열 이후 기존 데이터가 있습니다. 덮어쓰지 않습니다.');
+  if (sh.getMaxColumns() < 23) sh.insertColumnsAfter(sh.getMaxColumns(), 23 - sh.getMaxColumns());
+  sh.getRange(1, 22, 1, 2).setValues([ATTR_HEAD]).setFontWeight('bold');
+  sh.getRange('W2:W').setNumberFormat('#,##0');
+}
+function cleanSource_(v) {
+  return ATTR_SOURCES.indexOf(v) >= 0 ? v : '미분류';
+}
+function channelSales_(rows, since) {
+  var out = Object.create(null);
+  rows.forEach(function(r) {
+    if (!(r[0] instanceof Date) || d_(r[0]) < since) return;
+    var src = cleanSource_(r[21]), a = out[src] || (out[src] = {source:src, requests:0, confirmed:0, paidKnown:0, paidMissing:0, revenue:0});
+    a.requests++;
+    if (r[1] !== '확정') return;
+    a.confirmed++;
+    var amount = r[22];
+    if (typeof amount === 'number' && isFinite(amount) && amount >= 0) { a.paidKnown++; a.revenue += amount; }
+    else a.paidMissing++;
+  });
+  return Object.keys(out).map(function(k){return out[k];}).sort(function(a,b){return b.revenue-a.revenue || b.requests-a.requests;});
+}
+
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function d_(v) {
   if (v instanceof Date) return Utilities.formatDate(v, 'Asia/Seoul', 'yyyy-MM-dd');
@@ -128,8 +163,10 @@ function doPost(e) {
       if (clash.length) return json_({ ok: false, message: clash.join(', ') + ' 은(는) 이미 마감됐어요. 다른 날짜나 객실을 골라주세요.' });
     }
     var withMap = { kids: '아이', pet: '반려견', all: '가족 모두' };
-    sh.appendRow([now, '신청', d.type, d.item, d.itemId, d.checkin, d.checkout || '', d.time || '', withMap[d.with] || d.with,
-      +d.adults || 0, +d.kids || 0, +d.infants || 0, +d.dogs || 0, +d.bigdogs || 0, d.addons || '', d.name, "'" + d.phone, d.memo || '', d.estimate || '', '']);
+    var bookingRow = [now, '신청', d.type, d.item, d.itemId, d.checkin, d.checkout || '', d.time || '', withMap[d.with] || d.with,
+      +d.adults || 0, +d.kids || 0, +d.infants || 0, +d.dogs || 0, +d.bigdogs || 0, d.addons || '', d.name, "'" + d.phone, d.memo || '', d.estimate || '', ''];
+    if (attributionReady_(sh)) bookingRow.push('', cleanSource_(d.source), '');
+    sh.appendRow(bookingRow);
     try { notifyGuest_(sh, sh.getLastRow(), '신청'); } catch (e2) { }
     try { notifyOwner_(d); } catch (e3) { }
     var to = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
@@ -621,7 +658,9 @@ function stats_(d) {
   if (at && at.getLastRow() > 1) at.getRange(2, 1, Math.min(at.getLastRow() - 1, 40), 5).getValues().forEach(function (r) {
     if (r[0]) adsTerms.push({ q: String(r[0]), imp: Number(r[1]) || 0, clk: Number(r[2]) || 0, cost: Number(r[3]) || 0, conv: Number(r[4]) || 0 });
   });
-  return { ok: true, since: since, visits: out, igPosts: igN, requests: reqs, ads: ads, adsTerms: adsTerms, adsUpdated: adsUpdated };
+  var trackingReady = attributionReady_(req);
+  var channelSales = trackingReady && req.getLastRow() > 1 ? channelSales_(req.getRange(2, 1, req.getLastRow() - 1, 23).getValues(), since) : [];
+  return { ok: true, since: since, visits: out, igPosts: igN, requests: reqs, ads: ads, adsTerms: adsTerms, adsUpdated: adsUpdated, trackingReady: trackingReady, channelSales: channelSales };
 }
 
 

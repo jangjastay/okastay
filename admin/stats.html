@@ -93,6 +93,11 @@ function adsCard(){
    '<table style="margin-top:10px"><tr><th>날짜</th><th class="r">노출</th><th class="r">클릭</th><th class="r">클릭률</th><th class="r">비용</th><th class="r">전환</th></tr>'+rows+'</table>'+
    (tm.length?'<h2 style="margin-top:14px">실제 검색어 (최근 30일)</h2><table><tr><th>검색어</th><th class="r">노출</th><th class="r">클릭</th><th class="r">비용</th></tr>'+tm.slice(0,20).map(function(x){return '<tr><td>'+esc(x.q)+'</td><td class="r">'+x.imp+'</td><td class="r">'+x.clk+'</td><td class="r">'+won(x.cost)+'</td></tr>'}).join('')+'</table>':'')+'</div>';
 }
+function channelSalesCard(){
+  if(!data.trackingReady)return '<div class="card"><h2>유입별 예약·실제입금액</h2><p class="muted">예약 추적용 Apps Script 배포 및 시트 초기 설정이 필요해요. 기존 방문 통계는 그대로 이용할 수 있어요.</p></div>';
+  var rows=(data.channelSales||[]).map(function(x){return '<tr><td>'+esc(x.source)+'</td><td class="r">'+x.requests+'</td><td class="r">'+x.confirmed+'</td><td class="r">'+won(x.revenue)+'</td><td class="r">'+x.paidMissing+'</td></tr>'}).join('');
+  return '<div class="card"><h2>유입별 예약·실제입금액</h2><p class="muted">예약 접수일 기준, 확정 상태의 실제입금액만 합산. 미입력·취소·환불은 별도 확인이 필요해요.</p><table><tr><th>유입</th><th class="r">신청</th><th class="r">확정</th><th class="r">확정 입금액</th><th class="r">금액 미입력</th></tr>'+rows+'</table><p class="muted">예약신청 시트 W열에 실제 입금액을 숫자로 입력하세요. 예상금액과 다릅니다. ChatGPT(일반)는 유료 표시 없는 유입으로 자연검색을 확정하는 지표는 아닙니다.</p></div>';
+}
 function render(){
   var v=data.visits,today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
   var byDay={};for(var i=0;i<days;i++){var d=new Date(Date.now()+9*3600000-i*86400000).toISOString().slice(0,10);byDay[d]=0}
@@ -115,7 +120,7 @@ function render(){
    '<div class="card"><h2>날짜별 방문자 <span class="muted">— 같은 사람은 하루 1명으로만 셉니다</span></h2>'+chart+'</div>'+
    '<div class="grid2"><div class="card"><h2>어디서 들어왔나 (유입 경로)</h2>'+bars(src,tot)+'</div><div class="card"><h2>처음 본 페이지</h2>'+bars(page,tot,12)+'</div></div>'+
    '<div class="grid2"><div class="card"><h2>들어온 주소 (사이트별)</h2>'+bars(refs,refs.reduce(function(a,b){return a+b[1]},0),12)+'</div><div class="card"><h2>기기 · 검색어</h2>'+bars(dev,tot)+(q.length?'<h2 style="margin-top:14px">검색어 (네이버 등에서 넘어온 경우만)</h2>'+bars(q,q.reduce(function(a,b){return a+b[1]},0),10):'')+'</div></div>'+
-   adsCard()+g+
+   channelSalesCard()+adsCard()+g+
    '<div class="card"><h2>최근 방문 기록</h2><table><tr><th>날짜</th><th>방문자</th><th>유입</th><th>첫 페이지</th></tr>'+
    v.slice(-80).reverse().map(function(x){return '<tr><td>'+kday(x.d)+' '+esc(x.t)+'</td><td>#'+esc(x.v)+' <span class="muted">'+esc(x.m)+'</span></td><td>'+esc(x.s)+(x.q?'<div class="muted">"'+esc(x.q)+'"</div>':'')+'</td><td>'+esc(x.p)+'</td></tr>'}).join('')+'</table>'+
    '<p class="muted">방문자는 이름·전화번호 없이 기기마다 만든 임의 번호(끝 4자리)로만 구분해요. 사장님·직원이 관리자 화면에 로그인한 기기는 집계에서 빠져요.</p></div></main>';

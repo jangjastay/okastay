@@ -171,18 +171,29 @@
     if (!C.appsScriptUrl || navigator.webdriver || /bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent)) return;
     if (location.pathname.indexOf('/admin') === 0 || localStorage.getItem('oka_admin_key')) return;  // 사장님·직원 방문 제외
     var day = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
-    if (localStorage.getItem('oka_hit_day') === day) return;
     var vid = localStorage.getItem('oka_vid');
     if (!vid) { vid = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)); localStorage.setItem('oka_vid', vid); }
     var ref = document.referrer || '', host = '', q = '';
     try { var u = new URL(ref); host = u.hostname; q = u.searchParams.get('query') || u.searchParams.get('q') || u.searchParams.get('oquery') || ''; } catch (e) { }
     var sp = new URLSearchParams(location.search), utm = sp.get('utm_source') || '';
-    var UTM = { instagram: '인스타그램', ig: '인스타그램', kakao: '카카오', naver: '네이버', blog: '네이버 블로그', place: '네이버 플레이스', danggeun: '당근', google: '구글', app: '앱(홈 화면)' };
-    var src = (utm === 'google' && sp.get('utm_medium') === 'gbp') ? '구글 비즈니스' : (sp.get('gclid') || (utm === 'google' && sp.get('utm_medium') === 'cpc')) ? '구글 광고' : utm ? (UTM[utm.toLowerCase()] || utm) :
+    var UTM = { 'chatgpt': 'ChatGPT(일반)', 'chatgpt.com': 'ChatGPT(일반)', 'openai': 'ChatGPT(일반)', bing: '빙', youtube: '유튜브', instagram: '인스타그램', ig: '인스타그램', kakao: '카카오', naver: '네이버', blog: '네이버 블로그', place: '네이버 플레이스', danggeun: '당근', google: '구글', app: '앱(홈 화면)' };
+    var isChat = /^(chatgpt(\.com)?|openai)$/i.test(utm) || (!utm && /(^|\.)(chatgpt\.com|chat\.openai\.com)$/i.test(host));
+    var src = isChat ? (/^(cpc|paid|ppc|paid_search|paid_social)$/i.test(sp.get('utm_medium') || '') ? 'ChatGPT 광고' : 'ChatGPT(일반)') : (utm === 'google' && sp.get('utm_medium') === 'gbp') ? '구글 비즈니스' : (sp.get('gclid') || (utm === 'google' && sp.get('utm_medium') === 'cpc')) ? '구글 광고' : utm ? (UTM[utm.toLowerCase()] || utm) :
       /blog\.naver/.test(host) ? '네이버 블로그' : /map\.naver|place\.naver|m\.place/.test(host) ? '네이버 지도' : /naver/.test(host) ? '네이버 검색' : /google/.test(host) ? '구글' : /daum|kakao/.test(host) ? (/pf\.kakao|kakao\.com/.test(host) ? '카카오' : '다음') :
       /bing/.test(host) ? '빙' : /instagram/.test(host) ? '인스타그램' : /facebook|fb\./.test(host) ? '페이스북' : /youtube/.test(host) ? '유튜브' :
       /okastay\.kr/.test(host) ? '직접' : host ? host.replace(/^www\./, '') : '직접';
-    if (host && /okastay\.kr$/.test(host)) ref = '';
+    // 같은 탭의 최근 외부 유입을 예약 신청까지 유지. 원문 URL·검색어는 예약 정보에 추가하지 않음.
+    var now = Date.now(), saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem('oka_attribution') || 'null'); } catch (e) { }
+    var internal = /(^|\.)okastay\.kr$/i.test(host);
+    if (!utm && !sp.get('gclid') && (!host || internal) && saved && now - saved.at < 1800000 && typeof saved.source === 'string') {
+      src = saved.source;
+    }
+    var known = ['ChatGPT(일반)','ChatGPT 광고','구글','구글 광고','구글 비즈니스','네이버','네이버 검색','네이버 블로그','네이버 플레이스','네이버 지도','빙','인스타그램','페이스북','유튜브','당근','카카오','다음','앱(홈 화면)','직접'];
+    window.okaAttribution = { source: known.indexOf(src) >= 0 ? src : '기타' };
+    try { sessionStorage.setItem('oka_attribution', JSON.stringify({source: window.okaAttribution.source, at: now})); } catch(e) {}
+    if (localStorage.getItem('oka_hit_day') === day) return;
+    if (internal) ref = '';
     var dev = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? '모바일' : 'PC';
     var body = JSON.stringify({ hit: 1, vid: vid, src: src, ref: ref.slice(0, 200), page: location.pathname + (utm ? '?utm_source=' + utm : ''), dev: dev, q: q.slice(0, 60) });
     localStorage.setItem('oka_hit_day', day);

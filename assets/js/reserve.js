@@ -202,7 +202,8 @@
       dogs: $('dogs').value, bigdogs: $('bigdogs').value,
       addons: addons.join(', '), name: $('name').value.trim(), phone: $('phone').value.trim(), memo: $('memo').value.trim(),
       estimate: state.unknown ? won(state.total) + ' + 확인 후 안내' : won(state.total),
-      page: location.href
+      page: location.href,
+      source: (window.okaAttribution || {}).source || '미분류'
     };
     var text = '[오카맨션 예약 신청]\n' + data.type + ' · ' + data.item + '\n' + data.checkin + (data.checkout ? ' ~ ' + data.checkout : '') +
       (data.time ? ' ' + data.time : '') + '\n성인 ' + data.adults + ' / 어린이 ' + data.kids + ' / 36개월 미만 ' + data.infants +
