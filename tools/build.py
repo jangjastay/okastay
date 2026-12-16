@@ -774,7 +774,53 @@ def hero_special():
     return None
 
 
+def _in_range(a, b):
+    t = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%m-%d")
+    return (a <= t <= b) if a <= b else (t >= a or t <= b)
+
+
+def hero_slides():
+    """data/seasons.json slides: 3초 자동 넘김 + 좌우 스와이프/화살표. 기간 밖이면 None."""
+    sl = SEASONS.get("slides")
+    if not sl or not _in_range(sl["from"], sl["to"]):
+        return None
+    items = [x for x in sl["items"] if os.path.exists(os.path.join(ROOT, "assets", "img", x["pc"] + "-s.jpg"))]
+    if len(items) < 2:
+        return None
+    xmas = _in_range("12-01", "12-25")
+    import urllib.parse
+    texts, out, dots = "", [], []
+    n = len(items)
+    for i, x in enumerate(items):
+        t = dict(x, **(x.get("xmas") or {})) if xmas else x
+        texts += t["title"] + t["script"]
+        pw, ph = _img_size(x["pc"]); mw, mh = _img_size(x["mobile"])
+        load = 'fetchpriority="high"' if i == 0 else ('loading="eager"' if i == 1 else 'loading="lazy"')
+        tag = "h1" if i == 0 else "p"
+        href = t["href"] if t["href"].startswith("#") else BASE + t["href"]
+        title = "<br>".join(e(v) for v in t["title"].split("\n"))
+        out.append(f"""<div class="hs-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} / {n}" id="hs-{i + 1}">
+    <picture class="hm-pic"><source media="(max-width:760px)" srcset="{BASE}/assets/img/{x['mobile']}-s.jpg 720w, {BASE}/assets/img/{x['mobile']}.jpg 900w" sizes="100vw" width="{mw}" height="{mh}">
+    <img class="hm-img" src="{BASE}/assets/img/{x['pc']}.jpg" srcset="{BASE}/assets/img/{x['pc']}-s.jpg 720w, {BASE}/assets/img/{x['pc']}.jpg 1600w" sizes="100vw" width="{pw}" height="{ph}" alt="{e(x['alt'])}" {load} decoding="async"></picture>
+    <div class="wrap hm-in"><p class="hm-n">{i + 1:02d} / {n:02d}</p><p class="hm-script">{e(t['script'])}</p><p class="hm-t">{title}</p>
+    <p class="hm-sub">{e(t['sub'])}</p><{tag} class="hm-h1">청주 미원 · 옥화 — 애견동반 · 키즈 펜션 오카맨션</{tag}>
+    <a class="hm-cta" href="{href}"{' tabindex="-1"' if i else ''}>{e(t['cta'])}</a></div>
+  </div>""")
+        dots.append(f'<button type="button" class="hs-dot" aria-label="{i + 1}번째 장면"{" aria-current=true" if i == 0 else ""}></button>')
+    chars = "".join(sorted(set(texts.replace("\n", ""))))
+    font = ("https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&family=Lora:ital,wght@1,500&display=swap&text=" + urllib.parse.quote(chars))
+    return f"""<section class="hero hero-mood hsx" aria-roledescription="carousel" aria-label="오카의 겨울 장면">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="{font}">
+  <div class="hs-track" tabindex="0" aria-live="off">{"".join(out)}</div>
+  <button type="button" class="hs-arw hs-prev" aria-label="이전 장면">‹</button><button type="button" class="hs-arw hs-next" aria-label="다음 장면">›</button>
+  <div class="hs-bar"><div class="wrap"><div class="hs-dots">{"".join(dots)}</div></div></div>
+</section>"""
+
+
 def hero_html():
+    sl = hero_slides()
+    if sl:
+        return sl
     h = hero_special()
     if not h:
         cs = cur_season()

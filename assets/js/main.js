@@ -314,3 +314,33 @@ document.addEventListener('play', function (ev) {
   if (ev.target.tagName !== 'VIDEO') return;
   [].forEach.call(document.querySelectorAll('video'), function (v) { if (v !== ev.target && !v.paused) v.pause(); });
 }, true);
+/* 겨울 메인 슬라이드: 3초마다 다음 장, 손가락·트랙패드로 좌우 넘기기, 화살표·점 버튼, 마우스 올리면 멈춤 */
+(function () {
+  var hs = document.querySelector('.hsx'); if (!hs) return;
+  var tr = hs.querySelector('.hs-track'), sl = [].slice.call(hs.querySelectorAll('.hs-slide')), dots = [].slice.call(hs.querySelectorAll('.hs-dot'));
+  var n = sl.length, cur = 0, timer = null, hold = false, idle = null;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var go = function (i) { cur = (i + n) % n; tr.scrollTo({ left: cur * tr.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); mark(); };
+  var mark = function () {
+    dots.forEach(function (d, j) { if (j === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    sl.forEach(function (s, j) { var a = s.querySelector('.hm-cta'); if (a) a.tabIndex = j === cur ? 0 : -1; });
+  };
+  var play = function () { stop(); if (!reduce && !hold && !document.hidden) timer = setInterval(function () { go(cur + 1); }, 3000); };
+  var stop = function () { clearInterval(timer); timer = null; };
+  var pause = function () { hold = true; stop(); clearTimeout(idle); idle = setTimeout(function () { hold = false; play(); }, 6000); };
+  var t; tr.addEventListener('scroll', function () {
+    clearTimeout(t); t = setTimeout(function () { var i = Math.round(tr.scrollLeft / tr.clientWidth); if (i !== cur) { cur = i; mark(); } }, 80);
+  }, { passive: true });
+  hs.querySelector('.hs-prev').addEventListener('click', function () { pause(); go(cur - 1); });
+  hs.querySelector('.hs-next').addEventListener('click', function () { pause(); go(cur + 1); });
+  dots.forEach(function (d, j) { d.addEventListener('click', function () { pause(); go(j); }); });
+  ['touchstart', 'wheel', 'pointerdown'].forEach(function (ev) { tr.addEventListener(ev, pause, { passive: true }); });
+  hs.addEventListener('mouseenter', function () { hold = true; stop(); });
+  hs.addEventListener('mouseleave', function () { hold = false; play(); });
+  hs.addEventListener('focusin', function () { hold = true; stop(); });
+  hs.addEventListener('focusout', function () { hold = false; play(); });
+  tr.addEventListener('keydown', function (ev) { if (ev.key === 'ArrowRight') { ev.preventDefault(); pause(); go(cur + 1); } if (ev.key === 'ArrowLeft') { ev.preventDefault(); pause(); go(cur - 1); } });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else play(); });
+  window.addEventListener('resize', function () { tr.scrollLeft = cur * tr.clientWidth; });
+  mark(); play();
+})();
