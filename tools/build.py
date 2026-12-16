@@ -763,6 +763,53 @@ if datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).month =
             _x["photo"] = _x["photo_dec"]
 
 
+def hero_special():
+    """data/seasons.json hero: 날짜 구간(MM-DD)에 맞는 감성 메인 (해 넘김 구간 지원)."""
+    t = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%m-%d")
+    for h in SEASONS.get("hero") or []:
+        a, b = h["from"], h["to"]
+        if (a <= t <= b) if a <= b else (t >= a or t <= b):
+            if os.path.exists(os.path.join(ROOT, "assets", "img", h["pc"] + "-s.jpg")):
+                return h
+    return None
+
+
+def hero_html():
+    h = hero_special()
+    if not h:
+        cs = cur_season()
+        return f"""<section class="hero" data-season="{cs['key']}">
+  {img(cs['photo'], '오카맨션 ' + cs['name'] + ' — ' + cs['title'], 'hero-bg', eager=True, sizes='100vw')}
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <h1 class="eyebrow">청주 미원 · 옥화 — 애견동반 · 키즈 펜션 오카맨션</h1>
+    <p class="hero-t">{e(cs['title'])}</p>
+    <p class="lead">누구와 와도, 오카. 한나절도, 하루도, 하룻밤도.</p>
+    <div class="hero-cta"><a class="btn lg" href="#find">체험 찾아보기</a></div>
+  </div>
+</section>"""
+    pw, ph = _img_size(h["pc"]); mw, mh = _img_size(h["mobile"])
+    title = "<br>".join(e(x) for x in h["title"].split("\n"))
+    import urllib.parse
+    chars = "".join(sorted(set(h["title"].replace("\n", "") + h["script"])))
+    font = ("https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&family=Lora:ital,wght@1,500&display=swap&text="
+            + urllib.parse.quote(chars))
+    return f"""<section class="hero hero-mood">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="{font}">
+  <picture class="hm-pic">
+    <source media="(max-width:760px)" srcset="{BASE}/assets/img/{h['mobile']}-s.jpg 720w, {BASE}/assets/img/{h['mobile']}.jpg 900w" sizes="100vw" width="{mw}" height="{mh}">
+    <img class="hm-img" src="{BASE}/assets/img/{h['pc']}.jpg" srcset="{BASE}/assets/img/{h['pc']}-s.jpg 720w, {BASE}/assets/img/{h['pc']}.jpg 1600w" sizes="100vw" width="{pw}" height="{ph}" alt="{e(h['alt'])}" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="wrap hm-in">
+    <p class="hm-script">{e(h['script'])}</p>
+    <p class="hm-t">{title}</p>
+    <p class="hm-sub">{e(h['sub'])}</p>
+    <h1 class="hm-h1">청주 미원 · 옥화 — 애견동반 · 키즈 펜션 오카맨션</h1>
+    <a class="hm-cta" href="#find">{e(h['cta'])}</a>
+  </div>
+</section>"""
+
+
 def cur_season():
     ov = SEASONS.get("override")
     if ov:
@@ -903,16 +950,7 @@ def build_index():
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in D["faq"]]}
     body = f"""
-<section class="hero" data-season="{cur_season()['key']}">
-  {img(cur_season()['photo'], '오카맨션 ' + cur_season()['name'] + ' — ' + cur_season()['title'], 'hero-bg', eager=True, sizes='100vw')}
-  <div class="hero-shade"></div>
-  <div class="wrap hero-in">
-    <h1 class="eyebrow">청주 미원 · 옥화 — 애견동반 · 키즈 펜션 오카맨션</h1>
-    <p class="hero-t">{e(cur_season()['title'])}</p>
-    <p class="lead">누구와 와도, 오카. 한나절도, 하루도, 하룻밤도.</p>
-    <div class="hero-cta"><a class="btn lg" href="#find">체험 찾아보기</a></div>
-  </div>
-</section>
+{hero_html()}
 {trip_finder()}
 {season_block()}
 {stay_two()}

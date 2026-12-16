@@ -83,5 +83,31 @@
    ],
    "photo_dec": "g/campfire-zone-05"
   }
+ ],
+ "hero": [
+  {
+   "_설명": "12/1~12/25 크리스마스",
+   "from": "12-01",
+   "to": "12-25",
+   "pc": "site/hero-xmas",
+   "mobile": "site/hero-xmas-m",
+   "script": "Merry Christmas",
+   "title": "올해 크리스마스는,\n오카에서 따뜻하게.",
+   "sub": "불멍 · 트리 · 장작 난로. 강아지도, 가족도 함께.",
+   "cta": "크리스마스 여행 찾기",
+   "alt": "오카맨션 크리스마스 — 모닥불 곁 강아지, 크리스마스 포토존, 장작 난로 옆 반려견"
+  },
+  {
+   "_설명": "12/26~2월 말 겨울",
+   "from": "12-26",
+   "to": "02-29",
+   "pc": "site/hero-winter",
+   "mobile": "site/hero-winter-m",
+   "script": "Winter at OKA",
+   "title": "밖은 겨울,\n오카는 따뜻.",
+   "sub": "불멍 · 장작 난로 · 따뜻한 실내. 강아지도, 가족도 함께.",
+   "cta": "겨울 여행 찾아보기",
+   "alt": "오카맨션 겨울 — 모닥불 곁 강아지와 장작 난로"
+  }
  ]
 }

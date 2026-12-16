@@ -883,3 +883,22 @@ body{font-size:16.5px}
 html.m-lock{overscroll-behavior:none}body.m-lock{overflow:hidden}
 .m-menu{overscroll-behavior:contain;touch-action:pan-y}
 .m-menu-in{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* 감성 메인 (크리스마스·겨울) — 사진은 글씨 없이, 글씨는 HTML */
+.hero-mood{position:relative;display:block;min-height:0;background:#18110C;color:#FAF4E8;overflow:hidden}
+.hero-mood .hm-pic,.hero-mood .hm-img{display:block;width:100%}
+.hero-mood .hm-img{height:min(46vw,720px);min-height:460px;object-fit:cover;object-position:right center}
+.hero-mood .hm-in{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2}
+.hm-script{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:500;color:#E2BE78;font-size:clamp(1.1rem,1.7vw,1.55rem);margin:0 0 .35em}
+.hm-t{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:600;font-size:clamp(2rem,3.7vw,3.4rem);line-height:1.32;letter-spacing:-.01em;margin:0 0 .45em;color:#FAF4E8;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hm-sub{font-size:clamp(1rem,1.3vw,1.18rem);color:#E8DCCA;margin:0 0 .5em;max-width:30em}
+.hm-h1{font-size:.84rem;font-weight:600;color:#BFA98A;margin:0 0 1.4em;letter-spacing:.01em}
+.hm-cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:#B0342C;color:#FAF4E8;font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(176,52,44,.35)}
+.hm-cta:hover{background:#962A23}
+@media(max-width:1100px){.hero-mood .hm-img{min-height:420px}.hm-t{font-size:2.3rem}}
+@media(max-width:760px){
+  .hero-mood .hm-img{height:auto;min-height:0;aspect-ratio:3/4;object-position:center top}
+  .hero-mood .hm-in{top:auto;bottom:22px;transform:none}
+  .hm-t{font-size:1.85rem;line-height:1.35}
+  .hm-sub{font-size:.95rem}.hm-h1{font-size:.76rem;margin-bottom:1em}
+  .hm-cta{width:100%}
+}
