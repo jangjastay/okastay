@@ -314,33 +314,40 @@ document.addEventListener('play', function (ev) {
   if (ev.target.tagName !== 'VIDEO') return;
   [].forEach.call(document.querySelectorAll('video'), function (v) { if (v !== ev.target && !v.paused) v.pause(); });
 }, true);
-/* 겨울 메인 슬라이드: 3초마다 다음 장, 손가락·트랙패드로 좌우 넘기기, 화살표·점 버튼, 마우스 올리면 멈춤 */
+/* 겨울 메인 슬라이드: 무조건 3초마다 다음 장 (손으로 넘겨도 타이머만 다시 시작). 스와이프·화살표·점·키보드 */
 (function () {
   var hs = document.querySelector('.hsx'); if (!hs) return;
   var tr = hs.querySelector('.hs-track'), sl = [].slice.call(hs.querySelectorAll('.hs-slide')), dots = [].slice.call(hs.querySelectorAll('.hs-dot'));
-  var n = sl.length, cur = 0, timer = null, hold = false, idle = null;
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var go = function (i) { cur = (i + n) % n; tr.scrollTo({ left: cur * tr.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); mark(); };
-  var mark = function () {
-    dots.forEach(function (d, j) { if (j === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
-    sl.forEach(function (s, j) { var a = s.querySelector('.hm-cta'); if (a) a.tabIndex = j === cur ? 0 : -1; });
+  var n = sl.length, cur = 0, timer = null;
+  hs.classList.add('js');
+  var go = function (i) {
+    cur = (i + n) % n;
+    tr.style.transform = 'translate3d(' + (-cur * 100) + '%,0,0)';
+    dots.forEach(function (d, k) { if (k === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    sl.forEach(function (s, k) { s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); var a = s.querySelector('.hm-cta'); if (a) a.tabIndex = k === cur ? 0 : -1; });
   };
-  var play = function () { stop(); if (!reduce && !hold && !document.hidden) timer = setInterval(function () { go(cur + 1); }, 3000); };
-  var stop = function () { clearInterval(timer); timer = null; };
-  var pause = function () { hold = true; stop(); clearTimeout(idle); idle = setTimeout(function () { hold = false; play(); }, 6000); };
-  var t; tr.addEventListener('scroll', function () {
-    clearTimeout(t); t = setTimeout(function () { var i = Math.round(tr.scrollLeft / tr.clientWidth); if (i !== cur) { cur = i; mark(); } }, 80);
+  var play = function () { clearInterval(timer); timer = setInterval(function () { go(cur + 1); }, 3000); };
+  var nav = function (i) { go(i); play(); };
+  hs.querySelector('.hs-prev').addEventListener('click', function () { nav(cur - 1); });
+  hs.querySelector('.hs-next').addEventListener('click', function () { nav(cur + 1); });
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { nav(k); }); });
+  // 손가락 스와이프
+  var x0 = null, y0 = 0, dx = 0;
+  tr.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; tr.style.transition = 'none'; }, { passive: true });
+  tr.addEventListener('touchmove', function (e) {
+    if (x0 === null) return; dx = e.touches[0].clientX - x0;
+    if (Math.abs(dx) > Math.abs(e.touches[0].clientY - y0)) tr.style.transform = 'translate3d(calc(' + (-cur * 100) + '% + ' + dx + 'px),0,0)';
   }, { passive: true });
-  hs.querySelector('.hs-prev').addEventListener('click', function () { pause(); go(cur - 1); });
-  hs.querySelector('.hs-next').addEventListener('click', function () { pause(); go(cur + 1); });
-  dots.forEach(function (d, j) { d.addEventListener('click', function () { pause(); go(j); }); });
-  ['touchstart', 'wheel', 'pointerdown'].forEach(function (ev) { tr.addEventListener(ev, pause, { passive: true }); });
-  hs.addEventListener('mouseenter', function () { hold = true; stop(); });
-  hs.addEventListener('mouseleave', function () { hold = false; play(); });
-  hs.addEventListener('focusin', function () { hold = true; stop(); });
-  hs.addEventListener('focusout', function () { hold = false; play(); });
-  tr.addEventListener('keydown', function (ev) { if (ev.key === 'ArrowRight') { ev.preventDefault(); pause(); go(cur + 1); } if (ev.key === 'ArrowLeft') { ev.preventDefault(); pause(); go(cur - 1); } });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else play(); });
-  window.addEventListener('resize', function () { tr.scrollLeft = cur * tr.clientWidth; });
-  mark(); play();
+  tr.addEventListener('touchend', function () {
+    tr.style.transition = ''; if (x0 === null) return;
+    if (dx < -40) nav(cur + 1); else if (dx > 40) nav(cur - 1); else go(cur);
+    x0 = null;
+  });
+  // PC 트랙패드 좌우 스크롤
+  var wl = 0; hs.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaX) < 25 || Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
+    var t = Date.now(); if (t - wl < 600) return; wl = t; nav(cur + (e.deltaX > 0 ? 1 : -1));
+  }, { passive: true });
+  hs.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') nav(cur + 1); if (e.key === 'ArrowLeft') nav(cur - 1); });
+  go(0); play();
 })();

@@ -925,3 +925,20 @@ html.m-lock{overscroll-behavior:none}body.m-lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.hs-track{scroll-behavior:auto}}
 .hsx .hm-sub{max-width:36em}
 @media(max-width:760px){.hsx .hs-arw{top:20%}.hsx .hm-n{display:none}}
+
+/* 슬라이드 v2: transform 방식 + 모바일은 사진(4:3, 잘림 없음) 아래에 글씨 */
+.hsx .hs-track{overflow:hidden;scroll-snap-type:none;scroll-behavior:auto}
+.hsx.js .hs-track{overflow:visible;transition:transform .7s cubic-bezier(.22,.7,.2,1);will-change:transform}
+.hsx{overflow:hidden}
+.hsx.js .hs-slide{scroll-snap-align:none}
+@media(max-width:760px){
+  .hsx .hm-img{aspect-ratio:4/3;height:auto;min-height:0;object-fit:cover}
+  .hsx .hm-in{position:static;transform:none;padding:16px 20px 46px;min-height:236px;background:#18110C}
+  .hsx .hm-script{font-size:1.02rem;margin-bottom:.2em}
+  .hsx .hm-t{font-size:1.6rem;margin-bottom:.35em;text-shadow:none}
+  .hsx .hm-sub{font-size:.92rem;margin-bottom:.3em}
+  .hsx .hm-h1{margin-bottom:.9em}
+  .hsx .hm-cta{min-height:48px}
+  .hsx .hs-arw{top:37.5vw}
+  .hsx .hs-bar{bottom:14px}
+}
