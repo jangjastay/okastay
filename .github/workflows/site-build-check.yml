@@ -1,0 +1,70 @@
+name: Site build validation (no deployment)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/**'
+      - 'data/**'
+      - '.github/workflows/site-build-check.yml'
+permissions:
+  contents: read
+jobs:
+  build-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install pillow
+      - name: Compile and build site locally on runner
+        run: |
+          python3 -m py_compile tools/build.py
+          python3 tools/build.py
+      - name: Verify homepage and organic landing links
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          import json, re
+          from urllib.parse import urlsplit
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "a" and "href" in a:
+                      self.links.append(a["href"])
+          root = Path(".")
+          home = (root / "index.html").read_text(encoding="utf-8")
+          assert "오카맨션·오카키즈" in re.search(r"<title>(.*?)</title>", home).group(1)
+          assert "당일 가족여행" in home
+          assert 'href="https://okastay.kr/"' in home
+          for ld in re.findall(r'<script type="application/ld\+json">(.*?)</script>', home, re.S):
+              json.loads(ld)
+          slugs = {
+              "cheongju-aegyeon-pension": ["/rooms/", "/day/bbq.html", "/space/dog-agility-yard.html"],
+              "cheongju-winter-date": ["/day/bbq.html", "/day/fire.html", "/reserve.html?type=day"],
+              "cheongju-kids-day-trip": ["/day/kids.html", "/day/deck.html", "/reserve.html?type=day"],
+              "cheongju-glamping": ["/camp/"],
+              "cheongju-company-outing": ["/group/", "/day/bbq.html", "/day/deck.html"],
+              "cheongju-rainy-day-places": ["/day/bbq.html", "/day/cafe.html", "/reserve.html?type=day"],
+          }
+          for slug, targets in slugs.items():
+              html = (root / "cheongju" / (slug + ".html")).read_text(encoding="utf-8")
+              assert "공식 상품·요금 확인" in html, slug
+              section = html.split("공식 상품·요금 확인", 1)[1].split("</section>", 1)[0]
+              page = Page()
+              page.feed(section)
+              for target in targets:
+                  assert target in page.links, (slug, target)
+                  p = urlsplit(target).path
+                  dest = root / p.lstrip("/")
+                  if p.endswith("/"):
+                      dest = dest / "index.html"
+                  assert dest.is_file(), target
+          reserve = (root / "reserve.html").read_text(encoding="utf-8")
+          assert "예약 신청" in reserve and "reserve.js" in reserve
+          print("Homepage, six search landing pages, target files, reservation markup: OK")
+          PY
