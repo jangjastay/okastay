@@ -942,3 +942,15 @@ html.m-lock{overscroll-behavior:none}body.m-lock{overflow:hidden}
   .hsx .hs-arw{top:37.5vw}
   .hsx .hs-bar{bottom:14px}
 }
+/* 슬라이드 v3: 사진 한 장 · 글은 메인 문구만 */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hsx .hm-t{margin-bottom:.7em}
+@media(max-width:760px){
+  .hsx .hm-img{aspect-ratio:3/4;width:100%;height:auto;object-fit:contain;background:#18110C}
+  .hsx .hm-in{position:static;transform:none;min-height:0;padding:16px 20px 40px;background:#18110C}
+  .hsx .hm-t{font-size:1.5rem;line-height:1.38;margin:0;text-align:center}
+  .hsx .hm-cta{position:absolute;inset:0;width:auto;min-height:0;background:transparent;box-shadow:none;border-radius:0;padding:0;z-index:1}
+  .hsx .hm-cta span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .hsx .hs-arw{top:66.6vw;z-index:4}
+  .hsx .hs-bar{bottom:14px;z-index:4}
+}

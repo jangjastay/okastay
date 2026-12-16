@@ -793,7 +793,7 @@ def hero_slides():
     n = len(items)
     for i, x in enumerate(items):
         t = dict(x, **(x.get("xmas") or {})) if xmas else x
-        texts += t["title"] + t["script"]
+        texts += t["title"] + t.get("script", "")
         pw, ph = _img_size(x["pc"]); mw, mh = _img_size(x["mobile"])
         load = 'fetchpriority="high"' if i == 0 else ('loading="eager"' if i == 1 else 'loading="lazy"')
         tag = "h1" if i == 0 else "p"
@@ -802,9 +802,8 @@ def hero_slides():
         out.append(f"""<div class="hs-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} / {n}" id="hs-{i + 1}">
     <picture class="hm-pic"><source media="(max-width:760px)" srcset="{BASE}/assets/img/{x['mobile']}-s.jpg 720w, {BASE}/assets/img/{x['mobile']}.jpg 900w" sizes="100vw" width="{mw}" height="{mh}">
     <img class="hm-img" src="{BASE}/assets/img/{x['pc']}.jpg" srcset="{BASE}/assets/img/{x['pc']}-s.jpg 720w, {BASE}/assets/img/{x['pc']}.jpg 1600w" sizes="100vw" width="{pw}" height="{ph}" alt="{e(x['alt'])}" {load} decoding="async"></picture>
-    <div class="wrap hm-in"><p class="hm-n">{i + 1:02d} / {n:02d}</p><p class="hm-script">{e(t['script'])}</p><p class="hm-t">{title}</p>
-    <p class="hm-sub">{e(t['sub'])}</p><{tag} class="hm-h1">청주 미원 · 옥화 — 애견동반 · 키즈 펜션 오카맨션</{tag}>
-    <a class="hm-cta" href="{href}"{' tabindex="-1"' if i else ''}>{e(t['cta'])}</a></div>
+    <div class="wrap hm-in"><p class="hm-t">{title}</p>{"<h1 class=sr-only>청주 미원 · 옥화 애견동반 · 키즈 펜션 오카맨션</h1>" if i == 0 else ""}
+    <a class="hm-cta" href="{href}"{' tabindex="-1"' if i else ''}><span>{e(t['cta'])}</span></a></div>
   </div>""")
         dots.append(f'<button type="button" class="hs-dot" aria-label="{i + 1}번째 장면"{" aria-current=true" if i == 0 else ""}></button>')
     chars = "".join(sorted(set(texts.replace("\n", ""))))

@@ -116,60 +116,48 @@
   "to": "02-29",
   "items": [
    {
-    "pc": "site/w-fire",
-    "mobile": "site/w-fire-m",
-    "script": "Fireside",
+    "pc": "site/w1",
+    "mobile": "site/w1-m",
     "title": "불 앞에 앉으면,\n말이 없어도 좋아요.",
-    "sub": "장작 타는 소리, 곁에 앉은 강아지. 오카의 겨울밤은 불멍으로 시작해요.",
     "cta": "불멍존 보기",
     "href": "/day/fire.html",
     "alt": "모닥불 너머에 앉은 강아지 — 오카맨션 불멍존"
    },
    {
-    "pc": "site/w-xmas",
-    "mobile": "site/w-xmas-m",
-    "script": "Winter Photo",
+    "pc": "site/w2",
+    "mobile": "site/w2-m",
     "title": "트리 앞에서 한 장,\n겨울 가족사진.",
-    "sub": "오카 포토존에서 강아지와 함께 올겨울 사진을 남겨요.",
     "cta": "겨울 여행 찾기",
     "href": "#find",
     "alt": "크리스마스 포토존의 비숑 — 오카맨션",
     "xmas": {
-     "script": "Merry Christmas",
      "title": "트리 앞에서 한 장,\n우리 강아지의 크리스마스.",
-     "sub": "오카 크리스마스 포토존에서 올해의 가족사진을 남겨요.",
      "cta": "크리스마스 여행 찾기"
     }
    },
    {
-    "pc": "site/w-pool",
-    "mobile": "site/w-pool-m",
-    "script": "Warm Pool & Sauna",
-    "title": "따끈한 온수풀,\n그리고 사우나 텐트.",
-    "sub": "온수풀 2시간 + 화목 난로 사우나 텐트. 밖은 추워도 우리 가족은 따뜻하게.",
+    "pc": "site/w3",
+    "mobile": "site/w3-m",
+    "title": "겨울에도 첨벙,\n따끈한 온수풀.",
     "cta": "온수풀 & 사우나 예약",
     "href": "/day/warm-pool.html",
-    "alt": "오카맨션 온수풀과 사우나 텐트(사우나 텐트는 완성 예상 이미지)"
+    "alt": "따뜻한 온수풀에서 노는 아이들 — 오카맨션"
    },
    {
-    "pc": "site/w-bbq",
-    "mobile": "site/w-bbq-m",
-    "script": "BBQ Time",
-    "title": "고기 굽는 소리에\n꼬리가 먼저 반응해요.",
-    "sub": "장보기 없이 간편 고기세트로, 강아지와 같은 테이블에서 바베큐.",
-    "cta": "바베큐 보기",
-    "href": "/day/bbq.html",
-    "alt": "바베큐 그릴 앞에 앉은 비숑 — 오카맨션"
-   },
-   {
-    "pc": "site/w-party",
-    "mobile": "site/w-party-m",
-    "script": "Club BBQ Night",
-    "title": "클럽 조명 아래 바베큐장,\n우리끼리 겨울 파티.",
-    "sub": "반짝이는 조명 아래 고기 굽고, 건배하고. 추위 걱정 없는 실내 바베큐장이에요.",
+    "pc": "site/w4",
+    "mobile": "site/w4-m",
+    "title": "장작 난로 곁에서,\n강아지와 함께 바베큐.",
     "cta": "실내 바베큐장 보기",
     "href": "/day/bbq.html",
-    "alt": "클럽 조명이 켜진 오카맨션 실내 바베큐장 텐트"
+    "alt": "장작 난로가 있는 실내 바베큐장의 반려견 — 오카맨션"
+   },
+   {
+    "pc": "site/w5",
+    "mobile": "site/w5-m",
+    "title": "반짝이는 텐트 바베큐장,\n우리끼리 겨울 파티.",
+    "cta": "바베큐 예약하기",
+    "href": "/day/bbq.html",
+    "alt": "전구 조명이 켜진 텐트 바베큐장 — 오카맨션"
    }
   ]
  }
