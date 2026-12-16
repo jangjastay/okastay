@@ -878,6 +878,37 @@ def pick_card(kind, slug, name, short, photo, price, info, href, book, who, seas
             f'<div class="pk-cta"><a class="btn sm ghost" href="{BASE}{href}">자세히</a><a class="btn sm" href="{BASE}{book}">{"예약 신청" if "reserve" in book else "문의·안내"}</a></div></div></article>')
 
 
+# 겨울(12~2월) 메인: 여름 느낌 사진 → 따뜻하고 재밌는 겨울 실제 사진 (메인 페이지에만 적용, 상품 페이지는 그대로)
+def is_winter():
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).month in (12, 1, 2)
+
+
+WINTER_SWAP = {"day/warm-pool": "g/cheongju-warm-pool-04", "kids/overview": "g/cheongju-kids-playground-30", "day/deck-a": "day/deck-night",
+               "pet/ig-agility-dog": "g/cheongju-dog-playground-night-09", "pet/insta-dogpool-swim": "g/cheongju-dog-friendly-pension-24",
+               "day/ig-bigpool": "g/deck-zone-night-40", "pet/lawn": "g/indoor-bbq-02", "site/okamansion-aerial-pool": "g/campfire-zone-07",
+               "site/aerial": "g/pet-photozone-07", "day/pool": "g/cheongju-warm-pool-15"}
+WINTER_PICKS = [("크리스마스 포토존", "g/pet-photozone-05"), ("불멍존", "g/campfire-zone-07"), ("장작 난로 옆 반려견", "g/indoor-bbq-02"),
+                ("크리스마스 텐트", "g/indoor-bbq-05"), ("반려견과 함께", "g/cheongju-dog-friendly-pension-25"), ("불멍존", "g/campfire-zone-03"),
+                ("애견운동장 야경", "g/cheongju-dog-playground-night-09"), ("온수풀", "g/cheongju-warm-pool-04"), ("데크존 야경", "g/deck-zone-night-40"),
+                ("반려견 포토존", "g/pet-photozone-07"), ("반려견과 함께", "g/cheongju-dog-friendly-pension-24")]
+SUMMER_ONLY = {"pool"}  # 겨울엔 메인에서 숨김 (여름 시즌 상품)
+
+
+def home_vids():
+    if is_winter():
+        return ['xmas-campfire-night', 'dog-snow-walk', 'warm-pool-night', 'xmas-dog-yard', 'fire-marshmallow', 'deck-night-1']
+    return ['drone-overview', 'drone-water-park', 'big-pool-day', 'retriever-swim', 'deck-night-1', 'fire-marshmallow']
+
+
+def winter_home(body):
+    if not is_winter():
+        return body
+    for a, b in WINTER_SWAP.items():
+        if os.path.exists(os.path.join(ROOT, "assets", "img", b + "-s.jpg")):
+            body = body.replace(f"/assets/img/{a}-s.jpg", f"/assets/img/{b}-s.jpg").replace(f"/assets/img/{a}.jpg", f"/assets/img/{b}.jpg")
+    return body
+
+
 def finder_cards():
     cs = cur_season()
     order = cs["picks"] + [p["slug"] for p in D["day_products"] if p["slug"] not in cs["picks"]]
@@ -885,7 +916,7 @@ def finder_cards():
     out = []
     for sl in order:
         p = pm.get(sl)
-        if not p:
+        if not p or (is_winter() and sl in SUMMER_ONLY):
             continue
         note = "여름 시즌 운영" if sl == "pool" and cs["key"] != "summer" else ""
         out.append(pick_card("short", sl, p["name"], p["short"], p["photos"][0] if p.get("photos") else None, p.get("price_text", ""),
@@ -983,9 +1014,11 @@ def build_index():
         f'<em>사진 {gcount.get(gc, 0)}장{(" · 후기 " + str(sum(1 for r in D["reviews"] if tp in r.get("topics", []))) + "개") if tp else ""}</em></div></a>'
         for t, ph, gc, link, sub, tp in cats)
     picks = D["gallery"][::-1][:11]
+    if is_winter():
+        picks = [x for x in WINTER_PICKS if os.path.exists(os.path.join(ROOT, "assets", "img", x[1] + "-s.jpg"))][:11]
     photo_tiles = "".join(f'<button class="mh-{i}" data-full="{BASE}/assets/img/{k}.jpg" aria-label="{e(lb)} 사진 크게 보기">{img(k, lb + " - 청주 애견펜션 오카맨션 실제 사진", sizes="(max-width:760px) 50vw, 20vw")}</button>' for i, (lb, k) in enumerate(picks))
     rooms = "".join(room_card(r) for r in D["rooms"])
-    days = "".join(day_card(p) for p in D["day_products"])
+    days = "".join(day_card(p) for p in D["day_products"] if not (is_winter() and p["slug"] in SUMMER_ONLY))
     nearby = "".join(f"<li><b>{e(n['name'])}</b><span>{e(n['desc'])}</span></li>" for n in D["nearby"])
     reviews = ""
     mains = [r for r in D["reviews"] if r.get("main")]
@@ -1006,7 +1039,7 @@ def build_index():
   <div class="vid-grid solo">
     <div class="video" data-yt="{e(S['youtube_video'])}"><img src="https://i.ytimg.com/vi/{e(S['youtube_video'])}/hqdefault.jpg" alt="오카맨션 애견동반 펜션 소개 영상" loading="lazy"><button class="play" aria-label="오카맨션 소개 영상 재생">▶</button></div>
   </div>
-  {own_videos(limit=None) and ('<div class="ovids-home">' + own_videos_pick(['drone-overview', 'drone-water-park', 'big-pool-day', 'retriever-swim', 'deck-night-1', 'fire-marshmallow']).replace('<div class="ovids">', '').rsplit('</div>', 1)[0] + '</div><p class="center"><a class="more light" href="' + BASE + '/gallery.html#oka-videos">영상 ' + str(len(VIDEOS)) + '개 전체 보기 ›</a></p>')}
+  {own_videos(limit=None) and ('<div class="ovids-home">' + own_videos_pick(home_vids()).replace('<div class="ovids">', '').rsplit('</div>', 1)[0] + '</div><p class="center"><a class="more light" href="' + BASE + '/gallery.html#oka-videos">영상 ' + str(len(VIDEOS)) + '개 전체 보기 ›</a></p>')}
 </div></section>
 
 <section class="trust"><div class="wrap trust-in">
@@ -1127,7 +1160,7 @@ def build_index():
   <div>{img('site/front', '오카맨션 입구', 'rounded')}</div>
 </div></section>
 """
-    body = reorder_home(body)
+    body = winter_home(reorder_home(body))
     layout("/", f"{S['name']} | 청주 애견동반 펜션 · 키즈 수영장 · 당일 바베큐 — {S['slogan']}", S["description"], body,
            jsonld=faq_ld)
 
