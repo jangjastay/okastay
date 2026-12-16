@@ -28,7 +28,7 @@ main{padding:8px 12px 60px;max-width:980px;margin:0 auto}
 .bar .n{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
 table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--sub);font-weight:700}
 td.r{text-align:right;font-variant-numeric:tabular-nums}.muted{color:var(--sub);font-size:.82rem}
-.login{max-width:360px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.report-link{display:inline-block;padding:9px 12px;margin:4px 4px 4px 0;background:var(--ink);color:#fff;border-radius:8px;text-decoration:none;font-weight:700}.login{max-width:360px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
 .login input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:10px 0}.login button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:inherit;font-weight:800}
 @media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.bar{grid-template-columns:90px 1fr 56px}.tile b{font-size:1.4rem}}
 </style>
@@ -38,7 +38,7 @@ td.r{text-align:right;font-variant-numeric:tabular-nums}.muted{color:var(--sub);
 <script src="/assets/js/config.js"></script>
 <script>
 (function(){
-var C=window.OKA||{},URL_=C.appsScriptUrl,K='oka_admin_key',key='',days=30,data=null,gsc=null;
+var C=window.OKA||{},URL_=C.appsScriptUrl,K='oka_admin_key',key='',days=30,data=null;
 try{key=localStorage.getItem(K)||''}catch(e){}
 var app=document.getElementById('app');
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -57,7 +57,7 @@ function load(){
     try{localStorage.setItem(K,key)}catch(e){}
     data=j;render();
   }).catch(function(){login('연결에 실패했어요. 잠시 뒤 다시 시도하세요.')});
-  if(!gsc)fetch('/data/gsc_queries.json?t='+Date.now()).then(function(r){return r.json()}).then(function(g){gsc=g;if(data)render()}).catch(function(){});
+
 }
 function count(arr,f){var m={};arr.forEach(function(x){var k=f(x)||'(없음)';m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
 function bars(list,total,lim){total=total||1;return list.slice(0,lim||12).map(function(x){var p=Math.round(x[1]*100/total);return '<div class="bar"><span class="t" title="'+esc(x[0])+'">'+esc(x[0])+'</span><span class="b"><i style="width:'+Math.max(p,2)+'%"></i></span><span class="n">'+x[1]+' · '+p+'%</span></div>'}).join('')||'<p class="muted">아직 기록이 없어요.</p>'}
@@ -95,8 +95,9 @@ function adsCard(){
 }
 function channelSalesCard(){
   if(!data.trackingReady)return '<div class="card"><h2>유입별 예약·실제입금액</h2><p class="muted">예약 추적용 Apps Script 배포 및 시트 초기 설정이 필요해요. 기존 방문 통계는 그대로 이용할 수 있어요.</p></div>';
-  var rows=(data.channelSales||[]).map(function(x){return '<tr><td>'+esc(x.source)+'</td><td class="r">'+x.requests+'</td><td class="r">'+x.confirmed+'</td><td class="r">'+won(x.revenue)+'</td><td class="r">'+x.paidMissing+'</td></tr>'}).join('');
-  return '<div class="card"><h2>유입별 예약·실제입금액</h2><p class="muted">예약 접수일 기준, 확정 상태의 실제입금액만 합산. 미입력·취소·환불은 별도 확인이 필요해요.</p><table><tr><th>유입</th><th class="r">신청</th><th class="r">확정</th><th class="r">확정 입금액</th><th class="r">금액 미입력</th></tr>'+rows+'</table><p class="muted">예약신청 시트 W열에 실제 입금액을 숫자로 입력하세요. 예상금액과 다릅니다. ChatGPT(일반)는 유료 표시 없는 유입으로 자연검색을 확정하는 지표는 아닙니다.</p></div>';
+  var visits=Object.create(null);(data.visits||[]).forEach(function(v){var s=v.s||'미분류';visits[s]=(visits[s]||0)+1});
+  var rows=(data.channelSales||[]).map(function(x){return '<tr><td>'+esc(x.source)+'</td><td class="r">'+(visits[x.source]||0)+'</td><td class="r">'+x.requests+'</td><td class="r">'+x.confirmed+'</td><td class="r">'+won(x.revenue)+'</td><td class="r">'+x.paidMissing+'</td></tr>'}).join('');
+  return '<div class="card"><h2>유입별 예약·실제입금액</h2><p class="muted">예약 접수일 기준, 확정 상태의 실제입금액만 합산. 방문은 같은 채널 표기의 일별 합이며 예약과 개별 연결된 코호트가 아니므로 전환율로 해석하지 마세요. 미입력·취소·환불은 별도 확인이 필요해요.</p><table><tr><th>유입</th><th class="r">방문(일별 합)</th><th class="r">신청</th><th class="r">확정</th><th class="r">확정 입금액</th><th class="r">금액 미입력</th></tr>'+rows+'</table><p class="muted">예약신청 시트 W열에 실제 입금액을 숫자로 입력하세요. 예상금액과 다릅니다. ChatGPT(일반)는 유료 표시 없는 유입으로 자연검색을 확정하는 지표는 아닙니다.</p></div>';
 }
 function render(){
   var v=data.visits,today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
@@ -109,10 +110,7 @@ function render(){
     '<div class="xl">'+ds.map(function(d,i){return '<i>'+((days<=14||i%Math.ceil(days/10)===0)?kday(d):'')+'</i>'}).join('')+'</div>';
   var src=count(v,function(x){return x.s}),page=count(v,function(x){return x.p}),dev=count(v,function(x){return x.m}),q=count(v.filter(function(x){return x.q}),function(x){return x.q});
   var refs=count(v.filter(function(x){return x.r}),function(x){try{var u=new URL(x.r);return u.hostname.replace(/^www\./,'')+u.pathname.slice(0,30)}catch(e){return x.r}});
-  var g='';
-  if(gsc&&gsc.queries){var imp=0,cl=0;gsc.queries.forEach(function(x){imp+=x.impressions||0;cl+=x.clicks||0});
-    g='<div class="card"><h2>구글 검색어 상세 (저장 자료: '+esc(gsc.updated||'')+')</h2><p>저장된 검색어 행의 노출 합계 <b>'+imp+'</b>회 · 클릭 합계 <b>'+cl+'</b>회</p><p class="muted">사이트 전체 실적이 아닙니다. 비공개 검색어·페이지별 중복 집계 등의 차이가 있을 수 있으며, 자동 갱신이 확인되지 않은 자료입니다. 전체 실적은 <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Search Console</a>에서 확인하세요.</p><table><tr><th>검색어</th><th class="r">노출</th><th class="r">클릭</th><th class="r">순위</th></tr>'+
-    gsc.queries.slice(0,15).map(function(x){return '<tr><td>'+esc(x.query)+'<div class="muted">'+esc((x.page||'').replace('https://okastay.kr',''))+'</div></td><td class="r">'+x.impressions+'</td><td class="r">'+x.clicks+'</td><td class="r">'+(x.position||'')+'</td></tr>'}).join('')+'</table></div>'}
+  var g='<div class="card"><h2>구글 자연검색 · 매일 자동 수집</h2><p>최신 28일 확정 검색 실적, 평균 순위, 검색어·페이지별 상위 100개를 비공개 Google 스프레드시트에서 확인하세요.</p><p><a class="report-link" href="https://docs.google.com/spreadsheets/d/1etWJ-TlSq94JUo0D-n3UJqgHPkGAr9PSVy5STo2FtCs/edit#gid=1869139655" target="_blank" rel="noopener noreferrer">최신 검색 통계 열기 ↗</a> <a class="report-link" href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer">Search Console ↗</a></p><p class="muted">오전 10시대 자동 수집 예정 · 실제 마지막 수집 시각은 시트에서 확인. Google 로그인 및 시트 접근 권한이 필요합니다. 방문 통계와 검색 실적은 집계 방식과 기간이 다릅니다.</p></div>';
   app.innerHTML='<header><b>방문 통계</b><span class="sp"></span><a href="/admin/">예약 관리</a><button id="rf">새로고침</button></header><main>'+
    '<div class="per">'+[[1,'오늘'],[7,'7일'],[30,'30일'],[90,'90일']].map(function(p){return '<button data-d="'+p[0]+'" class="'+(p[0]===days?'on':'')+'">'+p[1]+'</button>'}).join('')+'</div>'+
    '<div class="tiles"><div class="tile"><small>오늘 방문자</small><b>'+(byDay[today]||0)+'</b></div><div class="tile"><small>'+days+'일 방문자 (일별 합)</small><b>'+tot+'</b></div>'+
