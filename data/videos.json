@@ -1,5 +1,15 @@
 [
  {
+  "file": "air-bounce-v1",
+  "title": "오카맨션에어바운스",
+  "cat": "kids"
+ },
+ {
+  "file": "lobby-v1",
+  "title": "오카맨션로비",
+  "cat": "night"
+ },
+ {
   "file": "oka-kids-tour",
   "title": "오카키즈 한눈에 보기",
   "cat": "kids"
