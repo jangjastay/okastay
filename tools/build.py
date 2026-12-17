@@ -695,7 +695,8 @@ def build_landings():
         rvs = sorted(rvs, key=lambda r: -len(r["text"]))[:9]
         faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in L["faq"])
         others = "".join(f'<a href="{BASE}/cheongju/{o["slug"]}.html">{e(o["kw"])}</a>' for o in LANDINGS if o["slug"] != L["slug"])
-        rel = [o for o in STORIES if L["topic"] in (o.get("topic"),) or any(w in o["title"] for w in L["kw"].split()[-1:])][:3]
+        pin = [o for s in L.get("stories", []) for o in STORIES if o["slug"] == s]  # 페이지별로 꼭 이어 줄 글
+        rel = (pin + [o for o in STORIES if o not in pin and (L["topic"] in (o.get("topic"),) or any(w in o["title"] for w in L["kw"].split()[-1:]))])[:3]
         core = L["kw"].replace("청주 ", "").replace(" 펜션", "").replace(" ", "")
         core = {"카발리에": "캐벌리어", "미니핀": "미니어처핀셔", "셸티": "셔틀랜드쉽독", "코카스파니엘": "코커스패니얼", "웨스티": "웨스트하이랜드화이트테리어"}.get(core, core)  # 검색어 표기 ↔ 견종 가이드 표기
         brd = [b for b in BREEDS if len(core) >= 2 and L["topic"] == "pet" and core in b["name"].replace(" ", "")] if core not in ("애견", "강아지") else []
