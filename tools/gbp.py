@@ -53,6 +53,17 @@ for q in IG["posts"]:
     posts.append({"n": len(posts), "id": q["id"], "text": text, "image": img,
                   "image_file": "assets/gbp/" + img.rsplit("/", 1)[1],
                   "link": f"{URL}{path}{sep}utm_source=google&utm_medium=gbp&utm_campaign=post"})
+# GPT 작업함 '구글비즈니스' 원고 (data/gbp_extra.json) — 자동 대기열 뒤에 붙인다
+_xp = os.path.join(ROOT, "data", "gbp_extra.json")
+for x in (json.load(open(_xp, encoding="utf-8"))["posts"] if os.path.exists(_xp) else []):
+    img = gbp_img(f"{URL}/assets/ig/" + x["photo"].replace("/", "__") + ".jpg")
+    if not img or any(p["id"] == x["id"] for p in posts):
+        continue
+    path = x.get("path", "/")
+    sep = "&" if "?" in path else "?"
+    posts.append({"n": len(posts), "id": x["id"], "text": x["text"][:1450], "image": img,
+                  "image_file": "assets/gbp/" + img.rsplit("/", 1)[1],
+                  "link": f"{URL}{path}{sep}utm_source=google&utm_medium=gbp&utm_campaign=post"})
 os.makedirs(os.path.join(ROOT, "gbp"), exist_ok=True)
 json.dump({"note": "구글 비즈니스 프로필 게시물 대기열 — 하루 1개씩 순서대로, 올린 id는 gbp/posted.json", "count": len(posts), "posts": posts},
           open(os.path.join(ROOT, "gbp", "queue.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
