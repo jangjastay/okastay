@@ -183,9 +183,10 @@
     var ref = document.referrer || '', host = '', q = '';
     try { var u = new URL(ref); host = u.hostname; q = u.searchParams.get('query') || u.searchParams.get('q') || u.searchParams.get('oquery') || ''; } catch (e) { }
     var sp = new URLSearchParams(location.search), utm = sp.get('utm_source') || '';
-    var UTM = { 'chatgpt': 'ChatGPT(일반)', 'chatgpt.com': 'ChatGPT(일반)', 'openai': 'ChatGPT(일반)', bing: '빙', youtube: '유튜브', instagram: '인스타그램', ig: '인스타그램', kakao: '카카오', naver: '네이버', blog: '네이버 블로그', place: '네이버 플레이스', danggeun: '당근', google: '구글', app: '앱(홈 화면)' };
+    var UTM = { 'chatgpt': 'ChatGPT(일반)', 'chatgpt.com': 'ChatGPT(일반)', 'openai': 'ChatGPT(일반)', perplexity: 'Perplexity', 'perplexity.ai': 'Perplexity', gemini: 'Gemini', claude: 'Claude', 'claude.ai': 'Claude', copilot: 'Copilot', bing: '빙', youtube: '유튜브', instagram: '인스타그램', ig: '인스타그램', kakao: '카카오', naver: '네이버', blog: '네이버 블로그', place: '네이버 플레이스', danggeun: '당근', google: '구글', app: '앱(홈 화면)' };
     var isChat = /^(chatgpt(\.com)?|openai)$/i.test(utm) || (!utm && /(^|\.)(chatgpt\.com|chat\.openai\.com)$/i.test(host));
     var src = isChat ? (/^(cpc|paid|ppc|paid_search|paid_social)$/i.test(sp.get('utm_medium') || '') ? 'ChatGPT 광고' : 'ChatGPT(일반)') : (utm === 'google' && sp.get('utm_medium') === 'gbp') ? '구글 비즈니스' : (sp.get('gclid') || (utm === 'google' && sp.get('utm_medium') === 'cpc')) ? '구글 광고' : utm ? (UTM[utm.toLowerCase()] || utm) :
+      /(^|\.)perplexity\.ai$/.test(host) ? 'Perplexity' : /^gemini\.google\.com$/.test(host) ? 'Gemini' : /(^|\.)claude\.ai$/.test(host) ? 'Claude' : /^copilot\.microsoft\.com$/.test(host) ? 'Copilot' :
       /blog\.naver/.test(host) ? '네이버 블로그' : /map\.naver|place\.naver|m\.place/.test(host) ? '네이버 지도' : /naver/.test(host) ? '네이버 검색' : /google/.test(host) ? '구글' : /daum|kakao/.test(host) ? (/pf\.kakao|kakao\.com/.test(host) ? '카카오' : '다음') :
       /bing/.test(host) ? '빙' : /instagram/.test(host) ? '인스타그램' : /facebook|fb\./.test(host) ? '페이스북' : /youtube/.test(host) ? '유튜브' :
       /okastay\.kr/.test(host) ? '직접' : host ? host.replace(/^www\./, '') : '직접';
@@ -196,7 +197,7 @@
     if (!utm && !sp.get('gclid') && (!host || internal) && saved && now - saved.at < 1800000 && typeof saved.source === 'string') {
       src = saved.source;
     }
-    var known = ['ChatGPT(일반)','ChatGPT 광고','구글','구글 광고','구글 비즈니스','네이버','네이버 검색','네이버 블로그','네이버 플레이스','네이버 지도','빙','인스타그램','페이스북','유튜브','당근','카카오','다음','앱(홈 화면)','직접'];
+    var known = ['ChatGPT(일반)','ChatGPT 광고','Perplexity','Gemini','Claude','Copilot','구글','구글 광고','구글 비즈니스','네이버','네이버 검색','네이버 블로그','네이버 플레이스','네이버 지도','빙','인스타그램','페이스북','유튜브','당근','카카오','다음','앱(홈 화면)','직접'];
     window.okaAttribution = { source: known.indexOf(src) >= 0 ? src : '기타' };
     try { sessionStorage.setItem('oka_attribution', JSON.stringify({source: window.okaAttribution.source, at: now})); } catch(e) {}
     if (localStorage.getItem('oka_hit_day') === day) return;
@@ -306,19 +307,40 @@
   }
 })();
 
-/* 구글 애즈 전환 추적 — data/site.json site.google_ads 에 AW- ID를 넣으면 켜짐 */
+/* 광고 전환 추적 — data/site.json 에 값을 넣으면 켜짐
+   - 구글 애즈: site.google_ads 의 AW- ID와 라벨
+   - 네이버 광고: site.naver_ads.wa 에 네이버 공통 스크립트 AccountId(s_로 시작)
+   예약 신청 완료 = 네이버 'lead'(신청완료), 카톡 상담 클릭 = custom001, 전화 클릭 = custom002 */
 (function () {
-  var G = (window.OKA || {}).gads || {};
-  window.okaConv = function () { };
-  if (!G.id) return;
-  var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + G.id; document.head.appendChild(s);
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { dataLayer.push(arguments); };
-  gtag('js', new Date()); gtag('config', G.id);
-  window.okaConv = function (kind) {
-    var l = G['label_' + kind]; if (!l) return;
-    gtag('event', 'conversion', { send_to: G.id + '/' + l });
-  };
+  var O = window.OKA || {}, G = O.gads || {}, N = O.nads || {};
+  var senders = [];
+  window.okaConv = function (kind) { senders.forEach(function (f) { try { f(kind); } catch (e) { } }); };
+  if (G.id) {
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + G.id; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', G.id);
+    senders.push(function (kind) {
+      var l = G['label_' + kind]; if (!l) return;
+      gtag('event', 'conversion', { send_to: G.id + '/' + l });
+    });
+  }
+  if (N.wa) {
+    var NTYPE = { reserve: 'lead', kakao: 'custom001', tel: 'custom002' };
+    var w = document.createElement('script'); w.async = true; w.src = 'https://wcs.naver.net/wcslog.js';
+    w.onload = function () {
+      window.wcs_add = window.wcs_add || {}; window.wcs_add.wa = N.wa;
+      if (window.wcs) { wcs.inflow('okastay.kr'); }
+      if (window.wcs_do) wcs_do();
+    };
+    document.head.appendChild(w);
+    senders.push(function (kind) {
+      var t = NTYPE[kind]; if (!t || !window.wcs) return;
+      window.wcs_add = window.wcs_add || {}; window.wcs_add.wa = N.wa;
+      wcs.trans({ type: t });
+    });
+  }
+  if (!senders.length) return;
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href]'); if (!a) return;
     var h = a.getAttribute('href') || '';
