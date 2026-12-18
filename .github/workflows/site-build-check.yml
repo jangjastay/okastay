@@ -66,5 +66,18 @@ jobs:
                   assert dest.is_file(), target
           reserve = (root / "reserve.html").read_text(encoding="utf-8")
           assert "예약 신청" in reserve and "reserve.js" in reserve
-          print("Homepage, six search landing pages, target files, reservation markup: OK")
+          for path in ("index.html", "day/warm-pool.html", "season/index.html"):
+              h = (root / path).read_text(encoding="utf-8")
+              assert "/reserve.html?type=day&product=warm-pool" not in h, path
+              assert 'href="tel:010-7369-1855"' in h, path
+          assert '<option value="warm-pool">' not in reserve
+          assert "온수풀·사우나는" in reserve
+          for path in ("index.html", "day/index.html", "day/warm-pool.html", "day/kids.html", "day/bbq.html", "day/fire.html"):
+              h = (root / path).read_text(encoding="utf-8")
+              assert "이용 요금과 예약 안내" in h, path
+              for ld in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
+                  json.loads(ld)
+          assert "https://blog.naver.com/blacksepo1" in home
+          assert "https://map.naver.com/p/entry/place/1408288082" in home
+          print("Homepage, landing links, reservation markup, phone-only warm pool and visible product answers: OK")
           PY

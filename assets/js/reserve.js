@@ -18,6 +18,12 @@
 
   // ---- URL로 넘어온 값 채우기 ----
   var q = new URLSearchParams(location.search);
+  // Phone-only product: old links lead to its published details.
+  if (q.get('product') === 'warm-pool') {
+    var next = new URL('/day/warm-pool.html', location.origin);
+    ['utm_source','utm_medium','utm_campaign','oka_test'].forEach(function(k){if(q.has(k)) next.searchParams.set(k,q.get(k));});
+    location.replace(next.href); return;
+  }
   ['type', 'with'].forEach(function (k) {
     var v = q.get(k); if (!v) return;
     var el = form.querySelector('input[name=' + k + '][value=' + v + ']'); if (el) el.checked = true;
@@ -183,6 +189,7 @@
     ev.preventDefault();
     if ($('website').value) return; // 스팸봇
     var stay = mode() === 'stay';
+    if (!stay && $('product').value === 'warm-pool') return show('온수풀·사우나는 전화문의 전용입니다. 010-7369-1855로 문의해 주세요.', true);
     if (!state.start || (stay && !state.end)) return show(stay ? '체크인·체크아웃 날짜를 골라주세요.' : '이용 날짜를 골라주세요.', true);
     if (!$('name').value.trim()) return show('예약자 이름을 적어주세요.', true);
     if (!/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test($('phone').value.replace(/\s/g, ''))) return show('휴대폰 번호를 확인해주세요.', true);

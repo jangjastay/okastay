@@ -172,7 +172,29 @@ def jsonld_business():
     return j
 
 
+# Visible product answers, official sources and booking handoff for people and AI assistants.
+BOOKING_ANSWERS = {"/":[["숙박 없이 이용할 수 있나요?","청주 미원 오카맨션·오카키즈에서 당일 체험과 공간대여, 캠핑·숙박을 운영합니다. 시설별 운영일과 이용 조건을 확인해 주세요.","/day/","당일 체험 안내"],["온수풀과 사우나를 함께 이용할 수 있나요?","두 시설을 함께 운영하며 이용 가능 회차와 요금은 전화로 확인해 주세요.","/day/warm-pool.html","온수풀·사우나 안내"],["반려견 동반·캠핑·단체 이용은?","반려견 동반 조건, 캠핑 상품 및 단체 이용 조건은 각각의 안내 페이지에서 확인하세요.","/camp/","캠핑 안내"]],"/day/":[["당일 이용 예약은 어떻게 하나요?","키즈·바베큐·불멍은 상품별 온라인 신청, 온수풀·사우나는 전화문의입니다.","/reserve.html?type=day","당일 예약 신청"]],"/day/warm-pool.html":[["온수풀·사우나 이용 방법은?","두 시설을 함께 운영합니다. 2시간 기준 2인 70,000원, 최대 4인, 추가 1인 10,000원으로 게시되어 있으며 희망 날짜·시간·인원과 최종 요금을 전화로 확인해 주세요.","tel:010-7369-1855","온수풀·사우나 전화문의"]],"/day/kids.html":[["아이와 숙박 없이 놀 수 있나요?","오카키즈 오후 3시간권 15,000원, 오후종일권 20,000원, 야간권 10,000원입니다. 기상과 계절에 따라 시설 운영은 제한될 수 있습니다.","/reserve.html?type=day&product=kids&with=kids","키즈 이용 신청"]],"/day/bbq.html":[["장보기 없이 바베큐할 수 있나요?","간편 고기세트 65,000원, 실내 바베큐장 10,000원, 야외 바베큐장 30,000원으로 게시되어 있습니다. 시설과 장비 및 최종 요금을 확인해 주세요.","/reserve.html?type=day&product=bbq","바베큐 예약 신청"]],"/day/fire.html":[["당일 불멍도 가능한가요?","당일 및 숙박 고객 모두 저녁 불멍을 추가할 수 있습니다. 불멍세트 15,000원이며 날씨와 안전 상황에 따라 제한될 수 있습니다.","/reserve.html?type=day&product=fire","불멍 예약 신청"]]}
+OFFICIAL_CHANNELS = [["오카맨션 네이버 플레이스","https://map.naver.com/p/entry/place/1408288082"],["오카키즈 네이버 플레이스","https://map.naver.com/p/entry/place/2057343585"],["공식 네이버 블로그","https://blog.naver.com/blacksepo1"]]
+
+def booking_answer_section(path):
+    items = BOOKING_ANSWERS.get(path)
+    if not items:
+        return ""
+    content = "".join(f'<h3>{e(q)}</h3><p>{e(a)}</p><p><a class="btn ghost" href="{e(u)}">{e(label)}</a></p>' for q,a,u,label in items)
+    out = '<section class="sec pt0"><div class="wrap narrow"><h2>이용 요금과 예약 안내</h2>' + content + '<p class="note">온라인 신청은 숙소 확인 연락과 입금 후 확정됩니다. 방문일 운영 여부를 확인해 주세요.</p></div></section>'
+    if path == "/":
+        out += '<section class="sec pt0"><div class="wrap narrow"><h2>공식 운영 채널</h2><div class="btn-row">' + "".join(f'<a class="btn ghost" href="{e(u)}" target="_blank" rel="noopener">{e(label)}</a>' for label,u in OFFICIAL_CHANNELS) + '</div></div></section>'
+    return out
+
 def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noindex=False):
+    body += booking_answer_section(path)
+    if path == "/day/warm-pool.html":
+        body = body.replace(f'<a class="btn lg block" href="{BASE}/reserve.html?type=day&product=warm-pool">온수풀 &amp; 사우나 텐트 공간 대여 예약 신청</a>', '<a class="btn lg block" href="tel:010-7369-1855">온수풀·사우나 전화문의</a><p class="note">온수풀·사우나는 전화문의 전용입니다. 희망 날짜·시간·인원을 알려주세요. <a href="tel:010-7369-1855">010-7369-1855</a></p>')
+    if path == "/reserve.html":
+        body = body.replace("신청 → 숙소 확인 연락 → 입금하면 확정. 결제는 확인 연락 후에 합니다.</p>", "신청 → 숙소 확인 연락 → 입금하면 확정. 결제는 확인 연락 후에 합니다.</p>" + "<p class=\"note\">온수풀·사우나는 <a href=\"/day/warm-pool.html\">상품 안내</a> 또는 <a href=\"tel:010-7369-1855\">전화문의 010-7369-1855</a>로 진행해 주세요.</p>", 1)
+    if path == "/news/warm-pool-renewal.html":
+        body = body.replace(f'<a class="btn ghost" href="{BASE}/reserve.html">예약 신청</a>', '<a class="btn ghost" href="tel:010-7369-1855">온수풀·사우나 전화문의</a>')
+        body = '<section class="sec pt0"><div class="wrap narrow"><p class="note">온수풀·사우나는 전화문의 전용입니다. 희망 날짜·시간·인원을 알려주세요. <a href="tel:010-7369-1855">010-7369-1855</a></p></div></section>' + body
     canonical = S["url"] + path
     og = f'{S["url"]}/assets/img/{og_img or S["hero_photo"]}.jpg'
     def _cur(h):
@@ -183,6 +205,13 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
     nav += (f'<details class="nav-dd all"><summary><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>전체메뉴</span></summary>'
             f'<div class="dd-menu wide">{dd}</div></details>')
     lds = [jsonld_business()] + (jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else []))
+    if path == "/":
+        lds[0]["sameAs"] = list(dict.fromkeys(lds[0].get("sameAs", []) + [OFFICIAL_CHANNELS[0][1], OFFICIAL_CHANNELS[2][1]]))
+    if path in BOOKING_ANSWERS:
+        for ld in lds:
+            if ld.get("@type") == "Service":
+                ld["url"] = S["url"] + path
+                ld["description"] = BOOKING_ANSWERS[path][0][1]
     verify = ""
     if S["naver_site_verification"]:
         verify += f'<meta name="naver-site-verification" content="{e(S["naver_site_verification"])}">'
@@ -926,7 +955,7 @@ def pick_card(kind, slug, name, short, photo, price, info, href, book, who, seas
             f'{f"<span class=pk-badge>{e(season_note)}</span>" if season_note else ""}</a>'
             f'<div class="pk-b"><h3><a href="{BASE}{href}">{e(name)}</a></h3><p>{e(short)}</p>'
             f'{f"<p class=pk-info>{e(info)}</p>" if info else ""}{f"<p class=pk-price>{e(price)}</p>" if price else ""}'
-            f'<div class="pk-cta"><a class="btn sm ghost" href="{BASE}{href}">자세히</a><a class="btn sm" href="{BASE}{book}">{"예약 신청" if "reserve" in book else "문의·안내"}</a></div></div></article>')
+            f'<div class="pk-cta"><a class="btn sm ghost" href="{BASE}{href}">자세히</a><a class="btn sm" href="{book if book.startswith("tel:") else BASE + book}">{"전화문의" if book.startswith("tel:") else "예약 신청" if "reserve" in book else "문의·안내"}</a></div></div></article>')
 
 
 # 겨울(12~2월) 메인: 여름 느낌 사진 → 따뜻하고 재밌는 겨울 실제 사진 (메인 페이지에만 적용, 상품 페이지는 그대로)
@@ -996,7 +1025,7 @@ def finder_cards():
             continue
         note = "여름 시즌 운영" if sl == "pool" and cs["key"] != "summer" else ""
         out.append(pick_card("short", sl, p["name"], p["short"], p["photos"][0] if p.get("photos") else None, p.get("price_text", ""),
-                             " · ".join(p.get("detail", [])[:2]), f"/day/{sl}.html", (f"/reserve.html?type=day&product={sl}" if p.get("bookable", True) else f"/day/{sl}.html#info"), PICK_WHO.get(sl, "family kids couple"), note))
+                             " · ".join(p.get("detail", [])[:2]), f"/day/{sl}.html", (f"tel:{S['phone']}" if sl == "warm-pool" else f"/reserve.html?type=day&product={sl}" if p.get("bookable", True) else f"/day/{sl}.html#info"), PICK_WHO.get(sl, "family kids couple"), note))
     out.append(pick_card("short", "dog-yard", "애견운동장 · 반려견 수영장", "어질리티 운동장에서 뛰고, 반려견 전용 수영장에서 물놀이",
                          "pet/ig-agility-dog", "", "이용 조건은 안내 페이지에서 확인", "/space/dog-agility-yard.html", "/space/dog-swimming-pool.html", "pet"))
     rooms_n = len([r for r in D["rooms"] if r["group"] != "camp"])
@@ -1635,7 +1664,7 @@ def build_guide():
 # ---------- 예약 ----------
 def build_reserve():
     room_opts = "".join(f'<option value="{r["slug"]}" data-large="{1 if r["large_dog"] else 0}">{e(r["name"])} — {e(r["summary"])}</option>' for r in D["rooms"])
-    day_opts = "".join(f'<option value="{p["slug"]}">{e(p["name"])} ({e(p["price_text"])})</option>' for p in D["day_products"])
+    day_opts = "".join(f'<option value="{p["slug"]}">{e(p["name"])} ({e(p["price_text"])})</option>' for p in D["day_products"] if p["slug"] != "warm-pool")
     addons = "".join(f'<label class="check"><input type="checkbox" name="addons" value="{a["id"]}"><span>{e(a["name"])} <em>{won(a["price"])}</em></span></label>' for a in D["addons"])
     body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">RESERVATION</p><h1>예약 신청</h1>
 <p>신청 → 숙소 확인 연락 → 입금하면 확정. 결제는 확인 연락 후에 합니다.</p></div></section>
