@@ -186,7 +186,7 @@
   "pet_free": 1,
   "pet_rule": "반려견 1마리 무료, 2마리째부터 1마리당 30,000원 (12kg 미만은 2마리까지)",
   "large_dog_fee": 50000,
-  "large_dog_rule": "대형견 50,000원 · 301호만 가능, 사전 문의 필수",
+  "large_dog_rule": "대형견 1마리당 50,000원(첫 마리부터) · 301호만 가능, 사전 문의 필수",
   "extra_person_fee": 20000,
   "infant_rule": "36개월 미만 무료",
   "refund": [
