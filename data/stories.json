@@ -3606,6 +3606,10 @@
    [
     "강아지도 함께 갈 수 있나요?",
     "네, 전 객실 반려견 동반이 가능해요. 12kg 미만 소형견은 2마리까지, 1마리 20,000원이에요."
+   ],
+   [
+    "아이랑 겨울 펜션에 갔는데 눈이 오거나 너무 추우면 일정을 어떻게 바꾸면 좋을까요?",
+    "오카키즈 놀이터와 애견운동장은 야외라 눈비나 강한 바람이 있는 날엔 이용이 제한될 수 있어요. 그럴 땐 바깥 놀이를 해가 잠깐 드는 낮 시간으로 짧게 몰고, 나머지는 실내로 옮기면 돼요. 저녁은 실내 바베큐장(10,000원)에서, 식사 뒤에는 로비에서 빌린 보드게임으로 객실에서 시간을 보내고, 깜빡한 아이 간식이나 물티슈는 24시 무인 편의점에서 채우면 다시 차를 몰고 나갈 일이 없어요. 방문 당일 야외 시설 운영 여부는 010-7369-1855로 확인해 주세요."
    ]
   ],
   "links": [
@@ -3615,7 +3619,9 @@
    "/cheongju/cheongju-kids-pension.html",
    "/story/cheongju-kids-day-trip.html",
    "/cheongju/cheongju-rainy-day-places.html",
-   "/cheongju/chungbuk-kids-pension.html"
+   "/cheongju/chungbuk-kids-pension.html",
+   "/story/cheongju-christmas-family-stay.html",
+   "/story/cheongju-winter-miwon-course.html"
   ],
   "sources": [],
   "date": "2026-12-01"
@@ -4377,12 +4383,18 @@
    [
     "생일 사진 소품은 따로 챙겨야 하나요?",
     "반려견 포토존에 팝아트 액자와 바나나 방석이 있어 기본 사진은 충분히 나와요. 생일 모자나 스카프 정도만 챙기고, 강아지가 불편해하면 바로 벗겨 주세요."
+   ],
+   [
+    "강아지 생일파티를 1박으로 하면 입실부터 퇴실까지 순서는 어떻게 잡으면 좋을까요?",
+    "입실이 15:00라 도착하면 먼저 객실에서 강아지가 냄새를 맡으며 쉬게 하고, 컨디션이 좋을 때 포토존에서 생일 사진을 찍어 두세요. 해 지기 전에 인조잔디 애견운동장이나 반려견 전용 수영장(구명조끼 대여)에서 실컷 놀게 하고, 저녁은 실내 바베큐장(10,000원)에서 보호자 식사와 반려견용 케이크를 함께 챙기면 돼요. 다음 날은 오전에 짧게 한 번 더 뛰고 11:00 퇴실에 맞춰 정리하면 강아지도 무리하지 않아요."
    ]
   ],
   "links": [
    "/space/dog-photozone.html",
    "/story/dog-bbq-food-safety.html",
-   "/story/dog-photo-tips.html"
+   "/story/dog-photo-tips.html",
+   "/story/dog-christmas-trip-plan.html",
+   "/story/dog-fight-play-signs.html"
   ],
   "sources": [
    [
@@ -5101,12 +5113,18 @@
    [
     "후기에 없는 내용은 어떻게 확인하나요?",
     "몸무게 기준, 대형견 가능 객실, 추가 요금, 환불 규정처럼 예약에 직접 영향을 주는 내용은 후기보다 숙소 공지와 문의로 확인하는 게 정확해요. 오카맨션은 전화(010-7369-1855)나 예약 페이지로 문의할 수 있어요."
+   ],
+   [
+    "몇 달 전 후기에 적힌 요금이나 시설이 지금도 같은지는 어떻게 알 수 있나요?",
+    "후기는 쓴 날의 기준이라 요금이나 운영 방식이 그 뒤에 바뀌었을 수 있어요. 후기에서는 분위기와 동선을 참고하고, 금액과 조건은 숙소가 지금 안내하는 내용으로 다시 맞춰 보세요. 오카맨션은 현재 12kg 미만 소형견 2마리까지 전 객실 동반(1마리 20,000원), 대형견은 301호만 50,000원·사전 문의, 대형 야외수영장은 1인 10,000원(24개월 미만 무료, 현장결제)이에요. 이 밖의 항목은 예약 전에 010-7369-1855로 물어봐 주세요."
    ]
   ],
   "links": [
    "/reviews/pet.html",
    "/story/large-dog-stay-guide.html",
-   "/story/pet-pension-weight-limit.html"
+   "/story/pet-pension-weight-limit.html",
+   "/story/cheongju-dog-friendly-cafe.html",
+   "/story/cheongju-christmas-family-stay.html"
   ],
   "sources": [],
   "date": "2026-12-07"
@@ -5370,7 +5388,8 @@
    "/day/deck.html",
    "/space/dog-agility-yard.html",
    "/reserve.html",
-   "/cheongju/cheongju-rainy-day-places.html"
+   "/cheongju/cheongju-rainy-day-places.html",
+   "/story/pet-pension-review-check.html"
   ],
   "sources": [],
   "date": "2026-12-08"
@@ -6772,7 +6791,8 @@
   "links": [
    "/story/christmas-dog-pension.html",
    "/rooms/",
-   "/reserve.html"
+   "/reserve.html",
+   "/story/dog-birthday-party-pension.html"
   ],
   "sources": []
  },
@@ -6842,7 +6862,8 @@
   "links": [
    "/rooms/207.html",
    "/story/year-end-family-pension.html",
-   "/reserve.html"
+   "/reserve.html",
+   "/story/kids-winter-pension.html"
   ],
   "sources": []
  },
