@@ -13,6 +13,9 @@ D = json.load(open(os.path.join(ROOT, "data/site.json"), encoding="utf-8"))
 # ---------- 인스타그램(@stay_oka) 사진·영상 → 해당 갤러리·상품 사진에 자동 배치 ----------
 _igp = os.path.join(ROOT, "data", "instagram.json")
 IG = json.load(open(_igp, encoding="utf-8")) if os.path.exists(_igp) else {"posts": []}
+# 사진별 설명문(alt) — GPT가 사진을 보고 쓴 설명을 Claude가 반영 (data/photo_alt.json: {"g/키": "설명"})
+_pap = os.path.join(ROOT, "data", "photo_alt.json")
+PHOTO_ALT = json.load(open(_pap, encoding="utf-8")) if os.path.exists(_pap) else {}
 IG_RULES = [(r"반려견\s*수영장|강아지\s*수영|댕댕.*수영|도그\s*풀", "반려견 수영장", ["pool"]),
             (r"불멍|캠프파이어|장작", "불멍존", ["fire"]),
             (r"바베큐|바비큐|고기|그릴", "바베큐", ["bbq"]),
@@ -85,6 +88,8 @@ def img(key, alt, cls="", eager=False, sizes="(max-width:720px) 100vw, 50vw"):
     if not os.path.exists(os.path.join(ROOT, "assets", "img", key + "-s.jpg")):
         print("WARN missing image", key)
         return ""
+    if PHOTO_ALT.get(key):
+        alt = PHOTO_ALT[key]
     lazy = 'fetchpriority="high"' if eager else 'loading="lazy"'
     w, h = _img_size(key)
     wh = f'width="{w}" height="{h}" ' if w else ""
