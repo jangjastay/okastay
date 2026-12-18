@@ -103,7 +103,7 @@
       var b = bmap[$('#ck-breed').value], kg = +$('#ck-kg').value || 0, n = Math.max(1, +$('#ck-n').value || 1), note = '';
       if (b) note = '<p class="note">' + esc(b.n) + ' 평균 ' + b.kg[0] + '~' + b.kg[1] + 'kg · 우리 강아지 실제 몸무게를 넣어 주세요.</p>';
       var out;
-      if (kg < 12 && n <= 2) out = '<p class="big ok">✅ 전 객실 입실 가능</p><p>12kg 미만 소형견 ' + n + '마리 · 반려견 요금 ' + won(DATA.pet_fee * n) + '</p><a class="btn" href="/rooms/">객실 고르기 ›</a> <a class="btn ghost" href="/reserve.html">예약 신청 ›</a>';
+      if (kg < 12 && n <= 2) out = '<p class="big ok">✅ 전 객실 입실 가능</p><p>12kg 미만 소형견 ' + n + '마리 · 반려견 요금 ' + won(DATA.pet_fee * Math.max(0, n - (DATA.pet_free || 0))) + (DATA.pet_free ? ' (1마리 무료)' : '') + '</p><a class="btn" href="/rooms/">객실 고르기 ›</a> <a class="btn ghost" href="/reserve.html">예약 신청 ›</a>';
       else if (kg < 12) out = '<p class="big warn">📞 사전 문의가 필요해요</p><p>소형견은 한 객실에 2마리까지예요. ' + n + '마리는 객실을 나누거나 전화로 문의해 주세요.</p><a class="btn" href="tel:' + esc(C.phone || '') + '">☎ 전화 문의</a>';
       else out = '<p class="big warn">🏠 301호에서 가능 (사전 문의 필수)</p><p>12kg 이상 대형견은 단독 루프탑 애견운동장이 있는 301호만 가능해요. 대형견 요금 ' + won(DATA.large_fee) + (n > 1 ? ' · ' + n + '마리는 꼭 먼저 문의해 주세요.' : '') + '</p><a class="btn" href="/rooms/301.html">301호 보기 ›</a> <a class="btn ghost" href="tel:' + esc(C.phone || '') + '">☎ 전화 문의</a>';
       $('#ck-out').innerHTML = note + out + (b ? '<p><a href="/dog/' + esc(b.slug) + '.html">' + esc(b.n) + ' 여행 가이드 ›</a></p>' : '');

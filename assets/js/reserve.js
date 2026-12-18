@@ -125,7 +125,7 @@
           if (r.max && adults + kids > r.max) notes.push('최대 ' + r.max + '인까지 이용할 수 있어요.');
           if (extra) { rows.push(['추가 인원 ' + extra + '명 × ' + nights + '박', won(extra * P.extra_person_fee * nights)]); total += extra * P.extra_person_fee * nights; }
         } else if (adults + kids > 2) { rows.push(['추가 인원', '확인 후 안내']); unknown = true; }
-        if (dogs) { rows.push(['반려견 ' + dogs + '마리', won(dogs * P.pet_fee)]); total += dogs * P.pet_fee; }
+        if (dogs) { var paid = Math.max(0, dogs - (P.pet_free || 0)); rows.push(['반려견 ' + dogs + '마리' + (P.pet_free && dogs <= P.pet_free ? ' (1마리 무료)' : P.pet_free ? ' (1마리 무료 + ' + paid + '마리)' : ''), won(paid * P.pet_fee)]); total += paid * P.pet_fee; }
         if (big) { rows.push(['대형견 ' + big + '마리 (사전 문의)', won(big * P.large_dog_fee)]); total += big * P.large_dog_fee; }
       }
       if (dogs > 2) notes.push('12kg 미만 소형견은 2마리까지 가능해요.');

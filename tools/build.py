@@ -531,7 +531,7 @@ BREED_PHOTOS = ["pet/lawn", "pet/agility", "pet/dog-pool", "pet/poodles", "pet/a
 
 def breed_stay(b):
     lo, hi = b["kg"]
-    small = f'<li><a href="{BASE}/rooms/">2층 객실 201~207호</a> — 12kg 미만 소형견은 2마리까지 함께 묵을 수 있어요. (1마리 {won(POL["pet_fee"])})</li>'
+    small = f'<li><a href="{BASE}/rooms/">2층 객실 201~207호</a> — 12kg 미만 소형견은 2마리까지 함께 묵을 수 있어요. (1마리 무료, 2마리째 {won(POL["pet_fee"])})</li>'
     big = f'<li><a href="{BASE}/rooms/301.html">301호 단독 애견운동장 객실</a> — 대형견은 이 객실에서만 가능해요. ({won(POL["large_dog_fee"])}, 사전 문의)</li>'
     if hi < 12:
         return small, f"{b['name']}는 평균 체중이 {lo}~{hi}kg 정도라 오카맨션 전 객실에서 함께 묵을 수 있어요."
@@ -1282,7 +1282,7 @@ def build_index():
 
 <section class="sec"><div class="wrap narrow about-oka">
   <div class="h-head"><p class="eyebrow dark">ABOUT</p><h2>청주 애견펜션 · 키즈펜션 오카맨션은 이런 곳이에요</h2></div>
-  <p><b>오카맨션(오카멘션, OKA MANSION)</b>은 충청북도 청주시 상당구 미원면 운암옥화길, 옥화구곡과 옥화자연휴양림으로 이어지는 길에 있는 <a href="{BASE}/cheongju/cheongju-aegyeon-pension.html">애견동반 펜션</a>이에요. 객실 8개 모두 반려견과 함께 묵을 수 있고, 12kg 미만 소형견은 2마리까지 들어갈 수 있어요(1마리 20,000원). 대형견은 단독 루프탑 애견운동장이 딸린 <a href="{BASE}/rooms/301.html">301호</a>에서 사전 문의 후 묵을 수 있어요.</p>
+  <p><b>오카맨션(오카멘션, OKA MANSION)</b>은 충청북도 청주시 상당구 미원면 운암옥화길, 옥화구곡과 옥화자연휴양림으로 이어지는 길에 있는 <a href="{BASE}/cheongju/cheongju-aegyeon-pension.html">애견동반 펜션</a>이에요. 객실 8개 모두 반려견과 함께 묵을 수 있고, 12kg 미만 소형견은 2마리까지 들어갈 수 있어요(1마리 무료·2마리째부터 30,000원). 대형견은 단독 루프탑 애견운동장이 딸린 <a href="{BASE}/rooms/301.html">301호</a>에서 사전 문의 후 묵을 수 있어요.</p>
   <p>숙소 안에 <a href="{BASE}/cheongju/cheongju-dog-playground.html">인조잔디 애견운동장</a>과 어질리티, <a href="{BASE}/cheongju/cheongju-dog-pool.html">반려견 전용 수영장</a>(구명조끼 대여)이 있고, 사람용 <a href="{BASE}/cheongju/cheongju-pool-pension.html">대형 야외수영장</a>과 온수풀, 아이들을 위한 <a href="{BASE}/cheongju/cheongju-kids-pension.html">오카키즈 놀이터·물놀이장</a>이 따로 있어 아이와 강아지가 각자 놀 수 있어요.</p>
   <p>장보기 없이 와도 <a href="{BASE}/cheongju/cheongju-bbq-pension.html">실내·야외 바베큐장</a>과 간편 고기세트, <a href="{BASE}/cheongju/cheongju-winter-fire.html">불멍세트</a>, 24시 무인 편의점으로 하루를 보낼 수 있어요. 자고 가지 않아도 되는 <a href="{BASE}/day/">당일 이용</a>도 있어요.</p>
   <p>다녀간 손님들의 <a href="{BASE}/reviews/pet.html">반려견 동반 후기</a>, <a href="{BASE}/reviews/kids.html">아이랑 후기</a>, <a href="{BASE}/reviews/pool.html">수영장 후기</a>도 확인해 보세요. 입실 15:00 · 퇴실 11:00, 예약 문의 ☎ {e(S['phone'])}.</p>
@@ -1382,7 +1382,7 @@ RV_KEYS = [("청결", r"깨끗|깔끔|청결|쾌적"), ("친절", r"친절"), ("
 def room_bits(r):
     g = r["group"]
     if g == "standard":
-        hi = [("🐶", "소형견 2마리까지", "12kg 미만 소형견과 함께 묵을 수 있어요. 1마리 " + won(POL["pet_fee"]) + "."),
+        hi = [("🐶", "소형견 2마리까지", "12kg 미만 소형견과 함께 묵을 수 있어요. 1마리 무료, 2마리째 " + won(POL["pet_fee"]) + "."),
               ("🧺", "반려견 용품 준비", "반려견 식기, 배변패드, 침대 계단이 객실에 있어요."),
               ("📺", "넷플릭스", "객실에서 넷플릭스로 영화 보며 쉴 수 있어요.")]
         am = [("🍽️", "반려견 식기"), ("🧻", "배변패드"), ("🪜", "반려견 침대 계단"), ("📺", "넷플릭스"), ("❄️", "냉난방")]
@@ -1788,7 +1788,7 @@ RV_EXTRA = {
         "h2": "청주 강아지 동반 호텔을 찾다가 이 후기를 보고 계신다면",
         "p": ("청주 시내에서 강아지와 함께 잘 수 있는 호텔을 찾다 보면 선택지가 많지 않아 펜션까지 알아보게 되는 경우가 많아요. "
               "오카맨션은 호텔처럼 객실 안에서 반려견과 같이 자는 구조이고, 모든 객실이 반려견 동반 객실이에요. "
-              "12kg 미만 소형견은 2마리까지 함께 묵을 수 있고 1마리당 20,000원이에요. 대형견은 단독 루프탑 애견운동장이 딸린 301호에서만 받으며 50,000원, 사전 문의가 필요해요. "
+              "12kg 미만 소형견은 2마리까지 함께 묵을 수 있고 1마리 무료·2마리째부터 30,000원이에요. 대형견은 단독 루프탑 애견운동장이 딸린 301호에서만 받으며 50,000원, 사전 문의가 필요해요. "
               "호텔과 다른 점은 객실 밖에서도 강아지와 할 게 있다는 것 — 인조잔디 애견운동장과 어질리티, 구명조끼를 빌려주는 반려견 전용 수영장이 단지 안에 있어요. "
               "위 후기에서 손님들이 가장 많이 이야기한 것도 바로 이 공간들이에요."),
         "link": ("/cheongju/cheongju-dog-friendly-hotel.html", "청주 강아지 동반 호텔 대신 오카맨션 안내 보기"),
@@ -2044,7 +2044,7 @@ def build_fun():
 <div class="fun-result" id="ck-out" aria-live="polite"></div></div>
 <h2>반려견 입실 기준</h2><ul class="dots"><li>{e(POL['pet_rule'])}</li><li>{e(POL['large_dog_rule'])}</li></ul>
 <p class="note">견종 평균 몸무게는 참고값이에요. 실제 우리 강아지 몸무게 기준으로 안내드려요.</p></div></section>
-{fun_data_tag({"breeds": bl, "pet_fee": POL["pet_fee"], "large_fee": POL["large_dog_fee"]})}"""
+{fun_data_tag({"breeds": bl, "pet_fee": POL["pet_fee"], "pet_free": POL.get("pet_free", 0), "large_fee": POL["large_dog_fee"]})}"""
     layout("/fun/breed-check.html", "견종별 애견펜션 입실 확인 — 소형견·대형견 가능 객실 | 오카맨션",
            "견종·몸무게·마릿수로 오카맨션 입실 가능 여부와 반려견 요금 확인. 12kg 미만 소형견 2마리 전 객실, 대형견 301호.", body, scripts=("fun.js",))
 
