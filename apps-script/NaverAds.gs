@@ -60,12 +60,15 @@ function naverAdsReport_(day) {
 
   // 2) 실적 읽기
   var campStat = nadStats_(Object.keys(campName), day);
+  var grpStat = nadStats_(Object.keys(grpName), day);
   var kwStat = nadStats_(kws.map(function (k) { return k.id; }), day);
   var tot = { imp: 0, clk: 0, cost: 0 };
   Object.keys(campName).forEach(function (id) { var s = campStat[id]; if (s) { tot.imp += s.imp; tot.clk += s.clk; tot.cost += s.cost; } });
 
   var terms = [];
   try { terms = nadSearchTerms_(day); } catch (e) { Logger.log('검색어 보고서 실패(나머지는 정상 기록): ' + e.message); }
+  var kwGot = Object.keys(kwStat).length, kwImp = kws.filter(function (k) { return kwStat[k.id] && kwStat[k.id].imp; }).length;
+  Logger.log('점검: 광고그룹 ' + Object.keys(grpName).length + '개, 키워드 실적 응답 ' + kwGot + '개 중 노출 있는 키워드 ' + kwImp + '개');
 
   // 3) 예약 (예약 시트 '예약신청')
   var res = nadBookings_(day);
@@ -96,6 +99,7 @@ function naverAdsReport_(day) {
       Math.round(s.cost), s.clk ? Math.round(s.cost / s.clk) : '']);
   }
   Object.keys(campName).forEach(function (id) { var s = campStat[id]; if (s && s.imp) line('캠페인', campName[id], '', '', s); });
+  Object.keys(grpName).forEach(function (id) { var s = grpStat[id]; if (s && s.imp) line('광고그룹', campName[grpCamp[id]], grpName[id], '', s); });
   kws.forEach(function (k) { var s = kwStat[k.id]; if (s && s.imp) line('키워드', campName[grpCamp[k.grp]], grpName[k.grp], k.kw, s); });
   terms.sort(function (a, b) { return b.imp - a.imp; }).forEach(function (t) { line('검색어', campName[t.camp], grpName[t.grp], t.term, t); });
   if (rows.length) {
@@ -160,7 +164,11 @@ function nadStats_(ids, day) {
   function put(list) { (list || []).forEach(function (d) { out[d.id] = { imp: Number(d.impCnt || 0), clk: Number(d.clkCnt || 0), cost: Number(d.salesAmt || 0) }; }); }
   for (var i = 0; i < ids.length; i += 50) {
     var chunk = ids.slice(i, i + 50);
-    try { put((nadGet_('/stats', { ids: chunk.join(','), fields: fields, timeRange: range }) || {}).data); }
+    try {
+      var res = nadGet_('/stats', { ids: chunk.join(','), fields: fields, timeRange: range }) || {};
+      if (!res.data) Logger.log('점검: /stats 응답 모양 ' + JSON.stringify(res).slice(0, 300));
+      put(res.data);
+    }
     catch (e) { chunk.forEach(function (id) { put((nadGet_('/stats', { id: id, fields: fields, timeRange: range }) || {}).data); }); }
   }
   return out;
@@ -168,21 +176,26 @@ function nadStats_(ids, day) {
 
 /** 검색어 보고서(EXPKEYWORD): 실제로 사람들이 친 검색어별 실적 */
 function nadSearchTerms_(day) {
-  var job;
-  try { job = nadFetch_('POST', '/stat-reports', {}, { reportTp: 'EXPKEYWORD', statDt: day.replace(/-/g, '') }); }
-  catch (e) { job = nadFetch_('POST', '/stat-reports', {}, { reportTp: 'EXPKEYWORD', statDt: day + 'T00:00:00Z' }); }
-  var id = job.reportJobId, started = Date.now();
-  while (job.status !== 'BUILT') {
-    if (job.status === 'NONE') return [];               // 그날 데이터 없음
-    if (job.status === 'FAILED' || Date.now() - started > 240000) throw new Error('검색어 보고서 상태 ' + job.status);
-    Utilities.sleep(5000);
-    job = nadFetch_('GET', '/stat-reports/' + id, {});
+  var formats = [day.replace(/-/g, ''), day + 'T00:00:00Z', day + 'T00:00:00.000+09:00'], job = null;
+  for (var f = 0; f < formats.length; f++) {
+    try { job = nadFetch_('POST', '/stat-reports', {}, { reportTp: 'EXPKEYWORD', statDt: formats[f] }); }
+    catch (e) { Logger.log('점검: 검색어 보고서 요청(' + formats[f] + ') 거절 ' + e.message.slice(0, 200)); continue; }
+    var started = Date.now();
+    while (job.status !== 'BUILT' && job.status !== 'NONE') {
+      if (job.status === 'FAILED' || Date.now() - started > 240000) break;
+      Utilities.sleep(3000);
+      job = nadFetch_('GET', '/stat-reports/' + job.reportJobId, {});
+    }
+    Logger.log('점검: 검색어 보고서(' + formats[f] + ') 상태 ' + job.status);
+    if (job.status === 'BUILT') break;
   }
+  if (!job || job.status !== 'BUILT') return [];
   var url = job.downloadUrl, path = url.replace(/^https?:\/\/[^\/]+/, '').split('?')[0];
   var blob = UrlFetchApp.fetch(url, { headers: nadHeaders_('GET', path), muteHttpExceptions: true }).getBlob();
   var bytes = blob.getBytes();
   if (bytes.length > 1 && (bytes[0] & 255) === 0x1f && (bytes[1] & 255) === 0x8b) blob = Utilities.ungzip(blob.setContentType('application/x-gzip'));
   var text = blob.getDataAsString('UTF-8'), agg = {};
+  Logger.log('점검: 검색어 보고서 ' + text.split(/\r?\n/).length + '줄, 첫 줄 열 ' + text.split(/\r?\n/)[0].split('\t').length + '개: ' + text.split(/\r?\n/)[0].slice(0, 200));
   // 열 순서: 날짜, 고객ID, 캠페인ID, 광고그룹ID, 검색어, 매체코드, PC/모바일, (검색유형), 노출, 클릭, 비용 ...
   text.split(/\r?\n/).forEach(function (ln) {
     var c = ln.split('\t'); if (c.length < 10) return;
