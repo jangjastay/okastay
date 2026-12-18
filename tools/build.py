@@ -314,6 +314,19 @@ STD = [r["slug"] for r in D["rooms"] if r["group"] == "standard"]
 # 운영 중단 객실(site.json "paused": true)은 상세 페이지만 남기고 목록·예약 선택지에서 뺀다
 ACTIVE_ROOMS = [r for r in D["rooms"] if not r.get("paused")]
 ROOMS_N = len([r for r in ACTIVE_ROOMS if r["group"] != "camp"])
+PAUSED_NAMES = {"private": "독채", "camp": "캠핑스테이"}
+PAUSED_WORDS = sorted({PAUSED_NAMES[r["group"]] for r in D["rooms"] if r.get("paused") and r["group"] in PAUSED_NAMES})
+
+
+def paused_note(*texts):
+    """본문에 운영 중단 상품(독채·캠핑스테이)이 나오면 페이지 위에 안내를 붙인다. 운영 재개 시 site.json paused만 지우면 사라짐."""
+    blob = " ".join(json.dumps(t, ensure_ascii=False) if not isinstance(t, str) else t for t in texts)
+    hit = [w for w in PAUSED_WORDS if w in blob]
+    if not hit:
+        return ""
+    return (f'<p class="note paused-note"><b>{"와 ".join(hit)}는 현재 운영을 쉬고 있어요.</b> '
+            f'지금 예약할 수 있는 곳은 <a href="{BASE}/rooms/">2층 객실 201~207호와 단독 애견운동장이 딸린 독채형 301호</a>, '
+            f'그리고 <a href="{BASE}/camp/">텐트를 가져오는 캠핑사이트</a>예요.</p>')
 
 
 MENU_CORE = [("즐길 거리", "수영장 · 바베큐 · 불멍", "/day/"), ("사계절", "지금 계절 추천", "/season/"),
@@ -502,7 +515,7 @@ def build_stories():
         srcs = f'<h2>참고한 자료</h2><ul class="dots">{srcs}</ul><p class="note">운영 시간·요금은 바뀔 수 있으니 방문 전 공식 안내를 확인해 주세요.</p>' if srcs else ""
         others = [o for o in STORIES if o["slug"] != s["slug"]][:3]
         kw = "".join(f"<span>{e(k)}</span>" for k in s["keywords"])
-        body = f"""<section class="page-head"><div class="wrap narrow"><p class="eyebrow dark">OKA STORY</p><h1>{e(s['h1'])}</h1><p>{e(s['desc'])}</p>{story_booking_cta(s['slug'])}</div></section>
+        body = f"""<section class="page-head"><div class="wrap narrow"><p class="eyebrow dark">OKA STORY</p><h1>{e(s['h1'])}</h1><p>{e(s['desc'])}</p>{paused_note(s)}{story_booking_cta(s['slug'])}</div></section>
 <section class="sec pt0"><div class="wrap"><article class="story">{img(s['cover'], s['h1'], eager=True)}{secs}
 <h2>자주 묻는 질문</h2><div class="faq">{faq}</div>
 <h2>함께 보면 좋아요</h2><ul class="dots">{links}<li><a href="{BASE}/reserve.html">직접 예약 신청</a></li></ul>
@@ -733,6 +746,8 @@ def build_landings():
     for L in LANDINGS:
         f = L["rooms"]
         rooms = [] if f == "none" else [r for r in ACTIVE_ROOMS if f == "all" or (f == "large" and r["large_dog"]) or (f == "pool" and r["pool"]) or (f == "camp" and r["group"] == "camp") or (f == "private" and r["group"] == "private")]
+        if not rooms and f != "none":  # 해당 상품이 운영 중단이면 지금 예약 가능한 대안 객실을 보여준다
+            rooms = [r for r in ACTIVE_ROOMS if r["large_dog"]] + [r for r in ACTIVE_ROOMS if r["group"] == "standard"][:2]
         days = [dmap[k] for k in L["day"] if k in dmap]
         pts = "".join(f'<div class="lp-pt"><h3>{e(h)}</h3><p>{e(t)}</p></div>' for h, t in L["points"])
         rvs = [r for r in D["reviews"] if L["topic"] in r.get("topics", [])]
@@ -752,7 +767,7 @@ def build_landings():
                        + "".join(f"<details><summary>{e(m['kw'])}</summary><p>{e(m['intro'])}</p></details>" for m in mg)
                        + "</div>") if mg else ""
         phone_label = "온수풀·사우나 전화 문의" if L["slug"] == "cheongju-christmas-kids-pension" else "☎ 전화 예약"
-        body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">{e(L['kw'])}</p><h1>{e(L['h1'])}</h1><p class="lp-intro">{e(L['intro'])}</p>
+        body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">{e(L['kw'])}</p><h1>{e(L['h1'])}</h1>{paused_note(L)}<p class="lp-intro">{e(L['intro'])}</p>
 <div class="hero-cta">{landing_primary_cta(L["slug"])}<a class="btn lg ghost" href="tel:{e(S['phone'])}">{e(phone_label)} {e(S['phone'])}</a></div></div></section>
 {landing_booking_links(L)}
 <section class="sec pt0"><div class="wrap">{swipe(L['photos'], L['kw'])}
