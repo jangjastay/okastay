@@ -104,6 +104,7 @@
 data/site.json      ← 모든 내용(요금·객실·문구·사진 연결)
 tools/build.py      ← site.json → HTML 생성
 apps-script/Code.gs ← 구글 시트 예약 저장·달력 마감
+apps-script/NaverAds.gs ← 네이버 검색광고 매일 리포트(조회 전용, 같은 Apps Script 프로젝트에 파일 추가)
 assets/img/         ← 사진 (xxx.jpg 1600px, xxx-s.jpg 720px)
 index.html, rooms/, day/, reserve.html, gallery.html, guide.html  ← 자동 생성
 sitemap.xml, robots.txt, CNAME ← 자동 생성
