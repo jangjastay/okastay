@@ -314,18 +314,25 @@ STD = [r["slug"] for r in D["rooms"] if r["group"] == "standard"]
 # 운영 중단 객실(site.json "paused": true)은 상세 페이지만 남기고 목록·예약 선택지에서 뺀다
 ACTIVE_ROOMS = [r for r in D["rooms"] if not r.get("paused")]
 ROOMS_N = len([r for r in ACTIVE_ROOMS if r["group"] != "camp"])
-PAUSED_NAMES = {"private": "독채", "camp": "캠핑스테이"}
-PAUSED_WORDS = sorted({PAUSED_NAMES[r["group"]] for r in D["rooms"] if r.get("paused") and r["group"] in PAUSED_NAMES})
+# 301호도 '독채형'이라 그냥 '독채'로는 찾지 않는다. 운영 중단은 독채 1·2호, 캠핑스테이 1·2만.
+PAUSED_PATTERNS = {"private": ("독채 1·2호", r"독채 ?[12]|독채 1·2"), "camp": ("캠핑스테이 1·2", r"캠핑스테이")}
+PAUSED_WORDS = [PAUSED_PATTERNS[g] for g in ("private", "camp") if any(r.get("paused") and r["group"] == g for r in D["rooms"])]
+
+
+def naver_btn(cls="btn ghost block", label="네이버로 바로 예약 · 결제"):
+    """네이버 예약(N페이 결제·즉시 확정) 버튼. site.naver_booking 이 비면 표시 안 함."""
+    u = S.get("naver_booking")
+    return f'<a class="{cls}" href="{e(u)}" target="_blank" rel="noopener" data-naver-booking>{label}</a>' if u else ""
 
 
 def paused_note(*texts):
     """본문에 운영 중단 상품(독채·캠핑스테이)이 나오면 페이지 위에 안내를 붙인다. 운영 재개 시 site.json paused만 지우면 사라짐."""
     blob = " ".join(json.dumps(t, ensure_ascii=False) if not isinstance(t, str) else t for t in texts)
-    hit = [w for w in PAUSED_WORDS if w in blob]
+    hit = [name for name, pat in PAUSED_WORDS if re.search(pat, blob)]
     if not hit:
         return ""
     return (f'<p class="note paused-note"><b>{"와 ".join(hit)}는 현재 운영을 쉬고 있어요.</b> '
-            f'지금 예약할 수 있는 곳은 <a href="{BASE}/rooms/">2층 객실 201~207호와 단독 애견운동장이 딸린 독채형 301호</a>, '
+            f'지금 예약할 수 있는 곳은 <a href="{BASE}/rooms/">2층 객실 201~207호와 단독 애견운동장이 딸린 독채 301호</a>, '
             f'그리고 <a href="{BASE}/camp/">텐트를 가져오는 캠핑사이트</a>예요.</p>')
 
 
@@ -1160,7 +1167,7 @@ def build_stay():
 {stay_two()}
 <section class="sec pt0"><div class="wrap narrow"><h2>바로 예약하기</h2><div class="cp-cta" style="flex-wrap:wrap">
 <a class="btn" href="{BASE}/reserve.html?type=stay">객실 예약 신청</a>{"".join(f'<a class="btn ghost" href="{BASE}/reserve.html?type=stay&room={r["slug"]}">{e(r["name"])} 예약 신청</a>' for r in camp)}<a class="btn ghost" href="{e(S["kakao_channel"])}" target="_blank" rel="noopener">일반 캠핑사이트 문의</a></div>
-<p class="note">일반 캠핑사이트는 텐트를 직접 가져오는 야영장이에요. 상담으로 예약을 도와드려요. 독채와 캠핑스테이 1·2는 현재 운영을 쉬고 있어요.</p></div></section>"""
+<p class="note">일반 캠핑사이트는 텐트를 직접 가져오는 야영장이에요. 상담으로 예약을 도와드려요. 독채 1·2호와 캠핑스테이 1·2는 현재 운영을 쉬고 있어요.</p></div></section>"""
     layout("/stay/", f"캠핑·숙박 — 청주 미원 애견동반 객실과 캠핑장 | {S['name']}",
            "오카맨션에서 하룻밤: 반려견과 함께 자는 객실 8개(2층 201~207호, 301호 루프탑 애견운동장)와 일반 캠핑사이트.", body)
 
@@ -1352,13 +1359,13 @@ def price_table():
         return f"{names[0]}~{names[-1]}" if len(names) > 2 else ", ".join(names)
     tr = "".join(f"<tr><th>{e(nm(n))}</th><td>{won(p.get('weekday'))}</td><td>{won(p.get('weekend'))}</td></tr>" for n, p in rows)
     return (f'<div class="box" id="price"><h3>객실 요금표 (1박)</h3><table class="ptable"><thead><tr><th>객실</th><th>평일</th><th>주말·공휴일 전날</th></tr></thead>'
-            f'<tbody>{tr}</tbody></table><p class="note">반려견·인원 추가 요금은 현장결제예요. 독채·캠핑스테이는 현재 운영을 쉬고 있어요.</p></div>')
+            f'<tbody>{tr}</tbody></table><p class="note">반려견·인원 추가 요금은 현장결제예요. 독채 1·2호와 캠핑스테이 1·2는 현재 운영을 쉬고 있어요.</p></div>')
 
 
 def build_rooms():
     cards = "".join(room_card(r) for r in ACTIVE_ROOMS)
     body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">ROOMS</p><h1>청주 애견동반 펜션 객실 안내</h1>
-<p>객실 8개 모두 반려견 동반. 2층 객실(201~207호)과 단독 애견운동장이 딸린 301호. 독채와 캠핑스테이는 현재 운영을 쉬고 있어요.</p></div></section>
+<p>객실 8개 모두 반려견 동반. 2층 객실(201~207호)과 단독 애견운동장이 딸린 독채 301호. 독채 1·2호와 캠핑스테이 1·2는 현재 운영을 쉬고 있어요.</p><div class="btn-row"><a class="btn" href="{BASE}/reserve.html?type=stay">홈페이지로 예약 신청</a>{naver_btn("btn ghost")}</div></div></section>
 <section class="sec"><div class="wrap">
 <div class="filters" role="group" aria-label="객실 거르기">
 <button class="chip on" data-f="all">전체</button><button class="chip" data-f="small">소형견 동반</button><button class="chip" data-f="large">대형견 가능</button>
@@ -1466,10 +1473,10 @@ def room_detail(r):
     book = f"""<div class="bk-card">
   {price_line}
   <ul class="bk-facts"><li><span>입실</span><b>{ci}</b></li><li><span>퇴실</span><b>{co}</b></li><li><span>인원</span><b>{e(people_text(r))}</b></li><li><span>반려견</span><b>{"대형견 가능" if r["large_dog"] else "소형견 2마리"}</b></li></ul>
-  {'<p class="note center"><b>현재 운영을 쉬고 있는 객실이에요.</b> 다른 객실은 바로 예약 신청할 수 있어요.</p><a class="btn lg block" href="' + BASE + '/rooms/">예약 가능한 객실 보기</a>' if r.get("paused") else f'<a class="btn lg block" href="{BASE}/reserve.html?type=stay&room={r["slug"]}">날짜 고르고 예약 문의</a>'}
+  {'<p class="note center"><b>현재 운영을 쉬고 있는 객실이에요.</b> 다른 객실은 바로 예약 신청할 수 있어요.</p><a class="btn lg block" href="' + BASE + '/rooms/">예약 가능한 객실 보기</a>' if r.get("paused") else f'<a class="btn lg block" href="{BASE}/reserve.html?type=stay&room={r["slug"]}">날짜 고르고 예약 문의</a>' + naver_btn()}
   <a class="btn ghost block" href="tel:{e(S['phone'])}">전화 {e(S['phone'])}</a>
   {f'<a class="btn ghost block" href="{e(S["kakao_channel"])}" target="_blank" rel="noopener">카카오톡 상담</a>' if S.get("kakao_channel") else ""}
-  <p class="note center">문의 → 확인 → 확정 후 계좌이체. 아직 결제되지 않아요.</p>
+  <p class="note center">홈페이지 신청은 확인 연락 후 계좌이체로 확정돼요.{" 네이버 예약은 바로 결제·확정돼요." if S.get("naver_booking") else ""}</p>
 </div>"""
     body = f"""<section class="room-head"><div class="wrap">
 <nav class="crumb"><a href="{BASE}/">홈</a> › <a href="{BASE}/rooms/">객실</a> › {e(nm)}</nav>
@@ -1694,7 +1701,7 @@ def build_reserve():
     day_opts = "".join(f'<option value="{p["slug"]}">{e(p["name"])} ({e(p["price_text"])})</option>' for p in D["day_products"] if p["slug"] != "warm-pool")
     addons = "".join(f'<label class="check"><input type="checkbox" name="addons" value="{a["id"]}"><span>{e(a["name"])} <em>{won(a["price"])}</em></span></label>' for a in D["addons"])
     body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">RESERVATION</p><h1>예약 신청</h1>
-<p>신청 → 숙소 확인 연락 → 입금하면 확정. 결제는 확인 연락 후에 합니다.</p></div></section>
+<p>신청 → 숙소 확인 연락 → 입금하면 확정. 결제는 확인 연락 후에 합니다.</p>{('<p>바로 결제하고 확정하려면 네이버 예약을 이용하세요. ' + naver_btn("btn sm") + '</p>') if S.get("naver_booking") else ""}</div></section>
 <section class="sec pt0"><div class="wrap split reserve">
 <form id="rsv" novalidate>
   <div class="step"><h2>1. 이용 방식</h2>
