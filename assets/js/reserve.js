@@ -1,5 +1,10 @@
 /* 예약 신청: 달력 · 요금 계산 · 전송 */
 (function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('product') === 'warm-pool') {
+    location.replace('/day/warm-pool.html');
+    return;
+  }
   var C = window.OKA, P = C.policy;
   var form = document.getElementById('rsv'); if (!form) return;
   var fab = document.querySelector('.fab'); if (fab) fab.style.display = 'none';
@@ -17,7 +22,6 @@
   var state = { start: null, end: null, view: new Date(today.getFullYear(), today.getMonth(), 1), blocked: { rooms: {}, day: {} } };
 
   // ---- URL로 넘어온 값 채우기 ----
-  var q = new URLSearchParams(location.search);
   ['type', 'with'].forEach(function (k) {
     var v = q.get(k); if (!v) return;
     var el = form.querySelector('input[name=' + k + '][value=' + v + ']'); if (el) el.checked = true;
