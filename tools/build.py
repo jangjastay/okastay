@@ -968,7 +968,7 @@ def winter_warm():
 def home_vids():
     if is_winter():
         return ['xmas-campfire-night', 'fire-marshmallow-2', 'warm-pool-night', 'dog-snow-walk', 'fire-pit-autumn-1', 'xmas-dog-yard']
-    return ['drone-overview', 'kids-pool-tour', 'big-pool-day', 'retriever-swim', 'deck-night-1', 'fire-marshmallow-2']
+    return ['oka-kids-tour', 'kids-pool-tour', 'drone-overview', 'retriever-swim', 'big-pool-day', 'fire-marshmallow-2', 'deck-night-1']
 
 
 def winter_home(body):
@@ -1047,9 +1047,7 @@ def season_media(x):
     if not ph and not vs:
         return ""
     strip = "".join(f'<a href="{BASE}/gallery.html#s-{x["key"]}">{img(k, x["name"] + " 오카맨션 실제 사진", sizes="160px")}</a>' for k in ph[:12])
-    vid = ('<div class="ovids ss-vids">' + "".join(
-        f'<figure><video src="{BASE}/assets/video/{v["file"]}.mp4?v=a2" poster="{BASE}/assets/video/{v["file"]}.jpg" playsinline loop preload="none" controls aria-label="{e(v["title"])}"></video><figcaption>{e(v["title"])}</figcaption></figure>'
-        for v in vs) + '</div>') if vs else ""
+    vid = ('<div class="ovids ss-vids">' + "".join(vfig(v) for v in vs) + '</div>') if vs else ""
     return (f'<div class="ss-media"><p class="ss-mh">{e(x["name"])}의 오카 — 실제 사진 · 영상</p>'
             + (f'<div class="ss-strip">{strip}</div>' if strip else "") + vid
             + (f'<a class="more" href="{BASE}/gallery.html#s-{x["key"]}">{e(x["name"])} 사진 {len(ph)}장 모두 보기 ›</a>' if ph else "") + '</div>')
@@ -1308,6 +1306,7 @@ def build_rooms():
 <button class="chip on" data-f="all">전체</button><button class="chip" data-f="small">소형견 동반</button><button class="chip" data-f="large">대형견 가능</button>
 <button class="chip" data-f="private">독채</button><button class="chip" data-f="pool">개별 수영장</button><button class="chip" data-f="camp">캠핑스테이</button></div>
 <div class="grid cards" data-filter-grid>{cards}</div>
+{('<div class="box"><h3>영상으로 보는 객실</h3>' + own_videos_pick(['rooms-tour']) + '</div>') if any(v["file"] == "rooms-tour" for v in VIDEOS) else ""}
 <div class="box"><h3>모든 객실 공통</h3><ul class="dots">
 <li>입실 {POL['checkin']} · 퇴실 {POL['checkout']} (독채 2호 입실 17:00 · 캠핑스테이 입실 18:00 / 퇴실 09:00)</li>
 <li>{e(POL['pet_rule'])} · {e(POL['large_dog_rule'])}</li>
@@ -1523,13 +1522,18 @@ def ALL_REELS():
 VIDEOS = json.load(open(os.path.join(ROOT, "data", "videos.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data", "videos.json")) else []
 
 
+def vfig(v):
+    """영상 한 칸. wide=True면 가로 영상(16:9, 두 칸 차지). 파일이 바뀌면 주소 뒤 버전도 바뀜."""
+    f = v["file"]
+    return (f'<figure{" class=wide" if v.get("wide") else ""}><video src="{BASE}/assets/video/{f}.mp4?v={asset_v("assets/video/" + f + ".mp4")}" '
+            f'poster="{BASE}/assets/video/{f}.jpg?v={asset_v("assets/video/" + f + ".jpg")}" playsinline loop preload="none" controls aria-label="{e(v["title"])}"></video><figcaption>{e(v["title"])}</figcaption></figure>')
+
+
 def own_videos(cats=None, limit=None):
     vs = [v for v in VIDEOS if not cats or v["cat"] in cats][:limit]
     if not vs:
         return ""
-    return '<div class="ovids">' + "".join(
-        f'<figure><video src="{BASE}/assets/video/{v["file"]}.mp4?v=a2" poster="{BASE}/assets/video/{v["file"]}.jpg" playsinline loop preload="none" controls aria-label="{e(v["title"])}"></video><figcaption>{e(v["title"])}</figcaption></figure>'
-        for v in vs) + '</div>'
+    return '<div class="ovids">' + "".join(vfig(v) for v in vs) + '</div>'
 
 
 def own_videos_pick(files):

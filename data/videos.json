@@ -1,5 +1,11 @@
 [
  {
+  "file": "rooms-tour",
+  "title": "2층 객실 둘러보기",
+  "cat": "room",
+  "wide": true
+ },
+ {
   "file": "kids-pool-tour",
   "title": "오카키즈 물놀이장 둘러보기",
   "cat": "kids"
@@ -27,7 +33,8 @@
  {
   "file": "big-pool-view",
   "title": "숲으로 둘러싸인 대형 야외수영장",
-  "cat": "pool"
+  "cat": "pool",
+  "wide": true
  },
  {
   "file": "kids-slide-pool",
@@ -61,8 +68,9 @@
  },
  {
   "file": "oka-kids-tour",
-  "title": "오카키즈 한눈에 보기",
-  "cat": "kids"
+  "title": "오카맨션 한눈에 보기 — 수영장·키즈·객실",
+  "cat": "kids",
+  "wide": true
  },
  {
   "file": "drone-water-park",
@@ -72,7 +80,8 @@
  {
   "file": "drone-overview",
   "title": "드론으로 본 오카맨션 전경",
-  "cat": "all"
+  "cat": "all",
+  "wide": true
  },
  {
   "file": "spring-cherry-road",

@@ -990,3 +990,7 @@ html.m-lock{overscroll-behavior:none}body.m-lock{overflow:hidden}
 .ss-media .more{display:inline-block;margin-top:10px;font-weight:700}
 .g-seasons{margin-bottom:6px}.g-tl{font-weight:800;margin-right:4px;align-self:center}
 @media(max-width:760px){.ss-media{padding:4px 14px 16px}.ss-strip a{flex-basis:120px}.ss-vids{grid-template-columns:repeat(2,1fr)}}
+.ovids figure.wide,.ovids-home figure.wide{grid-column:span 2}
+.ovids figure.wide video,.ovids-home figure.wide video{aspect-ratio:16/9}
+.box .ovids{grid-template-columns:repeat(2,1fr)}
+.ovids,.ovids-home{grid-auto-flow:row dense}
