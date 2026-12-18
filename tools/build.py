@@ -707,8 +707,9 @@ def build_landings():
         merged_html = (f'<h2>이렇게 찾아오셔도 오카맨션이에요</h2><div class="faq">'
                        + "".join(f"<details><summary>{e(m['kw'])}</summary><p>{e(m['intro'])}</p></details>" for m in mg)
                        + "</div>") if mg else ""
+        phone_label = "온수풀·사우나 전화 문의" if L["slug"] == "cheongju-christmas-kids-pension" else "☎ 전화 예약"
         body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">{e(L['kw'])}</p><h1>{e(L['h1'])}</h1><p class="lp-intro">{e(L['intro'])}</p>
-<div class="hero-cta">{landing_primary_cta(L["slug"])}<a class="btn lg ghost" href="tel:{e(S['phone'])}">☎ 전화 예약 {e(S['phone'])}</a></div></div></section>
+<div class="hero-cta">{landing_primary_cta(L["slug"])}<a class="btn lg ghost" href="tel:{e(S['phone'])}">{e(phone_label)} {e(S['phone'])}</a></div></div></section>
 {landing_booking_links(L)}
 <section class="sec pt0"><div class="wrap">{swipe(L['photos'], L['kw'])}
 <h2>{e(L['kw'])}, 오카맨션은 이래요</h2><div class="lp-pts">{pts}</div></div></section>
@@ -1452,6 +1453,11 @@ def build_day():
         det = "".join(f"<li>{e(x)}</li>" for x in p["detail"])
         kw = " · ".join(p["keywords"])
         others = [o for o in D["day_products"] if o["slug"] != p["slug"]][:3]
+        if p["slug"] == "warm-pool":
+            booking_cta = f'<p class="note">온수풀·사우나 텐트는 전화로 이용 가능 시간과 예약을 문의해 주세요.</p>\n  <a class="btn lg block" href="tel:{e(S["phone"])}">온수풀·사우나 전화 문의 {e(S["phone"])}</a>'
+        else:
+            booking_cta = (f'<a class="btn lg block" href="{BASE}/reserve.html?type=day&product={p["slug"]}">{e(p["name"])} 예약 신청</a>'
+                           f'\n  <div class="btn-row">{contact_btns()}</div>')
         body = f"""<section class="page-head"><div class="wrap">
 <nav class="crumb"><a href="{BASE}/">홈</a> › <a href="{BASE}/day/">당일 이용</a> › {e(p['name'])}</nav>
 <p class="eyebrow dark">당일 이용</p><h1>{e(p['name'])}</h1><p>{e(p['short'])}</p></div></section>
@@ -1464,8 +1470,7 @@ def build_day():
   {('<h3 class="small-h">이용 안내 · 안전수칙</h3><ul class="dots rules">' + "".join(f"<li>{e(x)}</li>" for x in p["rules"]) + '</ul>') if p.get("rules") else ""}
   {('<div class="preview-box"><h3 class="small-h">' + e(p["preview"]["title"]) + '</h3><p class="muted">' + e(p["preview"]["note"]) + '</p><div class="post-grid">' + "".join(f'<figure>{img(k, c, sizes="(max-width:760px) 100vw, 33vw")}<figcaption>{e(c)} · 완성 예상 이미지</figcaption></figure>' for k, c in p["preview"]["photos"]) + '</div></div>') if p.get("preview") else ""}
   {price_note()}
-  <a class="btn lg block" href="{BASE}/reserve.html?type=day&product={p['slug']}">{e(p['name'])} 예약 신청</a>
-  <div class="btn-row">{contact_btns()}</div>
+  {booking_cta}
 </aside></div></section>
 {review_section([x for x in D["reviews"] if p["slug"] in x.get("topics", [])], p["name"] + " 이용 후기")}
 <section class="sec tint"><div class="wrap"><h2>함께 이용하면 좋은 것</h2><div class="grid cards">{''.join(day_card(o) for o in others)}</div>
@@ -1583,7 +1588,7 @@ def build_guide():
 # ---------- 예약 ----------
 def build_reserve():
     room_opts = "".join(f'<option value="{r["slug"]}" data-large="{1 if r["large_dog"] else 0}">{e(r["name"])} — {e(r["summary"])}</option>' for r in D["rooms"])
-    day_opts = "".join(f'<option value="{p["slug"]}">{e(p["name"])} ({e(p["price_text"])})</option>' for p in D["day_products"])
+    day_opts = "".join(f'<option value="{p["slug"]}">{e(p["name"])} ({e(p["price_text"])})</option>' for p in D["day_products"] if p["slug"] != "warm-pool")
     addons = "".join(f'<label class="check"><input type="checkbox" name="addons" value="{a["id"]}"><span>{e(a["name"])} <em>{won(a["price"])}</em></span></label>' for a in D["addons"])
     body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">RESERVATION</p><h1>예약 신청</h1>
 <p>신청 → 숙소 확인 연락 → 입금하면 확정. 결제는 확인 연락 후에 합니다.</p></div></section>
@@ -1596,6 +1601,7 @@ def build_reserve():
   <div class="step"><h2>2. 객실 / 상품</h2>
     <label class="field only-stay">객실<select name="room" required>{room_opts}</select></label>
     <label class="field only-day">당일 상품<select name="product">{day_opts}</select></label>
+    <p class="note only-day">온수풀·사우나 텐트는 <a href="tel:{e(S["phone"])}">전화 문의 {e(S["phone"])}</a>로만 예약을 받습니다.</p>
     <label class="field only-day">희망 시간<input name="time" placeholder="예: 14:00 ~ 16:00"></label>
   </div>
   <div class="step"><h2>3. 날짜</h2>
