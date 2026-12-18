@@ -55,6 +55,7 @@ function setup() {
   ScriptApp.newTrigger('syncIcal').timeBased().everyMinutes(30).create();
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'onStatusEdit') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('onStatusEdit').forSpreadsheet(ss).onEdit().create();
+  setupReminders();
   var s1 = ss.getSheetByName('Sheet1') || ss.getSheetByName('시트1');
   if (s1 && ss.getSheets().length > 1 && s1.getLastRow() === 0) ss.deleteSheet(s1);
   Logger.log('예약 시트 주소: ' + ss.getUrl());
@@ -68,7 +69,7 @@ function ensure_(ss, name, head) {
 
 // 별도 마이그레이션: 기존 A~U 열과 고객 데이터는 건드리지 않는다.
 var ATTR_HEAD = ['예약유입', '실제입금액'];
-var ATTR_SOURCES = ['ChatGPT(일반)','ChatGPT 광고','구글','구글 광고','구글 비즈니스','네이버','네이버 검색','네이버 블로그','네이버 플레이스','네이버 지도','빙','인스타그램','페이스북','유튜브','당근','카카오','다음','앱(홈 화면)','직접','기타','미분류'];
+var ATTR_SOURCES = ['ChatGPT(일반)','ChatGPT 광고','Perplexity','Gemini','Claude','Copilot','구글','구글 광고','구글 비즈니스','네이버','네이버 검색','네이버 블로그','네이버 플레이스','네이버 지도','빙','인스타그램','페이스북','유튜브','당근','카카오','다음','앱(홈 화면)','직접','기타','미분류'];
 function attributionReady_(sh) {
   if (!sh || sh.getMaxColumns() < 23) return false;
   var h = sh.getRange(1, 22, 1, 2).getValues()[0];
@@ -214,6 +215,50 @@ function icalOut_(room) {
   return ContentService.createTextOutput(cal).setMimeType(ContentService.MimeType.ICAL);
 }
 
+
+/* ===================== 놓친 예약 리마인드 (사장님 메일) ===================== */
+// 손님에게는 아무것도 보내지 않는다. 사장님이 놓친 줄만 메일로 알려준다.
+//  - '신청' 상태로 REMIND_PENDING_HOURS 시간이 지난 줄 → 날짜 확인 후 '입금대기'로 바꿔 달라는 메일
+//  - '입금대기' 알림을 보낸 뒤 입금기한(설정 탭)이 지난 줄 → 입금 확인 또는 취소 여부를 정해 달라는 메일
+// 최근 7일 안의 줄만 보고, 같은 줄은 종류별로 한 번만 보내고, 문자발송(U열)에 [리마인드-…] 표시를 남긴다.
+var REMIND_PENDING_HOURS = 2;
+
+/** 한 번만 실행: 1시간마다 remindMissed 를 돌리는 트리거를 만든다 (setup 에서도 자동 실행) */
+function setupReminders() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'remindMissed') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('remindMissed').timeBased().everyHours(1).create();
+}
+
+function remindMissed() {
+  var sh = book_().getSheetByName(SHEET_REQ); if (!sh || sh.getLastRow() < 2) return;
+  var S = settings_(), hours = Number(S['입금기한(시간)']) || 3, now = new Date();
+  var rows = sh.getRange(2, 1, sh.getLastRow() - 1, 21).getValues(), pending = [], unpaid = [];
+  rows.forEach(function (r, i) {
+    var row = i + 2, st = String(r[1]).trim(), log = String(r[20] || '');
+    var line = r[15] + ' ' + r[16] + ' · ' + r[3] + ' · ' + d_(r[5]) + (r[6] ? ' ~ ' + d_(r[6]) : '');
+    if (st === '신청' && log.indexOf('[리마인드-미확인]') < 0) {
+      var at = r[0] instanceof Date ? r[0] : new Date(r[0]);
+      if (!isNaN(at) && now - at > REMIND_PENDING_HOURS * 3600000 && now - at < 7 * 86400000) pending.push({ row: row, log: log, line: line });
+    }
+    if (st === '입금대기' && log.indexOf('[리마인드-입금기한]') < 0) {
+      var m = log.match(/입금대기 카톡발송 (\d+)\/(\d+) (\d+):(\d+)/); if (!m) return;
+      var y = Number(Utilities.formatDate(now, 'Asia/Seoul', 'yyyy'));
+      var sent = Utilities.parseDate(y + '-' + m[1] + '-' + m[2] + ' ' + m[3] + ':' + m[4], 'Asia/Seoul', 'yyyy-M-d H:m');
+      if (sent - now > 86400000) sent = Utilities.parseDate((y - 1) + '-' + m[1] + '-' + m[2] + ' ' + m[3] + ':' + m[4], 'Asia/Seoul', 'yyyy-M-d H:m');
+      if (now - sent > hours * 3600000 && now - sent < 7 * 86400000) unpaid.push({ row: row, log: log, line: line });
+    }
+  });
+  if (!pending.length && !unpaid.length) return;
+  var body = [];
+  if (pending.length) body.push('아직 확인하지 않은 예약 신청 (' + REMIND_PENDING_HOURS + '시간 넘음)', pending.map(function (x) { return '- ' + x.line; }).join('\n'), '→ 날짜를 확인해 "입금대기"로 바꾸면 손님에게 입금 안내 카톡이 나가요.', '');
+  if (unpaid.length) body.push('입금기한(' + hours + '시간)이 지난 입금대기', unpaid.map(function (x) { return '- ' + x.line; }).join('\n'), '→ 입금을 확인했으면 "확정", 아니면 손님께 연락하거나 "취소"로 바꿔 주세요.', '');
+  body.push('관리자 화면: https://okastay.kr/admin/');
+  var to = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
+  if (to) MailApp.sendEmail(to, '[오카맨션] 확인이 필요한 예약 ' + (pending.length + unpaid.length) + '건', body.join('\n'));
+  var stamp = Utilities.formatDate(now, 'Asia/Seoul', 'M/d HH:mm');
+  pending.forEach(function (x) { sh.getRange(x.row, 21).setValue((x.log ? x.log + ' / ' : '') + '[리마인드-미확인] ' + stamp); });
+  unpaid.forEach(function (x) { sh.getRange(x.row, 21).setValue((x.log ? x.log + ' / ' : '') + '[리마인드-입금기한] ' + stamp); });
+}
 
 /* ===================== 손님 자동 카카오 알림톡 (솔라피) ===================== */
 

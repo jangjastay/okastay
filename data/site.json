@@ -173,6 +173,10 @@
    "label_kakao": "G4WkCNeO6MYdEPfRhqpF",
    "label_tel": "bKq6CNqO6MYdEPfRhqpF",
    "_help": "구글 애즈 → 목표 → 전환에서 만든 전환 ID(AW-로 시작)와 라벨을 넣으면 사이트 전체에 자동 적용"
+  },
+  "naver_ads": {
+   "wa": "",
+   "_help": "네이버 광고 관리자 → 도구 → 프리미엄 로그분석(전환추적)에서 받은 AccountId(s_로 시작)를 wa에 넣으면 공통·전환 스크립트가 켜짐. 예약 신청=lead, 카톡=custom001, 전화=custom002"
   }
  },
  "policy": {
@@ -561,6 +565,7 @@
   },
   {
    "slug": "dokchae1",
+   "paused": true,
    "name": "독채 1호",
    "group": "private",
    "type": "독채",
@@ -594,6 +599,7 @@
   },
   {
    "slug": "dokchae2",
+   "paused": true,
    "name": "독채 2호",
    "group": "private",
    "type": "독채",
@@ -622,6 +628,7 @@
   },
   {
    "slug": "campstay1",
+   "paused": true,
    "name": "캠핑스테이 1",
    "group": "camp",
    "type": "캠핑스테이",
@@ -656,6 +663,7 @@
   },
   {
    "slug": "campstay2",
+   "paused": true,
    "name": "캠핑스테이 2",
    "group": "camp",
    "type": "캠핑스테이",
