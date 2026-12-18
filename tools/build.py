@@ -172,7 +172,34 @@ def jsonld_business():
     return j
 
 
+# Public product facts share the same source as the booking UI; no separate AI-only content.
+OFFICIAL_NAVER = [["오카맨션 네이버 플레이스","https://m.place.naver.com/accommodation/1408288082/home"],["오카키즈 네이버 플레이스","https://m.place.naver.com/place/2057343585/home"],["공식 네이버 블로그","https://blog.naver.com/blacksepo1"]]
+AI_BOOKING_SLUGS = ["warm-pool","bbq","fire","kids"]
+
+def public_booking_facts(slug):
+    p = next(p for p in D["day_products"] if p["slug"] == slug)
+    if slug == "warm-pool":
+        return (e(p["price_text"]) + " · " + e(" · ".join(p["detail"])) +
+                f'. 온수풀과 사우나 텐트는 운영 중이며 이용 날짜와 회차는 전화로 문의해 주세요. <a href="tel:{e(S["phone"])}">전화 문의</a>')
+    url = f"{BASE}/reserve.html?type=day&product={slug}" + ("&with=kids" if slug == "kids" else "")
+    return f'{e(p["price_text"])}. 이용 날짜와 최종 요금은 예약 시 확인해 주세요. <a href="{e(url)}">예약 신청</a>'
+
+def public_booking_guide(path):
+    note = "온라인 예약은 신청 후 운영자 확인 및 입금 시 확정됩니다. 시설별 운영 일정과 최종 요금은 이용 전에 확인해 주세요."
+    if path in ("/", "/day/"):
+        pm = {p["slug"]: p for p in D["day_products"]}
+        rows = "".join(f'<li><a href="{BASE}/day/{sl}.html"><b>{e(pm[sl]["name"])}</b></a> — {public_booking_facts(sl)}</li>' for sl in AI_BOOKING_SLUGS)
+        official = ('<h3>공식 운영 채널</h3><p>' + " · ".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>' for n,u in OFFICIAL_NAVER) + '</p>') if path == "/" else ""
+        return (f'<section class="sec pt0" id="booking-guide"><div class="wrap narrow"><h2>당일 체험 요금·예약 안내</h2>'
+                f'<p>청주 미원 오카맨션·오카키즈는 숙박 없이 당일 체험을 이용할 수 있습니다.</p><ul class="dots">{rows}</ul>'
+                f'<p><a href="{BASE}/camp/">캠핑 안내</a> · <a href="{BASE}/rooms/">반려견 동반 숙박 안내</a> · <a href="{BASE}/group/">단체 이용 문의</a></p><p class="note">{e(note)}</p>{official}</div></section>')
+    for sl in AI_BOOKING_SLUGS:
+        if path == f"/day/{sl}.html":
+            return f'<section class="sec pt0" id="booking-guide"><div class="wrap narrow"><h2>예약 방법</h2><p>{public_booking_facts(sl)}</p><p class="note">{e(note)}</p></div></section>'
+    return ""
+
 def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noindex=False):
+    body += public_booking_guide(path)
     canonical = S["url"] + path
     og = f'{S["url"]}/assets/img/{og_img or S["hero_photo"]}.jpg'
     def _cur(h):
@@ -183,6 +210,15 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
     nav += (f'<details class="nav-dd all"><summary><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>전체메뉴</span></summary>'
             f'<div class="dd-menu wide">{dd}</div></details>')
     lds = [jsonld_business()] + (jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else []))
+    if path == "/":
+        lds[0]["sameAs"] = list(dict.fromkeys(lds[0].get("sameAs", []) + [OFFICIAL_NAVER[0][1], OFFICIAL_NAVER[2][1]]))
+    for p in D["day_products"]:
+        if p["slug"] in AI_BOOKING_SLUGS and path == f'/day/{p["slug"]}.html':
+            for ld in lds:
+                if ld.get("@type") == "Service":
+                    ld["url"] = S["url"] + path
+                    ld["description"] = p["short"] + ". " + p["price_text"] + (". " + " · ".join(p["detail"]) + ". 전화로 이용 가능 회차 문의." if p["slug"] == "warm-pool" else ". 예약 신청 후 운영자 확인.")
+
     verify = ""
     if S["naver_site_verification"]:
         verify += f'<meta name="naver-site-verification" content="{e(S["naver_site_verification"])}">'
@@ -927,7 +963,7 @@ def pick_card(kind, slug, name, short, photo, price, info, href, book, who, seas
             f'{f"<span class=pk-badge>{e(season_note)}</span>" if season_note else ""}</a>'
             f'<div class="pk-b"><h3><a href="{BASE}{href}">{e(name)}</a></h3><p>{e(short)}</p>'
             f'{f"<p class=pk-info>{e(info)}</p>" if info else ""}{f"<p class=pk-price>{e(price)}</p>" if price else ""}'
-            f'<div class="pk-cta"><a class="btn sm ghost" href="{BASE}{href}">자세히</a><a class="btn sm" href="{BASE}{book}">{"예약 신청" if "reserve" in book else "문의·안내"}</a></div></div></article>')
+            f'<div class="pk-cta"><a class="btn sm ghost" href="{BASE}{href}">자세히</a><a class="btn sm" href="{("tel:" + e(S["phone"])) if slug == "warm-pool" else BASE + book}">{"전화 문의" if slug == "warm-pool" else "예약 신청" if "reserve" in book else "문의·안내"}</a></div></div></article>')
 
 
 # 겨울(12~2월) 메인: 여름 느낌 사진 → 따뜻하고 재밌는 겨울 실제 사진 (메인 페이지에만 적용, 상품 페이지는 그대로)
