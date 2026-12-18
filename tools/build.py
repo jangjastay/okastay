@@ -967,8 +967,8 @@ def winter_warm():
 
 def home_vids():
     if is_winter():
-        return ['xmas-campfire-night', 'dog-snow-walk', 'warm-pool-night', 'xmas-dog-yard', 'fire-marshmallow', 'deck-night-1']
-    return ['drone-overview', 'drone-water-park', 'big-pool-day', 'retriever-swim', 'deck-night-1', 'fire-marshmallow']
+        return ['xmas-campfire-night', 'fire-marshmallow-2', 'warm-pool-night', 'dog-snow-walk', 'fire-pit-autumn-1', 'xmas-dog-yard']
+    return ['drone-overview', 'kids-pool-tour', 'big-pool-day', 'retriever-swim', 'deck-night-1', 'fire-marshmallow-2']
 
 
 def winter_home(body):
@@ -1024,6 +1024,37 @@ KARAOKE = {"spring": "봄엔 실내 바베큐장 노래방에서 고기 굽고 �
            "autumn": "가을엔 실내 바베큐장 노래방에서 우리끼리 파티", "winter": "겨울엔 따뜻한 실내 바베큐장 노래방에서"}
 
 
+SM = SEASONS.get("media", {})
+_LBL_SEASON = {l: s for s, ls in SM.get("label", {}).items() for l in ls}
+
+
+def season_photos(skey, n=None):
+    """그 계절 실제 사진: 촬영 날짜를 아는 사진 먼저(최신순), 그다음 그 계절에 어울리는 분류 사진(최신순)."""
+    dated = SM.get("dated", {}); g = D["gallery"][::-1]; skip = set(SM.get("skip", [])); indoor = set(SM.get("indoor", []))
+    pins = [k for k in SM.get("pin", {}).get(skey, []) if os.path.exists(os.path.join(ROOT, "assets", "img", k + "-s.jpg"))]
+    out = pins + [k for l, k in g if dated.get(k) == skey and l not in indoor] + [k for l, k in g if k not in dated and _LBL_SEASON.get(l) == skey]
+    seen = set(); out = [k for k in out if not (k in seen or k in skip or seen.add(k))]
+    return out[:n] if n else out
+
+
+def season_videos(skey):
+    return [v for f in SM.get("video", {}).get(skey, []) for v in VIDEOS if v["file"] == f]
+
+
+def season_media(x):
+    """사계절 페이지 탭 안: 그 계절 실제 사진 줄 + 영상."""
+    ph = season_photos(x["key"]); vs = season_videos(x["key"])[:4]
+    if not ph and not vs:
+        return ""
+    strip = "".join(f'<a href="{BASE}/gallery.html#s-{x["key"]}">{img(k, x["name"] + " 오카맨션 실제 사진", sizes="160px")}</a>' for k in ph[:12])
+    vid = ('<div class="ovids ss-vids">' + "".join(
+        f'<figure><video src="{BASE}/assets/video/{v["file"]}.mp4?v=a2" poster="{BASE}/assets/video/{v["file"]}.jpg" playsinline loop preload="none" controls aria-label="{e(v["title"])}"></video><figcaption>{e(v["title"])}</figcaption></figure>'
+        for v in vs) + '</div>') if vs else ""
+    return (f'<div class="ss-media"><p class="ss-mh">{e(x["name"])}의 오카 — 실제 사진 · 영상</p>'
+            + (f'<div class="ss-strip">{strip}</div>' if strip else "") + vid
+            + (f'<a class="more" href="{BASE}/gallery.html#s-{x["key"]}">{e(x["name"])} 사진 {len(ph)}장 모두 보기 ›</a>' if ph else "") + '</div>')
+
+
 def season_block(full=False):
     cs = cur_season()
     pm = {p["slug"]: p for p in D["day_products"]}
@@ -1037,7 +1068,8 @@ def season_block(full=False):
                    f'<div class="ss-picks">{picks}</div>'
                    + f'<a class="ss-kara" href="{BASE}/day/bbq.html">🎤 {KARAOKE[x["key"]]}</a>'
                    + ("".join(f'<a class="chip-link" href="{BASE}{h}">{e(t)} ›</a>' for t, h in XMAS_LINKS) and f'<div class="ss-xmas">' + "".join(f'<a class="chip-link" href="{BASE}{h}">{e(t)} ›</a>' for t, h in XMAS_LINKS) + '</div>' if x["key"] == "winter" and datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).month == 12 else "") +
-                   f'<p class="note">계절 추천이에요. 실제 운영 여부와 요금은 방문 날짜 기준으로 예약 때 안내드려요. 확정된 행사는 <a href="{BASE}/news/">소식</a>에 올려요.</p></div></div>')
+                   f'<p class="note">계절 추천이에요. 실제 운영 여부와 요금은 방문 날짜 기준으로 예약 때 안내드려요. 확정된 행사는 <a href="{BASE}/news/">소식</a>에 올려요.</p></div>'
+                   + (season_media(x) if full else "") + '</div>')
     return f"""<section class="sec seasons" id="season"><div class="wrap">
   <div class="h-head"><p class="eyebrow dark">FOUR SEASONS</p><h2>사계절 오카</h2><p class="h-sub">계절마다 새로운 숲속 여행. 다른 계절도 미리 볼 수 있어요.</p></div>
   <div class="ss-tabs" role="tablist" aria-label="계절 선택">{tabs}</div>
@@ -1538,7 +1570,18 @@ def build_gallery():
     if rest:
         tabs += f'<a class="chip" href="#gx">기타 <small>{len(rest)}</small></a>'
         rows += f'<section class="g-sec" id="gx"><h2>기타</h2>{swipe([k for _, k in rest], "오카맨션", [l for l, _ in rest])}</section>'
-    tiles = f'<nav class="g-tabs" aria-label="사진 분류">{tabs}</nav>{rows}'
+    stabs, srows = "", ""
+    for x in SEASONS["seasons"]:
+        ph = season_photos(x["key"])
+        if not ph:
+            continue
+        stabs += f'<a class="chip" href="#s-{x["key"]}">{e(x["name"])} <small>{len(ph)}</small></a>'
+        srows += (f'<section class="g-sec" id="s-{x["key"]}"><h2>{e(x["name"])}의 오카 <small>{len(ph)}장</small></h2>'
+                  f'{swipe(ph[:80], x["name"] + " 오카맨션")}'
+                  + (f'<p class="note">최근 사진 80장을 먼저 보여드려요. 나머지는 위 분류별 사진에서 볼 수 있어요.</p>' if len(ph) > 80 else "")
+                  + (own_videos_pick([v["file"] for v in season_videos(x["key"])][:6]) if season_videos(x["key"]) else "") + '</section>')
+    snav = (f'<nav class="g-tabs g-seasons" aria-label="계절별 사진"><span class="g-tl">계절별</span>{stabs}<a class="chip" href="{BASE}/season/">사계절 오카 ›</a></nav>') if stabs else ""
+    tiles = f'{snav}<nav class="g-tabs" aria-label="사진 분류">{tabs}</nav>{rows}{srows}'
     ev = ""
     for v in D["events"]:
         if not (v["photos"] or v["desc"]):

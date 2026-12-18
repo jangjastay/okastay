@@ -176,5 +176,176 @@
     "alt": "전구 조명이 켜진 텐트 바베큐장 — 오카맨션"
    }
   ]
+ },
+ "media": {
+  "_설명": "사계절 사진·영상 분류. dated: 촬영 날짜(폴더·파일명)를 아는 사진의 계절(우선). label: 날짜를 모르는 사진은 갤러리 분류로 어울리는 계절. 여기 없는 분류는 사계절(all). video: 영상 파일별 계절. pin: 그 계절 맨 앞에 보일 대표 사진(순서대로). skip: 계절 사진에서 뺄 사진. indoor: 날짜가 있어도 계절감이 없는 실내 분류(사계절로 취급).",
+  "label": {
+   "summer": [
+    "키즈 물놀이장",
+    "에어바운스",
+    "대형수영장",
+    "파라솔존",
+    "슬라이드 풀",
+    "반려견 수영장",
+    "짚라인",
+    "슬러시",
+    "개별 수영장",
+    "모래놀이"
+   ],
+   "autumn": [
+    "불멍존",
+    "캠핑장",
+    "캠핑장 야경",
+    "야외 바베큐",
+    "미꾸라지 잡기"
+   ],
+   "winter": [
+    "온수풀",
+    "실내 바베큐장",
+    "실내 벽난로",
+    "크리스마스",
+    "겨울 풍경",
+    "사우나 텐트",
+    "노래방"
+   ],
+   "spring": [
+    "바람개비길",
+    "주변 풍경"
+   ]
+  },
+  "dated": {
+   "g/cheongju-kids-playground-73": "autumn",
+   "g/cheongju-kids-playground-74": "autumn",
+   "g/cheongju-kids-playground-75": "autumn",
+   "g/cheongju-kids-playground-76": "autumn",
+   "g/cheongju-kids-playground-77": "autumn",
+   "g/cheongju-kids-playground-78": "autumn",
+   "g/cheongju-kids-playground-79": "autumn",
+   "g/cheongju-kids-playground-80": "autumn",
+   "g/cheongju-kids-playground-81": "autumn",
+   "g/cheongju-kids-playground-82": "autumn",
+   "g/cheongju-kids-playground-83": "autumn",
+   "g/cheongju-kids-playground-84": "autumn",
+   "g/cheongju-kids-playground-85": "autumn",
+   "g/cheongju-kids-playground-86": "autumn",
+   "g/cheongju-kids-playground-87": "autumn",
+   "g/cheongju-kids-playground-88": "autumn",
+   "g/cheongju-kids-playground-89": "autumn",
+   "g/cheongju-kids-playground-90": "summer",
+   "g/okamansion-01": "spring",
+   "g/okamansion-06": "spring",
+   "g/okamansion-07": "spring",
+   "g/okamansion-08": "spring",
+   "g/okamansion-09": "spring",
+   "g/okamansion-10": "spring",
+   "g/okamansion-11": "spring",
+   "g/okamansion-12": "spring",
+   "g/okamansion-13": "spring",
+   "g/okamansion-14": "spring",
+   "g/okamansion-15": "spring",
+   "g/okamansion-16": "summer",
+   "g/okamansion-17": "summer",
+   "g/okamansion-18": "summer",
+   "g/okamansion-19": "summer",
+   "g/okamansion-20": "summer",
+   "g/okamansion-21": "summer",
+   "g/okamansion-22": "summer",
+   "g/okamansion-23": "summer",
+   "g/okamansion-24": "summer",
+   "g/okamansion-25": "summer",
+   "g/okamansion-26": "summer",
+   "g/okamansion-27": "summer",
+   "g/okamansion-28": "summer",
+   "g/okamansion-29": "summer"
+  },
+  "video": {
+   "spring": [
+    "spring-cherry-road"
+   ],
+   "summer": [
+    "big-pool-view",
+    "kids-pool-tour",
+    "kids-slide-pool",
+    "kids-pool-play-1",
+    "kids-pool-play-2",
+    "kids-pool-play-3",
+    "drone-water-park",
+    "big-pool-day",
+    "big-pool-noon",
+    "big-pool-night",
+    "big-pool-water",
+    "big-air-pool",
+    "kids-water-day",
+    "kids-water-group",
+    "kids-pool-2",
+    "air-bounce-slide",
+    "retriever-swim",
+    "dog-pool",
+    "dog-swim-1",
+    "dog-swim-2",
+    "parasol-night"
+   ],
+   "autumn": [
+    "fire-pit-autumn-1",
+    "fire-pit-autumn-2",
+    "fire-marshmallow-2",
+    "loach-catch",
+    "fire-pit",
+    "fire-marshmallow"
+   ],
+   "winter": [
+    "xmas-campfire-night",
+    "xmas-dog-yard",
+    "dog-snow-walk",
+    "warm-pool-night"
+   ]
+  },
+  "pin": {
+   "spring": [
+    "g/miwon-okhwa-scenery-07",
+    "g/miwon-okhwa-scenery-03",
+    "g/pinwheel-path-03",
+    "g/miwon-okhwa-scenery-06",
+    "g/okamansion-15",
+    "g/miwon-okhwa-scenery-01",
+    "g/okamansion-07",
+    "g/pinwheel-path-02",
+    "g/miwon-okhwa-scenery-02",
+    "g/okamansion-08"
+   ],
+   "summer": [
+    "g/okamansion-17"
+   ],
+   "autumn": [
+    "g/miwon-okhwa-scenery-04",
+    "g/cheongju-kids-playground-73",
+    "g/miwon-okhwa-scenery-05",
+    "g/cheongju-kids-playground-75",
+    "g/cheongju-kids-playground-85"
+   ],
+   "winter": []
+  },
+  "skip": [
+   "g/okamansion-01",
+   "g/okamansion-06",
+   "g/okamansion-09",
+   "g/okamansion-10",
+   "g/okamansion-11",
+   "g/okamansion-12",
+   "g/okamansion-13",
+   "g/okamansion-14",
+   "g/miwon-okhwa-scenery-08",
+   "g/miwon-okhwa-scenery-09",
+   "g/miwon-okhwa-scenery-10"
+  ],
+  "indoor": [
+   "카페·편의점",
+   "로비",
+   "2층 객실",
+   "보드게임",
+   "반려견 어메니티",
+   "301호",
+   "독채 1호"
+  ]
  }
 }

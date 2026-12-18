@@ -1,5 +1,55 @@
 [
  {
+  "file": "kids-pool-tour",
+  "title": "오카키즈 물놀이장 둘러보기",
+  "cat": "kids"
+ },
+ {
+  "file": "fire-pit-autumn-1",
+  "title": "가을밤 장작불 불멍",
+  "cat": "fire"
+ },
+ {
+  "file": "fire-marshmallow-2",
+  "title": "장작불에 마시멜로 굽기",
+  "cat": "fire"
+ },
+ {
+  "file": "loach-catch",
+  "title": "미꾸라지 잡기 체험",
+  "cat": "kids"
+ },
+ {
+  "file": "fire-pit-autumn-2",
+  "title": "타닥타닥 장작불",
+  "cat": "fire"
+ },
+ {
+  "file": "big-pool-view",
+  "title": "숲으로 둘러싸인 대형 야외수영장",
+  "cat": "pool"
+ },
+ {
+  "file": "kids-slide-pool",
+  "title": "미끄럼틀 키즈 물놀이장",
+  "cat": "kids"
+ },
+ {
+  "file": "kids-pool-play-1",
+  "title": "여름 키즈 물놀이장",
+  "cat": "kids"
+ },
+ {
+  "file": "kids-pool-play-2",
+  "title": "물놀이하는 오후",
+  "cat": "kids"
+ },
+ {
+  "file": "kids-pool-play-3",
+  "title": "에어바운스 옆 물놀이",
+  "cat": "kids"
+ },
+ {
   "file": "air-bounce-v1",
   "title": "오카맨션에어바운스",
   "cat": "kids"
