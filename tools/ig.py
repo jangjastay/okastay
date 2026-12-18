@@ -165,6 +165,12 @@ while any(pools.values()):
         if pools[k]:
             queue.append(pools[k].pop(0))
 queue = [q for q in queue if q["images"]]
+# 운영 중단 객실(site.json paused)은 인스타·구글·쇼츠 대기열에서 뺀다 — 재개하면 paused만 지우면 다시 들어감
+PAUSED = {r["slug"] for r in D["rooms"] if r.get("paused")}
+_pg = {r["group"] for r in D["rooms"] if r.get("paused")}
+_pat = "|".join(p for g, p in (("private", r"독채 ?[12]호|독채 1·2"), ("camp", r"캠핑스테이")) if g in _pg)
+queue = [q for q in queue if not (q["id"].replace("room-", "", 1) in PAUSED or (q["id"] == "page-camp" and "camp" in _pg)
+                                  or (_pat and re.search(_pat, q["caption"].split("\n")[0])))]
 used = set()
 for q in queue:  # 직전 게시물들과 대표 사진이 겹치지 않게 순서 바꾸기
     fresh = [u for u in q["images"] if u not in used]

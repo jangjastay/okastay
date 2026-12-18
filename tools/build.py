@@ -1033,6 +1033,15 @@ def winter_warm():
 
 
 def home_vids():
+    """메인 영상 칸. 새로 올린 영상(videos.json 'added' 45일 이내, 계절에 맞는 것)이 먼저, 나머지는 계절 기본 영상."""
+    base = _home_vids_base()
+    cut = (datetime.date.today() - datetime.timedelta(days=45)).isoformat()
+    summer_cat = {"pool", "kids"}
+    fresh = [v["file"] for v in VIDEOS if v.get("added", "") >= cut and not (is_winter() and v.get("cat") in summer_cat)][:3]
+    return (fresh + [f for f in base if f not in fresh])[:max(len(base), 6)]
+
+
+def _home_vids_base():
     if is_winter():
         return ['xmas-campfire-night', 'fire-marshmallow-2', 'warm-pool-night', 'dog-snow-walk', 'fire-pit-autumn-1', 'xmas-dog-yard']
     return ['oka-kids-tour', 'kids-pool-tour', 'drone-overview', 'retriever-swim', 'big-pool-day', 'fire-marshmallow-2', 'deck-night-1']
@@ -1216,6 +1225,7 @@ def build_index():
   <div class="vid-grid solo">
     <div class="video" data-yt="{e(S['youtube_video'])}"><img src="https://i.ytimg.com/vi/{e(S['youtube_video'])}/hqdefault.jpg" alt="오카맨션 애견동반 펜션 소개 영상" loading="lazy"><button class="play" aria-label="오카맨션 소개 영상 재생">▶</button></div>
   </div>
+  {('<h3 class="yt-h">새로 올라온 쇼츠 <a class="more light" href="' + YT_CHANNEL + '/shorts" target="_blank" rel="noopener">유튜브 채널 ›</a></h3>' + yt_grid(YT[:6], "yts yts-home")) if YT else ''}
   {own_videos(limit=None) and ('<div class="ovids-home">' + own_videos_pick(home_vids()).replace('<div class="ovids">', '').rsplit('</div>', 1)[0] + '</div><p class="center"><a class="more light" href="' + BASE + '/gallery.html#oka-videos">영상 ' + str(len(VIDEOS)) + '개 전체 보기 ›</a></p>')}
 </div></section>
 
@@ -1590,6 +1600,29 @@ def ALL_REELS():
 
 
 VIDEOS = json.load(open(os.path.join(ROOT, "data", "videos.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data", "videos.json")) else []
+_ytp = os.path.join(ROOT, "data", "youtube.json")
+# 유튜브 쇼츠(tools/yt_sync.py가 채널 RSS에서 매일 가져옴). 운영 중단 상품 영상은 숨김
+YT = [y for y in (json.load(open(_ytp, encoding="utf-8")) if os.path.exists(_ytp) else [])
+      if not any(re.search(pat, y.get("title", "")) for _, pat in PAUSED_WORDS)]
+YT_CHANNEL = "https://www.youtube.com/@okamansion"
+
+
+def yt_grid(items, cls="yts"):
+    """쇼츠 칸: 썸네일만 먼저 보여주고 누르면 재생(유튜브는 그때 불러옴)."""
+    if not items:
+        return ""
+    cards = "".join(
+        f'<figure><div class="video yt-s" data-yt="{e(y["id"])}"><img src="https://i.ytimg.com/vi/{e(y["id"])}/oar2.jpg" '
+        f'onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/{e(y["id"])}/hqdefault.jpg\'" alt="{e(y["title"])}" loading="lazy" width="270" height="480">'
+        f'<button class="play" aria-label="{e(y["title"])} 재생">▶</button></div><figcaption>{e(y["title"])}</figcaption></figure>'
+        for y in items)
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+        {"@type": "VideoObject", "position": i + 1, "name": y["title"], "description": y["title"] + " — 청주 애견펜션·키즈펜션 오카맨션",
+         "thumbnailUrl": f"https://i.ytimg.com/vi/{y['id']}/hqdefault.jpg", "uploadDate": y.get("published") or TODAY,
+         "contentUrl": f"https://www.youtube.com/shorts/{y['id']}", "embedUrl": f"https://www.youtube.com/embed/{y['id']}"}
+        for i, y in enumerate(items)]}
+    return f'<div class="{cls}">{cards}</div><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+
 
 
 def vfig(v):
@@ -1666,6 +1699,7 @@ def build_gallery():
 <p>보정이나 합성 없이 실제 오카맨션 모습 그대로 담았습니다.</p></div></section>
 <section class="sec pt0"><div class="wrap">{tiles}</div></section>{ev_sec}
 <section class="sec" id="oka-videos"><div class="wrap"><h2>오카에서 찍은 영상</h2><p class="h-sub">직접 찍은 실제 영상이에요. 손님 얼굴은 모자이크했어요.</p>{own_videos()}</div></section>
+{('<section class="sec" id="shorts"><div class="wrap"><h2>유튜브 쇼츠</h2><p class="h-sub">매일 저녁 7시 새 영상이 올라와요. <a href="' + YT_CHANNEL + '" target="_blank" rel="noopener">채널 구독하기 ›</a></p>' + yt_grid(YT) + '</div></section>') if YT else ''}
 <section class="sec" id="videos"><div class="wrap"><h2>인스타그램 영상</h2>{reel_grid(ALL_REELS())}</div></section>
 {f'<section class="sec tint"><div class="wrap"><h2>손님이 올린 오카맨션</h2><p>@stay_oka를 태그해 주신 손님 게시물이에요. 인스타그램 원본 그대로 보여드려요.</p>{reel_grid(S["guest_posts"], "p")}</div></section>' if S.get("guest_posts") else ""}
 <section class="sec"><div class="wrap narrow center"><h2>영상으로 보기</h2>

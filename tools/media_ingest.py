@@ -161,7 +161,7 @@ def main():
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", out, "-frames:v", "1", "-q:v", "4", out[:-4] + ".jpg"], check=True)
                 title = re.sub(r"[_\-]+", " ", os.path.splitext(base)[0])
                 title = re.sub(r"KakaoTalk|\d{6,}|\s+", " ", title).strip() or lab
-                V.insert(0, {"file": f"{slug}-v{n}", "title": title if len(title) <= 24 else lab, "cat": VCAT.get(lab, "night")})
+                V.insert(0, {"file": f"{slug}-v{n}", "title": title if len(title) <= 24 else lab, "cat": VCAT.get(lab, "night"), "added": datetime.date.today().isoformat()})
                 res["videos"].append([rel, f"{slug}-v{n}", lab])
             else:
                 res["skipped"].append([rel, "사진·영상 아님"])

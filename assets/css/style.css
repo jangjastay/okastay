@@ -994,3 +994,13 @@ html.m-lock{overscroll-behavior:none}body.m-lock{overflow:hidden}
 .ovids figure.wide video,.ovids-home figure.wide video{aspect-ratio:16/9}
 .box .ovids{grid-template-columns:repeat(2,1fr)}
 .ovids,.ovids-home{grid-auto-flow:row dense}
+/* 유튜브 쇼츠 칸 (data/youtube.json 자동 반영) */
+.yt-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px 0 4px;font-size:1.05rem}
+.yts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:14px}
+.yts-home{grid-template-columns:repeat(6,1fr)}
+.yts figure{margin:0}.yts .video.yt-s{aspect-ratio:9/16;margin:0;border-radius:14px;cursor:pointer}
+.yts .video.yt-s img{width:100%;height:100%;object-fit:cover}
+.yts figcaption{font-size:.84rem;margin-top:6px;opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:900px){.yts-home{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.yts-home,.yts{grid-template-columns:repeat(2,1fr)}}
+.yts .play{width:52px;height:52px;font-size:1.1rem}
