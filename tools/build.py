@@ -1182,18 +1182,6 @@ def build_stay():
 
 
 def build_index():
-    cats = [("반려견과 함께", "pet/insta-dogpool-swim", "반려견", "/rooms/301.html", "애견운동장 · 반려견 수영장 · 포토존", "pet"),
-            ("아이와 물놀이", "kids/overview", "아이 · 키즈", "/day/kids.html", "물놀이장 · 정글짐 · 에어바운스", "kids"),
-            ("객실 · 숙박", "rooms/ig-room-1", "객실", "/rooms/", "2층 객실 · 301호 · 캠핑사이트", None),
-            ("바베큐 · 불멍", "day/bbq-set", "바베큐 · 불멍", "/day/bbq.html", "간편 고기세트 · 실내·야외 바베큐장", "bbq"),
-            ("수영장 · 데크", "day/ig-bigpool", "수영장 · 데크", "/day/pool.html", "대형 야외수영장 · 온수풀 · 데크존", "pool"),
-            ("카페 · 공용 공간", "site/ig-lobby", "카페 · 공용 공간", "/day/cafe.html", "로비 라운지 · 무인 편의점 · 보드게임", "cafe")]
-    gcount = {c: sum(1 for l, k in D["gallery"] if l in labels) for c, labels in GALLERY_CATS}
-    gidx = {c: i for i, (c, _) in enumerate(GALLERY_CATS)}
-    cat_tiles = "".join(
-        f'<a class="cat" href="{BASE}{link}">{img(ph, t, sizes="(max-width:760px) 50vw, 33vw")}<div class="cat-t"><b>{e(t)}</b><span>{e(sub)}</span>'
-        f'<em>사진 {gcount.get(gc, 0)}장{(" · 후기 " + str(sum(1 for r in D["reviews"] if tp in r.get("topics", []))) + "개") if tp else ""}</em></div></a>'
-        for t, ph, gc, link, sub, tp in cats)
     picks = D["gallery"][::-1][:11]
     if is_winter():
         seen, picks = set(), []
@@ -1215,6 +1203,7 @@ def build_index():
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in D["faq"]]}
     body = f"""
 {hero_html()}
+{theme_tiles()}
 {trip_finder()}
 {winter_warm()}
 {season_block()}
@@ -1236,10 +1225,6 @@ def build_index():
   <p class="t-upd">{datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y.%m.%d")} 업데이트</p>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <div class="h-head"><p class="eyebrow dark">WHAT TO DO</p><h2>오늘은 무엇을 하러 오세요?</h2><p class="h-sub">사진을 누르면 분류별 실제 사진과 후기를 볼 수 있어요.</p></div>
-  <div class="cat-grid">{cat_tiles}</div>
-</div></section>
 
 <section class="sec tint" id="rooms"><div class="wrap">
   <div class="h-head row"><div><p class="eyebrow dark">ROOMS · {len(D['rooms'])}</p><h2>반려견과 함께 자는 방</h2></div><a class="more" href="{BASE}/rooms/">객실 전체 보기 ›</a></div>
@@ -1653,26 +1638,26 @@ def reel_grid(items, kind="reel"):
         f'<figure><iframe src="https://www.instagram.com/{(x[2] if len(x) > 2 else kind)}/{e(x[0])}/embed/" title="오카맨션 인스타그램 영상 — {e(x[1])}" loading="lazy" allowtransparency="true" scrolling="no"></iframe><figcaption>{e(x[1])}</figcaption></figure>'
         for x in items) + '</div>'
 
-GALLERY_CATS = [("노래방 · 크리스마스 · 겨울", ["노래방", "야외 노래방", "크리스마스", "사우나 텐트", "겨울 풍경"]),
-                ("객실", ["2층 객실", "301호", "독채 1호", "캠핑스테이"]),
-                ("반려견", ["애견운동장", "애견운동장 야경", "301호 단독 애견운동장", "반려견 수영장", "반려견 포토존", "반려견 어메니티", "반려견과 함께", "반려견과 바베큐", "반려견과 바베큐룸"]),
-                ("아이 · 키즈", ["오카키즈", "키즈 놀이터", "키즈 물놀이장", "짚라인", "에어바운스", "슬라이드 풀", "모래놀이", "물감놀이", "미꾸라지 잡기"]),
-                ("수영장 · 데크", ["대형수영장", "온수풀", "파라솔존", "데크존", "데크존 야경"]),
-                ("바베큐 · 불멍", ["바베큐", "야외 바베큐", "실내 바베큐장", "독채 전용 바베큐", "불멍존", "실내 벽난로"]),
-                ("카페 · 공용 공간", ["로비", "카페·편의점", "슬러시", "보드게임"]),
-                ("전경 · 캠핑장 · 주변", ["방문 후기 사진", "전경", "입구", "캠핑장", "캠핑장 야경", "바람개비길", "주변 풍경", "오카맨션"])]
+GALLERY_CATS = [("winter", "❄️ 겨울 · 노래방 · 크리스마스", ["노래방", "야외 노래방", "크리스마스", "사우나 텐트", "겨울 풍경"]),
+                ("dog", "🐶 강아지와 함께", ["301호 단독 애견운동장", "애견운동장", "애견운동장 야경", "반려견 수영장", "반려견 포토존", "반려견 어메니티", "반려견과 함께", "반려견과 바베큐", "반려견과 바베큐룸", "301호"]),
+                ("kids", "👨‍👩‍👧 아이와 함께", ["오카키즈", "키즈 놀이터", "키즈 물놀이장", "짚라인", "에어바운스", "슬라이드 풀", "모래놀이", "물감놀이", "미꾸라지 잡기", "대형수영장", "온수풀", "개별 수영장"]),
+                ("family", "🏡 여러 가족이 함께 · 객실 · 라운지", ["2층 객실", "독채 1호", "로비", "보드게임", "카페·편의점", "슬러시"]),
+                ("bbq", "🔥 바비큐 · 불멍", ["실내 바베큐장", "실내 벽난로", "바베큐", "야외 바베큐", "독채 전용 바베큐", "불멍존"]),
+                ("camp", "⛺ 캠핑 · 주변", ["캠핑장", "캠핑장 야경", "캠핑스테이", "바람개비길", "주변 풍경"]),
+                ("org", "🏢 기업 · 기관 · 단체 공간", ["데크존", "데크존 야경", "파라솔존", "전경", "입구"]),
+                ("reviews", "📸 방문 후기 · 전체", ["방문 후기 사진", "오카맨션"])]
 
 
 def build_gallery():
     used = set()
     tabs, rows = "", ""
-    for i, (cat, labels) in enumerate(GALLERY_CATS):
+    for i, (gid, cat, labels) in enumerate(GALLERY_CATS):
         items = [(l, k) for l, k in D["gallery"] if l in labels]
         used |= {k for _, k in items}
         if not items:
             continue
-        tabs += f'<a class="chip" href="#g{i}">{e(cat)} <small>{len(items)}</small></a>'
-        rows += f'<section class="g-sec" id="g{i}"><h2>{e(cat)} <small>{len(items)}장</small></h2>{swipe([k for _, k in items], cat, [l for l, _ in items])}</section>'
+        tabs += f'<a class="chip" href="#{gid}">{e(cat)} <small>{len(items)}</small></a>'
+        rows += f'<section class="g-sec" id="{gid}"><span id="g{i}"></span><h2>{e(cat)} <small>{len(items)}장</small></h2>{swipe([k for _, k in items], cat, [l for l, _ in items])}</section>'
     rest = [(l, k) for l, k in D["gallery"] if k not in used]
     if rest:
         tabs += f'<a class="chip" href="#gx">기타 <small>{len(rest)}</small></a>'
@@ -2287,12 +2272,63 @@ def build_group():
 <div class="hero-cta">{_ask_btns("카카오톡 단체 문의")}</div></div></section>
 <section class="sec pt0"><div class="wrap"><div class="cp-grid three">{cards}</div></div></section>
 <section class="sec tint"><div class="wrap narrow"><h2>문의할 때 알려주세요</h2><ol class="g-steps">{"".join(f"<li>{e(x)}</li>" for x in steps)}</ol>
-<p class="note">객실 {len(D['rooms'])}개, 대형 야외수영장, 키즈 놀이시설, 실내·야외 바베큐장, 애견운동장이 한곳에 있어요. 시설별 운영 기간과 요금은 상담 때 함께 안내드려요.</p>
-<div class="hero-cta">{_ask_btns()}<a class="btn ghost" href="{BASE}/reserve.html">온라인 예약 신청</a></div>
+<p class="note">객실 8개(2층 7객실 + 반려견 301호), 대형 야외수영장, 키즈 놀이시설, 실내·야외 바베큐장, 애견운동장이 한곳에 있어요. 시설별 운영 기간과 요금은 상담 때 함께 안내드려요.</p>
+<div class="hero-cta">{_ask_btns()}<a class="btn" href="tel:{e(S["phone"])}">2층 7객실 일괄예약 전화 문의</a><a class="btn ghost" href="{BASE}/reserve.html">온라인 예약 신청</a></div>
+<p class="note">여러 가족이 함께라면 <a href="{BASE}/with/family.html">여러 가족이 함께</a>, 어린이집·기업이라면 <a href="{BASE}/with/org.html">기업 · 기관</a> 안내를 먼저 보세요.</p>
 {f'<h2>함께 보기</h2>{_links(rel)}' if rel else ''}</div></section>"""
     layout("/group/", f"청주 단체예약 · 단체 펜션 · 어린이집 나들이 · 워크숍 | {S['name']}",
            "청주 미원 오카맨션 단체예약 — 가족 모임, 어린이집·유치원 나들이, 기업·동호회 워크숍. 객실·바베큐·수영장·키즈시설을 인원과 일정에 맞춰 안내해 드려요.",
            body, og_img="site/okamansion-aerial-pool", jsonld=[breadcrumb([("홈", "/"), ("단체예약", "/group/")])])
+
+
+# ---------- 방문 목적별 카테고리 (/with/) : 광고·주제 유입 착지 페이지 ----------
+THEMES = json.load(open(os.path.join(ROOT, "data", "themes.json"), encoding="utf-8"))["themes"]
+
+
+def theme_photos(t, n=None):
+    """그 카테고리 실제 사진: 대표 사진 먼저, 그다음 해당 분류 최신순 (겨울엔 겨울 분류를 앞으로)."""
+    ls = t["labels"]; g = D["gallery"][::-1]
+    out = [t["hero"]] + [k for l, k in g if l in ls]
+    seen = set(); out = [k for k in out if not (k in seen or seen.add(k)) and os.path.exists(os.path.join(ROOT, "assets", "img", k + "-s.jpg"))]
+    return out[:n] if n else out
+
+
+def theme_tiles():
+    tiles = "".join(f'<a class="wt" href="{BASE}/with/{t["slug"]}.html">{img(t["hero"], t["name"] + " — 오카맨션 실제 사진", sizes="(max-width:760px) 100vw, 33vw")}'
+                    f'<span class="wt-b"><b>{t["emoji"]} {e(t["name"])}</b><small>{e(t["sub"])}</small></span></a>' for t in THEMES)
+    return f"""<section class="sec with-sec" id="with"><div class="wrap">
+  <div class="h-head"><p class="eyebrow dark">OKA</p><h2>청주 숲속에서 보내는 우리만의 하루</h2><p class="h-sub">누구와 함께 오세요? 고르시면 딱 맞는 사진과 상품만 모아 보여드려요.</p></div>
+  <div class="wt-grid">{tiles}</div></div></section>"""
+
+
+def build_themes():
+    pm = {p["slug"]: p for p in D["day_products"]}
+    for t in THEMES:
+        ph = theme_photos(t)
+        cards = ""
+        for sl in t["day"]:
+            p = pm.get(sl)
+            if not p:
+                continue
+            note = "여름 시즌 운영" if sl == "pool" and cur_season()["key"] != "summer" else ""
+            cards += pick_card("short", sl, p["name"], p["short"], p["photos"][0] if p.get("photos") else None, p.get("price_text", ""),
+                               " · ".join(p.get("detail", [])[:2]), f"/day/{sl}.html",
+                               (f"/reserve.html?type=day&product={sl}" if p.get("bookable", True) else f"/day/{sl}.html#info"), "family", note)
+        pts = "".join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in t["points"])
+        others = "".join(f'<a class="chip" href="{BASE}/with/{o["slug"]}.html">{o["emoji"]} {e(o["name"])}</a>' for o in THEMES if o is not t)
+        body = f"""<section class="wh"><div class="wh-img">{img(t["hero"], t["h1"] + " — 오카맨션 실제 사진", eager=True, sizes="100vw")}</div>
+<div class="wrap wh-in"><p class="eyebrow dark">{t["emoji"]} {e(t["name"])}</p><h1>{e(t["h1"])}</h1><p class="wh-lead">{e(t["lead"])}</p>
+<div class="hero-cta"><a class="btn" href="{BASE}{t["book"]}">{e(t["book_label"])}</a>{_ask_btns("카카오톡 문의", short=True)}</div></div></section>
+<section class="sec pt0"><div class="wrap narrow"><ul class="wh-pts">{pts}</ul></div></section>
+<section class="sec tint"><div class="wrap"><h2>실제 사진 <small>{len(ph)}장</small></h2><p class="h-sub">보정·합성 없이 오카맨션에서 찍은 사진이에요. 손님 얼굴은 모자이크했어요.</p>
+{swipe(ph[:60], t["name"] + " 오카맨션")}<p class="center"><a class="more" href="{BASE}/gallery.html#{t["slug"]}">{e(t["name"])} 사진 모두 보기 ›</a></p></div></section>
+{f'<section class="sec"><div class="wrap"><h2>함께 이용하면 좋은 상품</h2><div class="pk-grid">{cards}</div></div></section>' if cards else ''}
+<section class="sec tint"><div class="wrap narrow center"><h2>예약 · 문의</h2><p>날짜와 인원{", 반려견 견종·몸무게" if t["slug"] == "dog" else ""}를 알려 주시면 가능한 구성을 안내해 드려요.</p>
+<div class="hero-cta"><a class="btn" href="{BASE}{t["book"]}">{e(t["book_label"])}</a>{_ask_btns()}</div>
+<h3>더 보기</h3>{_links([tuple(x) for x in t["rel"]])}
+<h3>다른 카테고리</h3><nav class="g-tabs">{others}</nav></div></section>"""
+        layout(f"/with/{t['slug']}.html", f"{t['h1']} | {S['name']}", f"{t['lead']} 청주 미원 오카맨션 — {t['sub']}.",
+               body, og_img=t["hero"], jsonld=[breadcrumb([("홈", "/"), (t["name"], f"/with/{t['slug']}.html")])])
 
 
 # ---------- 지역별 오시는 길 (가까운 도시부터 점점 넓혀감) ----------
@@ -2365,7 +2401,7 @@ def build_regions():
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "assets/js"), exist_ok=True)
-    build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_dogstar(); build_news(); build_news_posts(); build_camp(); build_group(); build_regions(); build_season(); build_stay(); build_app(); build_misc()
+    build_index(); build_rooms(); build_day(); build_gallery(); build_guide(); build_reserve(); build_reviews(); build_stories(); build_breeds(); build_spaces(); build_landings(); build_review_topics(); build_fun(); build_dogstar(); build_news(); build_news_posts(); build_camp(); build_group(); build_themes(); build_regions(); build_season(); build_stay(); build_app(); build_misc()
     import runpy; runpy.run_path(os.path.join(ROOT, 'tools', 'ig.py')); runpy.run_path(os.path.join(ROOT, 'tools', 'gbp.py'))
     try:  # 인스타 릴스 영상(배경음악 포함) — ffmpeg 없으면 건너뜀, 사진 게시로 대체됨
         runpy.run_path(os.path.join(ROOT, 'tools', 'reels.py'), run_name='__main__')

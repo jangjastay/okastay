@@ -399,3 +399,15 @@ vs.forEach(function(v){var src=mo?v.dataset.mo:v.dataset.pc;
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)go();else v.pause()})},{threshold:.3}).observe(v.closest('.hs-slide'))}
   else go();});
 })();
+/* 광고·검색어 유입 → 방문 목적별 카테고리로 이동 (홈으로 들어왔을 때만) */
+(function(){
+  var p=location.pathname; if(p!=='/'&&p!=='/index.html')return;
+  var sp=new URLSearchParams(location.search); if(!location.search)return;
+  var T=[['org',/어린이집|유치원|기관|기업|워크숍|현장학습|체험학습|야유회|동호회/i],['family',/단체|가족모임|대가족|모임|여러가족|대관/i],['dog',/애견|강아지|반려|펫|댕댕|대형견|소형견|도그/i],['bbq',/바베큐|바비큐|불멍|노래방|캠프파이어/i],['camp',/캠핑|캠프닉|글램핑|야영/i],['kids',/키즈|아이|아기|유아|물놀이|수영장|온수풀/i]];
+  var ok={dog:1,kids:1,family:1,bbq:1,camp:1,org:1};
+  var c=(sp.get('c')||sp.get('theme')||'').toLowerCase();
+  if(!ok[c]){c='';var txt=['n_keyword','n_query','utm_term','utm_campaign','utm_content','keyword','q'].map(function(k){return sp.get(k)||''}).join(' ');
+    try{txt=decodeURIComponent(txt)}catch(_){}
+    for(var i=0;i<T.length;i++){if(T[i][1].test(txt)){c=T[i][0];break}}}
+  if(c)location.replace('/with/'+c+'.html'+location.search+location.hash);
+})();
