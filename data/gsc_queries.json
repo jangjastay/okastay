@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "queries": [
   {
    "query": "오카맨션",
-   "impressions": 42,
+   "impressions": 43,
    "clicks": 3,
-   "position": 4.3,
+   "position": 4.6,
    "page": "https://okastay.kr/"
   },
   {
@@ -38,16 +38,9 @@
   },
   {
    "query": "청주 강아지 동반 호텔",
-   "impressions": 15,
-   "clicks": 0,
-   "position": 15.3,
-   "page": "https://okastay.kr/cheongju/cheongju-dog-trip.html"
-  },
-  {
-   "query": "청주 애견 동반 호텔",
    "impressions": 14,
    "clicks": 0,
-   "position": 15.2,
+   "position": 15.3,
    "page": "https://okastay.kr/cheongju/cheongju-dog-trip.html"
   },
   {
@@ -56,6 +49,13 @@
    "clicks": 0,
    "position": 23.0,
    "page": "https://okastay.kr/dog/alaskan-malamute.html"
+  },
+  {
+   "query": "청주 애견 동반 호텔",
+   "impressions": 12,
+   "clicks": 0,
+   "position": 14.5,
+   "page": "https://okastay.kr/cheongju/cheongju-dog-trip.html"
   },
   {
    "query": "리조트 펜션 비글",
