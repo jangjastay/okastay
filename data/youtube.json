@@ -1,17 +1,24 @@
 [
  {
+  "id": "4CJEI9Hd4XQ",
+  "title": "3대가 함께 가는 청주 크리스마스 가족여행",
+  "published": "2026-12-25",
+  "short": true,
+  "views": 54
+ },
+ {
   "id": "EIVM3YQszzY",
   "title": "실내 바베큐장 — 날씨 상관없이 고기 굽는 청주 펜션",
   "published": "2026-12-24",
   "short": true,
-  "views": 46
+  "views": 45
  },
  {
   "id": "z8h_JxehXGY",
   "title": "크리스마스·연말, 강아지랑 펜션 가기 전에 챙길 것",
   "published": "2026-12-23",
   "short": true,
-  "views": 40
+  "views": 44
  },
  {
   "id": "BDV6eU8Oels",
@@ -25,7 +32,7 @@
   "title": "바베큐 — 장보기·설거지 없는 바베큐",
   "published": "2026-12-21",
   "short": true,
-  "views": 77
+  "views": 78
  },
  {
   "id": "wZchlbqBu4w",
@@ -96,12 +103,5 @@
   "published": "2026-12-11",
   "short": true,
   "views": 1209
- },
- {
-  "id": "ENZF3mlTWbI",
-  "title": "청주 결혼 전 가족여행 — 식 올리기 전, 우리 가족끼리 마지막으로 오붓하게 보내는 하룻밤",
-  "published": "2026-12-10",
-  "short": true,
-  "views": 165
  }
 ]
