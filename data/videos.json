@@ -1,5 +1,287 @@
 [
  {
+  "file": "parasol-zone-v2",
+  "title": "파라솔데크a",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "parasol-zone-v1",
+  "title": "파라솔데크a 1",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-view-v6",
+  "title": "키즈수영장전경5",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-view-v5",
+  "title": "키즈수영장전경4",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-view-v4",
+  "title": "키즈수영장전경3",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-view-v3",
+  "title": "키즈수영장전경2",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-view-v2",
+  "title": "키즈수영장전경1",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-view-v1",
+  "title": "키즈수영장전경",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "kids-water-play-v7",
+  "title": "키즈수영장어린이잠수영상",
+  "cat": "kids",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "cheongju-kids-playground-v2",
+  "title": "정글짐",
+  "cat": "kids",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "cheongju-kids-playground-v1",
+  "title": "오카키즈브이로그",
+  "cat": "kids",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v25",
+  "title": "에어미끄럼틀전체샷1",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v24",
+  "title": "에어미끄럼틀",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "kids-water-play-v6",
+  "title": "야간컨테이너수영장2",
+  "cat": "kids",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "kids-water-play-v5",
+  "title": "야간컨테이너수영장1",
+  "cat": "kids",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v23",
+  "title": "야간조명공놀이2",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v22",
+  "title": "야간조명공놀이1",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "kids-water-play-v4",
+  "title": "야간조명6메다수영장1",
+  "cat": "kids",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "kids-water-play-v3",
+  "title": "야간조명 감성 키즈수영장2",
+  "cat": "kids",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "kids-water-play-v2",
+  "title": "야간조명 감성 키즈수영장",
+  "cat": "kids",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "big-pool-v1",
+  "title": "야간대형수영장1",
+  "cat": "pool",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v21",
+  "title": "야간나이트약한조명3",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v20",
+  "title": "야간나이트약한조명2",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v19",
+  "title": "야간나이트약한조명1",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v18",
+  "title": "야간나이트약한조명",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "dog-pool-v1",
+  "title": "야간감성애견수영장1",
+  "cat": "pet",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v17",
+  "title": "랜덤댄스이츠미",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v16",
+  "title": "랜덤댄스연습",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v15",
+  "title": "랜덤댄스어른",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v14",
+  "title": "랜덤댄스시작전1",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v13",
+  "title": "랜덤댄스시작전",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v12",
+  "title": "랜덤댄스시작",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v11",
+  "title": "랜덤댄스베스트1",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v10",
+  "title": "랜덤댄스베스트",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v9",
+  "title": "랜덤댄스9",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v8",
+  "title": "랜덤댄스8",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v7",
+  "title": "랜덤댄스7",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v6",
+  "title": "랜덤댄스6",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v5",
+  "title": "랜덤댄스5",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v4",
+  "title": "랜덤댄스4",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v3",
+  "title": "랜덤댄스3",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v2",
+  "title": "랜덤댄스2",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "okamansion-v1",
+  "title": "랜덤댄스1",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "deck-zone-v3",
+  "title": "데크b",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "deck-zone-v2",
+  "title": "데크a야간감성2",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "deck-zone-v1",
+  "title": "데크a야간감성1",
+  "cat": "night",
+  "added": "2026-12-26"
+ },
+ {
+  "file": "kids-water-play-v1",
+  "title": "계단에서본 큰수영장",
+  "cat": "kids",
+  "added": "2026-12-26"
+ },
+ {
   "file": "rooms-tour",
   "title": "2층 객실 둘러보기",
   "cat": "room",
