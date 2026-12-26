@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "queries": [
   {
    "query": "오카맨션",
-   "impressions": 45,
+   "impressions": 47,
    "clicks": 3,
-   "position": 5.0,
+   "position": 5.4,
    "page": "https://okastay.kr/"
   },
   {
@@ -38,17 +38,10 @@
   },
   {
    "query": "청주 강아지 동반 호텔",
-   "impressions": 14,
-   "clicks": 0,
-   "position": 15.3,
-   "page": "https://okastay.kr/cheongju/cheongju-dog-trip.html"
-  },
-  {
-   "query": "말라뮤트",
    "impressions": 13,
    "clicks": 0,
-   "position": 23.0,
-   "page": "https://okastay.kr/dog/alaskan-malamute.html"
+   "position": 15.5,
+   "page": "https://okastay.kr/cheongju/cheongju-dog-trip.html"
   },
   {
    "query": "리조트 펜션 비글",
@@ -133,6 +126,13 @@
    "clicks": 0,
    "position": 34.2,
    "page": "https://okastay.kr/dog/japanese-spitz.html"
+  },
+  {
+   "query": "말라뮤트",
+   "impressions": 5,
+   "clicks": 0,
+   "position": 46.0,
+   "page": "https://okastay.kr/dog/alaskan-malamute.html"
   },
   {
    "query": "야외 바베큐 준비물",
@@ -303,13 +303,6 @@
    "page": "https://okastay.kr/camp/"
   },
   {
-   "query": "보스턴 강아지 동반 호텔",
-   "impressions": 2,
-   "clicks": 0,
-   "position": 14.0,
-   "page": "https://okastay.kr/dog/boston-terrier.html"
-  },
-  {
    "query": "청주 콘도 예약",
    "impressions": 2,
    "clicks": 0,
@@ -401,13 +394,6 @@
    "page": "https://okastay.kr/dog/maltipoo.html"
   },
   {
-   "query": "말라뮤트 크기",
-   "impressions": 2,
-   "clicks": 0,
-   "position": 47.0,
-   "page": "https://okastay.kr/dog/alaskan-malamute.html"
-  },
-  {
    "query": "청주키즈캠핑장",
    "impressions": 2,
    "clicks": 0,
@@ -492,13 +478,6 @@
    "page": "https://okastay.kr/cheongju/cheongju-daycare-outing.html"
   },
   {
-   "query": "말라뮤투",
-   "impressions": 1,
-   "clicks": 0,
-   "position": 6.0,
-   "page": "https://okastay.kr/dog/alaskan-malamute.html"
-  },
-  {
    "query": "펜션 준비물",
    "impressions": 1,
    "clicks": 0,
@@ -581,6 +560,13 @@
    "clicks": 0,
    "position": 11.0,
    "page": "https://okastay.kr/dog/coton-de-tulear.html"
+  },
+  {
+   "query": "보스턴 강아지 동반 호텔",
+   "impressions": 1,
+   "clicks": 0,
+   "position": 11.0,
+   "page": "https://okastay.kr/dog/boston-terrier.html"
   },
   {
    "query": "강아지 스피츠",
@@ -700,6 +686,20 @@
    "clicks": 0,
    "position": 28.0,
    "page": "https://okastay.kr/cheongju/cheongju-mt-pension.html"
+  },
+  {
+   "query": "베들링턴테리어 성격",
+   "impressions": 1,
+   "clicks": 0,
+   "position": 29.0,
+   "page": "https://okastay.kr/dog/bedlington-terrier.html"
+  },
+  {
+   "query": "요크셔테리어 영어로",
+   "impressions": 1,
+   "clicks": 0,
+   "position": 30.0,
+   "page": "https://okastay.kr/dog/yorkshire-terrier.html"
   }
  ]
 }
