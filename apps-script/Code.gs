@@ -69,7 +69,7 @@ function ensure_(ss, name, head) {
 
 // 별도 마이그레이션: 기존 A~U 열과 고객 데이터는 건드리지 않는다.
 var ATTR_HEAD = ['예약유입', '실제입금액'];
-var ATTR_SOURCES = ['ChatGPT(일반)','ChatGPT 광고','Perplexity','Gemini','Claude','Copilot','구글','구글 광고','구글 비즈니스','네이버','네이버 검색','네이버 블로그','네이버 플레이스','네이버 지도','빙','인스타그램','페이스북','유튜브','당근','카카오','다음','앱(홈 화면)','직접','기타','미분류'];
+var ATTR_SOURCES = ['ChatGPT(일반)','ChatGPT 광고','Perplexity','Gemini','Claude','Copilot','Grok','뮤즈(메타)','피클','DeepSeek','뤼튼','구글','구글 광고','구글 비즈니스','네이버','네이버 검색','네이버 블로그','네이버 플레이스','네이버 지도','빙','인스타그램','페이스북','유튜브','당근','카카오','다음','앱(홈 화면)','직접','기타','미분류'];
 function attributionReady_(sh) {
   if (!sh || sh.getMaxColumns() < 23) return false;
   var h = sh.getRange(1, 22, 1, 2).getValues()[0];

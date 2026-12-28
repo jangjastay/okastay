@@ -183,10 +183,11 @@
     var ref = document.referrer || '', host = '', q = '';
     try { var u = new URL(ref); host = u.hostname; q = u.searchParams.get('query') || u.searchParams.get('q') || u.searchParams.get('oquery') || ''; } catch (e) { }
     var sp = new URLSearchParams(location.search), utm = sp.get('utm_source') || '';
-    var UTM = { 'chatgpt': 'ChatGPT(일반)', 'chatgpt.com': 'ChatGPT(일반)', 'openai': 'ChatGPT(일반)', perplexity: 'Perplexity', 'perplexity.ai': 'Perplexity', gemini: 'Gemini', claude: 'Claude', 'claude.ai': 'Claude', copilot: 'Copilot', bing: '빙', youtube: '유튜브', instagram: '인스타그램', ig: '인스타그램', kakao: '카카오', naver: '네이버', blog: '네이버 블로그', place: '네이버 플레이스', danggeun: '당근', google: '구글', app: '앱(홈 화면)' };
+    var UTM = { 'chatgpt': 'ChatGPT(일반)', 'chatgpt.com': 'ChatGPT(일반)', 'openai': 'ChatGPT(일반)', perplexity: 'Perplexity', 'perplexity.ai': 'Perplexity', gemini: 'Gemini', claude: 'Claude', 'claude.ai': 'Claude', copilot: 'Copilot', 'gemini.google.com': 'Gemini', grok: 'Grok', 'grok.com': 'Grok', muse: '뮤즈(메타)', meta_ai: '뮤즈(메타)', 'meta.ai': '뮤즈(메타)', pickle: '피클', deepseek: 'DeepSeek', wrtn: '뤼튼', bing: '빙', youtube: '유튜브', instagram: '인스타그램', ig: '인스타그램', kakao: '카카오', naver: '네이버', blog: '네이버 블로그', place: '네이버 플레이스', danggeun: '당근', google: '구글', app: '앱(홈 화면)' };
     var isChat = /^(chatgpt(\.com)?|openai)$/i.test(utm) || (!utm && /(^|\.)(chatgpt\.com|chat\.openai\.com)$/i.test(host));
     var src = isChat ? (/^(cpc|paid|ppc|paid_search|paid_social)$/i.test(sp.get('utm_medium') || '') ? 'ChatGPT 광고' : 'ChatGPT(일반)') : (utm === 'google' && sp.get('utm_medium') === 'gbp') ? '구글 비즈니스' : (sp.get('gclid') || (utm === 'google' && sp.get('utm_medium') === 'cpc')) ? '구글 광고' : utm ? (UTM[utm.toLowerCase()] || utm) :
-      /(^|\.)perplexity\.ai$/.test(host) ? 'Perplexity' : /^gemini\.google\.com$/.test(host) ? 'Gemini' : /(^|\.)claude\.ai$/.test(host) ? 'Claude' : /^copilot\.microsoft\.com$/.test(host) ? 'Copilot' :
+      /(^|\.)perplexity\.ai$/.test(host) ? 'Perplexity' : /^gemini\.google\.com$/.test(host) ? 'Gemini' : /(^|\.)claude\.ai$/.test(host) ? 'Claude' : /^copilot\.(microsoft\.com|cloud\.microsoft)$|^m365\.cloud\.microsoft$/.test(host) ? 'Copilot' :
+      /(^|\.)(grok\.com|x\.ai)$/.test(host) ? 'Grok' : /(^|\.)(meta\.ai|muse\.meta\.com)$/.test(host) ? '뮤즈(메타)' : /(^|\.)deepseek\.com$/.test(host) ? 'DeepSeek' : /(^|\.)wrtn\.(ai|io)$/.test(host) ? '뤼튼' : /(^|\.)pickle\.(ai|kr|app)$/.test(host) ? '피클' :
       /blog\.naver/.test(host) ? '네이버 블로그' : /map\.naver|place\.naver|m\.place/.test(host) ? '네이버 지도' : /naver/.test(host) ? '네이버 검색' : /google/.test(host) ? '구글' : /daum|kakao/.test(host) ? (/pf\.kakao|kakao\.com/.test(host) ? '카카오' : '다음') :
       /bing/.test(host) ? '빙' : /instagram/.test(host) ? '인스타그램' : /facebook|fb\./.test(host) ? '페이스북' : /youtube/.test(host) ? '유튜브' :
       /okastay\.kr/.test(host) ? '직접' : host ? host.replace(/^www\./, '') : '직접';
@@ -197,7 +198,7 @@
     if (!utm && !sp.get('gclid') && (!host || internal) && saved && now - saved.at < 1800000 && typeof saved.source === 'string') {
       src = saved.source;
     }
-    var known = ['ChatGPT(일반)','ChatGPT 광고','Perplexity','Gemini','Claude','Copilot','구글','구글 광고','구글 비즈니스','네이버','네이버 검색','네이버 블로그','네이버 플레이스','네이버 지도','빙','인스타그램','페이스북','유튜브','당근','카카오','다음','앱(홈 화면)','직접'];
+    var known = ['ChatGPT(일반)','ChatGPT 광고','Perplexity','Gemini','Claude','Copilot','Grok','뮤즈(메타)','피클','DeepSeek','뤼튼','구글','구글 광고','구글 비즈니스','네이버','네이버 검색','네이버 블로그','네이버 플레이스','네이버 지도','빙','인스타그램','페이스북','유튜브','당근','카카오','다음','앱(홈 화면)','직접'];
     window.okaAttribution = { source: known.indexOf(src) >= 0 ? src : '기타' };
     try { sessionStorage.setItem('oka_attribution', JSON.stringify({source: window.okaAttribution.source, at: now})); } catch(e) {}
     if (localStorage.getItem('oka_hit_day') === day) return;
