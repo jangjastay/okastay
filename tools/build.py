@@ -765,7 +765,8 @@ def build_landings():
             rooms = [r for r in ACTIVE_ROOMS if r["large_dog"]] + [r for r in ACTIVE_ROOMS if r["group"] == "standard"][:2]
         days = [dmap[k] for k in L["day"] if k in dmap]
         pts = "".join(f'<div class="lp-pt"><h3>{e(h)}</h3><p>{e(t)}</p></div>' for h, t in L["points"])
-        rvs = [r for r in D["reviews"] if L["topic"] in r.get("topics", [])]
+        rv_topic, rv_rooms = L.get("review_topic", L["topic"]), set(L.get("review_rooms", []))
+        rvs = [r for r in D["reviews"] if rv_topic in r.get("topics", []) and (not rv_rooms or rv_rooms & set(r.get("rooms", [])))]
         rvs = sorted(rvs, key=lambda r: -len(r["text"]))[:9]
         faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in L["faq"])
         others = "".join(f'<a href="{BASE}/cheongju/{o["slug"]}.html">{e(o["kw"])}</a>' for o in LANDINGS if o["slug"] != L["slug"])
