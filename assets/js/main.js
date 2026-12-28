@@ -400,3 +400,11 @@ vs.forEach(function(v){var src=mo?v.dataset.mo:v.dataset.pc;
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)go();else v.pause()})},{threshold:.3}).observe(v.closest('.hs-slide'))}
   else go();});
 })();
+
+/* 후기 흐름 띠: 무한 흐름용 두 번째 묶음은 화면에서만 복제(HTML에는 한 번만 둬 중복 콘텐츠 방지) */
+(function () {
+  document.querySelectorAll('.marquee-track[data-dup]').forEach(function (t) {
+    var c = t.cloneNode(true);
+    [].slice.call(c.children).forEach(function (f) { f.setAttribute('aria-hidden', 'true'); t.appendChild(f); });
+  });
+})();
