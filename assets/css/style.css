@@ -1004,3 +1004,39 @@ html.m-lock{overscroll-behavior:none}body.m-lock{overflow:hidden}
 @media(max-width:900px){.yts-home{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.yts-home,.yts{grid-template-columns:repeat(2,1fr)}}
 .yts .play{width:52px;height:52px;font-size:1.1rem}
+/* 메인 맨 위: 숙박 예약 / 당일 이용 두 갈래 (home_choose) */
+.choose{padding:26px 0 24px;background:var(--bg)}
+.choose h2{font-size:clamp(1.3rem,2.4vw,1.8rem);margin:0 0 .6em}
+.ch-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ch-card{position:relative;display:grid;grid-template-columns:42% 1fr;border-radius:18px;overflow:hidden;background:var(--forest);color:#fff;transition:transform .15s}
+.ch-card.ch-day{background:#7A4A28}
+.ch-card:hover{transform:translateY(-2px)}
+.ch-img{position:relative;min-height:216px}
+.ch-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ch-b{display:flex;flex-direction:column;align-items:flex-start;padding:20px 22px}
+.ch-b h3{font-size:clamp(1.3rem,2.3vw,1.75rem);font-weight:800;margin:0 0 .2em}
+.ch-main{color:#fff;text-decoration:none}
+.ch-main::after{content:"";position:absolute;inset:0;border-radius:18px}
+.ch-main:focus-visible{outline:none}.ch-main:focus-visible::after{outline:3px solid var(--sun);outline-offset:-3px}
+.ch-sub{margin:0;font-size:.95rem;color:rgba(255,255,255,.88)}
+.ch-price{margin:.15em 0 .8em;font-weight:800}
+.ch-go{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;margin-top:auto;border-radius:999px;background:#fff;color:var(--forest);font-weight:800}
+.ch-day .ch-go{color:#6A3E20}
+.ch-more{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:40px;margin-bottom:-10px;font-size:.9rem;color:#fff;text-underline-offset:3px}
+.ch-pay{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:.93rem}
+.ch-pay li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+.ch-pay span{color:var(--sub)}.ch-pay strong{color:var(--ink)}
+.ch-nv{font-weight:800;color:#0A7A3B;text-underline-offset:3px}
+@media(max-width:1100px){.ch-pay{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .choose{padding:16px 0 16px}.choose .wrap{width:calc(100% - 28px)}
+  .ch-grid{gap:10px}
+  .ch-card{display:flex;flex-direction:column}
+  .ch-img{min-height:0;aspect-ratio:4/3}
+  .ch-b{flex:1;align-items:stretch;padding:12px 12px 8px}
+  .ch-sub{font-size:.86rem;line-height:1.45}.ch-price{font-size:.95rem}
+  .ch-go{min-height:44px;padding:0 8px}
+  .ch-more{justify-content:center;margin:0;min-height:44px}
+  .ch-pay{font-size:.88rem;line-height:1.5;gap:8px}
+  .ch-pay li{display:block}.ch-pay b{display:block}.ch-nv{display:inline-block;padding:4px 0;margin-left:8px}
+}

@@ -824,7 +824,7 @@ def build_landings():
     layout("/cheongju/", f"청주 애견펜션·키즈펜션·수영장 펜션 찾기 | {S['name']}", "청주 애견펜션, 충북 애견펜션, 청주 키즈펜션, 청주 수영장 펜션, 청주 대형견 펜션, 청주 독채 펜션, 청주 캠핑 — 조건별 오카맨션 안내.", body)
 
 
-HOME_ORDER = ["hero", "내 여행 찾기", "사계절 오카", "<h2>오카맨션 소식</h2>", "옥화에서 놀고", "다녀간 가족들의 이야기", "trust", "영상으로 먼저 보기", "새로 올라온 실제 사진",
+HOME_ORDER = ["choose", "hero", "내 여행 찾기", "사계절 오카", "<h2>오카맨션 소식</h2>", "옥화에서 놀고", "다녀간 가족들의 이야기", "trust", "영상으로 먼저 보기", "새로 올라온 실제 사진",
               "준비하지 마세요", "조금 더 머물고 싶다면", "반려견과 함께 자는 방", "숙박 없이, 하루만", "오늘은 무엇을 하러 오세요?",
               "홈페이지 직접 예약은 이렇게", "자주 묻는 질문", "오시는 길", "여행 전에 읽어보세요", "이런 곳이에요"]
 HOME_DROP = ["@stay_oka", "사진으로 둘러보기"]
@@ -839,7 +839,7 @@ def reorder_home(body):
     def rank(sec):
         tag = sec[:200]
         for n, key in enumerate(HOME_ORDER):
-            if key in ("hero", "trust", "core4"):
+            if key in ("choose", "hero", "trust", "core4"):
                 if f'class="{key}' in tag or f' {key}"' in tag:
                     return n
             elif key in sec[:1500]:
@@ -942,6 +942,29 @@ def hero_slides():
   <button type="button" class="hs-arw hs-prev" aria-label="이전 장면">‹</button><button type="button" class="hs-arw hs-next" aria-label="다음 장면">›</button>
   <div class="hs-bar"><div class="wrap"><div class="hs-dots">{"".join(dots)}</div></div></div>
 </section>"""
+
+
+def home_choose():
+    """메인 맨 위: '숙박 예약'과 '당일 이용' 두 갈래 + 결제 방법별 확정 방식. 요금은 site.json에서 가장 낮은 값을 자동으로 표시."""
+    stay_min = min(r["price"]["weekday"] for r in ACTIVE_ROOMS if r["price"].get("weekday"))
+    day_items = [p for p in D["day_products"] if p.get("bookable") and not (is_winter() and p["slug"] in SUMMER_ONLY)]
+    day_prices = [int(n.replace(",", "")) for p in day_items for n in re.findall(r"([\d,]+)원", p.get("price_text") or "")]
+    cards = [("stay", "rooms/2f-dog", "반려견과 함께 자는 오카맨션 객실", "숙박 예약", f"강아지와 하룻밤 · 객실 {ROOMS_N}개",
+              f"1박 {won(stay_min)}부터", "/reserve.html?type=stay", "날짜 고르기", "/rooms/", "객실 먼저 보기"),
+             ("day", "day/deck-night", "당일로 이용하는 오카맨션 데크존", "당일 이용", "바베큐 · 불멍 · 키즈 · 데크존",
+              f"{won(min(day_prices))}부터" if day_prices else "", "/reserve.html?type=day", "체험 고르기", "/day/", "체험 먼저 보기")]
+    out = "".join(f"""<article class="ch-card ch-{k}">
+    <div class="ch-img">{img(ph, alt, eager=True, sizes="(max-width:760px) 50vw, 300px")}</div>
+    <div class="ch-b"><h3><a class="ch-main" href="{BASE}{href}">{t}</a></h3><p class="ch-sub">{e(sub)}</p><p class="ch-price">{e(price)}</p>
+    <span class="ch-go" aria-hidden="true">{go} ›</span><a class="ch-more" href="{BASE}{more}">{more_t}</a></div>
+  </article>""" for k, ph, alt, t, sub, price, href, go, more, more_t in cards)
+    naver = (f'<li><b>카드·네이버페이·포인트</b><span>객실은 네이버 예약에서 결제하면 <strong>바로 확정</strong></span>{naver_btn("ch-nv", "네이버 예약 ›")}</li>'
+             if S.get("naver_booking") else "")
+    return f"""<section class="choose" aria-labelledby="choose-h"><div class="wrap">
+  <h2 id="choose-h">하룻밤 묵을까요, 하루만 놀까요?</h2>
+  <div class="ch-grid">{out}</div>
+  <ul class="ch-pay"><li><b>계좌이체</b><span>홈페이지에서 신청 → 확인 연락 → <strong>입금하면 확정</strong></span></li>{naver}</ul>
+</div></section>"""
 
 
 def hero_html():
@@ -1229,6 +1252,7 @@ def build_index():
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in D["faq"]]}
     body = f"""
+{home_choose()}
 {hero_html()}
 {trip_finder()}
 {winter_warm()}
