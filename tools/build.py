@@ -8,6 +8,7 @@ import json, os, html, datetime, re, sys
 import urllib.parse
 sys.dont_write_bytecode = True  # 자동 작업의 git add -A 에 __pycache__ 가 섞이지 않게
 from page_sig import signature, committed
+from pauses import pause_page, pause_text
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(ROOT, "data/site.json"), encoding="utf-8"))
@@ -314,7 +315,7 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
     out = path + ("index.html" if path.endswith("/") else "")
     fp = os.path.join(ROOT, out.lstrip("/"))
     os.makedirs(os.path.dirname(fp), exist_ok=True)
-    open(fp, "w", encoding="utf-8").write(page)
+    open(fp, "w", encoding="utf-8").write(pause_page(page))
     if not noindex:
         PAGES.append(path)
 
@@ -323,6 +324,8 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
 STD = [r["slug"] for r in D["rooms"] if r["group"] == "standard"]
 # 운영 중단 객실(site.json "paused": true)은 상세 페이지만 남기고 목록·예약 선택지에서 뺀다
 ACTIVE_ROOMS = [r for r in D["rooms"] if not r.get("paused")]
+# 쉬는 부가상품도 요금표·예약 옵션에서 뺀다 (문구 처리: tools/pauses.py)
+ACTIVE_ADDONS = [a for a in D["addons"] if not a.get("paused")]
 ROOMS_N = len([r for r in ACTIVE_ROOMS if r["group"] != "camp"])
 # 301호도 '독채형'이라 그냥 '독채'로는 찾지 않는다. 운영 중단은 독채 1·2호, 캠핑스테이 1·2만.
 PAUSED_PATTERNS = {"private": ("독채 1·2호", r"독채 ?[12]|독채 1·2"), "camp": ("캠핑스테이 1·2", r"캠핑스테이")}
@@ -1723,7 +1726,7 @@ def build_gallery():
 # ---------- 이용안내 ----------
 def build_guide():
     refund = "".join(f"<tr><th>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in POL["refund"])
-    addons = "".join(f"<tr><th>{e(a['name'])}</th><td>{won(a['price'])}</td></tr>" for a in D["addons"])
+    addons = "".join(f"<tr><th>{e(a['name'])}</th><td>{won(a['price'])}</td></tr>" for a in ACTIVE_ADDONS)
     bank = ""
     if S["bank"]["account"]:
         bank = f'<p>입금 계좌: <b>{e(S["bank"]["name"])} {e(S["bank"]["account"])}</b> (예금주 {e(S["bank"]["holder"])})</p>'
@@ -1745,7 +1748,7 @@ def build_guide():
 def build_reserve():
     room_opts = "".join(f'<option value="{r["slug"]}" data-large="{1 if r["large_dog"] else 0}">{e(r["name"])} — {e(r["summary"])}</option>' for r in ACTIVE_ROOMS)
     day_opts = "".join(f'<option value="{p["slug"]}">{e(p["name"])} ({e(p["price_text"])})</option>' for p in D["day_products"] if p["slug"] != "warm-pool")
-    addons = "".join(f'<label class="check"><input type="checkbox" name="addons" value="{a["id"]}"><span>{e(a["name"])} <em>{won(a["price"])}</em></span></label>' for a in D["addons"])
+    addons = "".join(f'<label class="check"><input type="checkbox" name="addons" value="{a["id"]}"><span>{e(a["name"])} <em>{won(a["price"])}</em></span></label>' for a in ACTIVE_ADDONS)
     body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">RESERVATION</p><h1>예약 신청</h1>
 <p><b>계좌이체</b>: 이 페이지에서 신청 → 숙소 확인 연락 → 입금하면 확정돼요.</p>{('<p><b>카드·네이버페이·포인트</b>: 네이버 예약에서 바로 결제하면 즉시 확정돼요. ' + naver_btn("btn sm") + '</p>') if S.get("naver_booking") else ""}</div></section>
 <section class="sec pt0"><div class="wrap split reserve">
@@ -2179,11 +2182,11 @@ def build_misc():
     # config.js — 화면 스크립트가 쓰는 값
     cfg = {"appsScriptUrl": S["apps_script_url"], "phone": S["phone"], "kakao": S["kakao_channel"],
            "bank": S["bank"], "policy": POL, "rooms": D["rooms"], "dayProducts": D["day_products"],
-           "addons": D["addons"], "dayPriceConfirmed": D["day_price_confirmed"],
+           "addons": ACTIVE_ADDONS, "dayPriceConfirmed": D["day_price_confirmed"],
            "gads": {k: v for k, v in S.get("google_ads", {}).items() if not k.startswith("_")},
            "nads": {k: v for k, v in S.get("naver_ads", {}).items() if not k.startswith("_")}}
     open(os.path.join(ROOT, "assets/js/config.js"), "w", encoding="utf-8").write(
-        "/* tools/build.py 가 data/site.json 으로 자동 생성 — 직접 고치지 마세요 */\nwindow.OKA=" + json.dumps(cfg, ensure_ascii=False) + ";\n")
+        "/* tools/build.py 가 data/site.json 으로 자동 생성 — 직접 고치지 마세요 */\nwindow.OKA=" + pause_text(json.dumps(cfg, ensure_ascii=False))[0] + ";\n")
 
     page_imgs = {"/gallery.html": [k for _, k in D["gallery"]]}
     for r in D["rooms"]:
@@ -2225,6 +2228,7 @@ def build_misc():
         y, m, d_ = map(int, dt.split("-"))
         return email.utils.format_datetime(datetime.datetime(y, m, d_, 9, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=9))))
     rss = "".join(f"<item><title>{e(t)}</title><link>{S['url']}{u}</link><guid>{S['url']}{u}</guid><pubDate>{rfc(dt)}</pubDate><description>{e(ds)}</description></item>\n" for dt, t, u, ds in items[:50])
+    rss = pause_text(rss)[0]
     open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{e(S["name"])} — 청주 애견동반 펜션 이야기</title><link>{S["url"]}/</link><description>{e(S["description"])}</description><language>ko</language>\n{rss}</channel></rss>\n')
     open(os.path.join(ROOT, ".nojekyll"), "w").write("")

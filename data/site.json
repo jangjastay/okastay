@@ -1050,7 +1050,8 @@
   {
    "id": "bbq_set",
    "name": "간편 고기세트",
-   "price": 65000
+   "price": 65000,
+   "paused": true
   }
  ],
  "nearby": [
