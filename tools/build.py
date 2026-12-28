@@ -1217,8 +1217,9 @@ def build_index():
     reviews = ""
     mains = [r for r in D["reviews"] if r.get("main")]
     if mains:
-        items = "".join(f'<figure class="review"><blockquote>{e(r["text"])}</blockquote><figcaption>{e(r["who"])} · 네이버 리뷰</figcaption></figure>' for r in mains)
-        reviews = f'<section class="sec"><div class="wrap"><div class="h-head row"><div><p class="eyebrow dark">REVIEWS · {D.get("review_total", "")}</p><h2>다녀간 가족들의 이야기</h2></div><a class="more" href="{BASE}/reviews.html">후기 전체 보기 ›</a></div><div class="rv-top">{naver_badge()}<div class="rv-pick">{review_cards([r for r in D["reviews"] if len(r["text"]) > 60][:2])}</div></div></div><div class="marquee"><div class="marquee-track">{items}{items}</div></div></section>'
+        picks = [r for r in D["reviews"] if len(r["text"]) > 60][:2]
+        items = "".join(f'<figure class="review"><blockquote>{e(r["text"])}</blockquote><figcaption>{e(r["who"])} · 네이버 리뷰</figcaption></figure>' for r in mains if r not in picks)
+        reviews = f'<section class="sec"><div class="wrap"><div class="h-head row"><div><p class="eyebrow dark">REVIEWS · {D.get("review_total", "")}</p><h2>다녀간 가족들의 이야기</h2></div><a class="more" href="{BASE}/reviews.html">후기 전체 보기 ›</a></div><div class="rv-top">{naver_badge()}<div class="rv-pick">{review_cards(picks)}</div></div></div><div class="marquee"><div class="marquee-track" data-dup>{items}</div></div></section>'
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in D["faq"])
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in D["faq"]]}
@@ -1241,7 +1242,7 @@ def build_index():
 <section class="trust"><div class="wrap trust-in">
   <div class="t-score"><b>★ {S.get('naver_rating', '')}</b><span>네이버 방문자 리뷰 {D.get('review_total', '')}건</span></div>
   <ul class="t-kw">{"".join(f'<li>"{e(k)}" <b>{n}</b></li>' for k, n in (S.get('naver_keywords') or [])[:4])}</ul>
-  <ul class="t-num"><li><b>{len(D['rooms'])}</b>객실</li><li><b>{len(D['gallery'])}</b>실제 사진</li><li><b>{len(ALL_REELS()) + 1}</b>영상</li><li><b>{len(SPACES)}</b>공간</li><li><b>{len(STORIES) + len(BREEDS)}</b>글</li></ul>
+  <ul class="t-num"><li><b>{ROOMS_N}</b>객실</li><li><b>{len(D['gallery'])}</b>실제 사진</li><li><b>{len(ALL_REELS()) + 1}</b>영상</li><li><b>{len(SPACES)}</b>공간</li><li><b>{len(STORIES) + len(BREEDS)}</b>글</li></ul>
   <p class="t-upd">{datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y.%m.%d")} 업데이트</p>
 </div></section>
 
@@ -1251,7 +1252,7 @@ def build_index():
 </div></section>
 
 <section class="sec tint" id="rooms"><div class="wrap">
-  <div class="h-head row"><div><p class="eyebrow dark">ROOMS · {len(D['rooms'])}</p><h2>반려견과 함께 자는 방</h2></div><a class="more" href="{BASE}/rooms/">객실 전체 보기 ›</a></div>
+  <div class="h-head row"><div><p class="eyebrow dark">ROOMS · {ROOMS_N}</p><h2>반려견과 함께 자는 방</h2></div><a class="more" href="{BASE}/rooms/">객실 전체 보기 ›</a></div>
   <div class="filters" role="group" aria-label="객실 거르기">
     <button class="chip on" data-f="all">전체</button><button class="chip" data-f="small">소형견 동반</button><button class="chip" data-f="large">대형견 가능</button>
   </div>
@@ -2305,7 +2306,7 @@ def build_group():
 <div class="hero-cta">{_ask_btns("카카오톡 단체 문의")}</div></div></section>
 <section class="sec pt0"><div class="wrap"><div class="cp-grid three">{cards}</div></div></section>
 <section class="sec tint"><div class="wrap narrow"><h2>문의할 때 알려주세요</h2><ol class="g-steps">{"".join(f"<li>{e(x)}</li>" for x in steps)}</ol>
-<p class="note">객실 {len(D['rooms'])}개, 대형 야외수영장, 키즈 놀이시설, 실내·야외 바베큐장, 애견운동장이 한곳에 있어요. 시설별 운영 기간과 요금은 상담 때 함께 안내드려요.</p>
+<p class="note">객실 {ROOMS_N}개, 대형 야외수영장, 키즈 놀이시설, 실내·야외 바베큐장, 애견운동장이 한곳에 있어요. 시설별 운영 기간과 요금은 상담 때 함께 안내드려요.</p>
 <div class="hero-cta">{_ask_btns()}<a class="btn ghost" href="{BASE}/reserve.html">온라인 예약 신청</a></div>
 {f'<h2>함께 보기</h2>{_links(rel)}' if rel else ''}</div></section>"""
     layout("/group/", f"청주 단체예약 · 단체 펜션 · 어린이집 나들이 · 워크숍 | {S['name']}",
