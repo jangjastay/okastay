@@ -17,18 +17,23 @@ jobs:
           KEY=$(python3 -c "import json;print(json.load(open('data/site.json'))['site'].get('indexnow_key',''))")
           [ -z "$KEY" ] && exit 0
           python3 - "$KEY" <<'PY'
-          import json, subprocess, sys, urllib.request, urllib.error
+          import json, os, re, subprocess, sys, urllib.request, urllib.error
           key = sys.argv[1]
           files = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"], capture_output=True, text=True).stdout.split()
+          sys.path.insert(0, "tools")
+          from page_sig import signature, committed
+          old = committed(".", files, "HEAD~1") or {}
           urls = []
           for f in files:
               if not f.endswith(".html") or f.startswith(("tools/", "docs/", "apps-script/")) or f == "404.html":
+                  continue
+              # 공통 스크립트 버전만 바뀐 페이지는 알리지 않는다 (지워진 페이지는 알림)
+              if f in old and os.path.exists(f) and signature(old[f]) == signature(open(f, encoding="utf-8").read()):
                   continue
               path = "/" + f
               if path.endswith("/index.html"):
                   path = path[:-10]
               urls.append("https://okastay.kr" + path)
-          import os, re
           if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
               urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml", encoding="utf-8").read())
           if not urls:

@@ -4,8 +4,10 @@
 data/site.json 을 읽어 모든 HTML·sitemap·config.js 를 다시 만든다.
 사용법:  python3 tools/build.py
 """
-import json, os, html, datetime, re
+import json, os, html, datetime, re, sys
 import urllib.parse
+sys.dont_write_bytecode = True  # 자동 작업의 git add -A 에 __pycache__ 가 섞이지 않게
+from page_sig import signature, committed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(ROOT, "data/site.json"), encoding="utf-8"))
@@ -2194,8 +2196,19 @@ def build_misc():
     def sm_imgs(p):
         return "".join(f"<image:image><image:loc>{S['url']}/assets/img/{k}.jpg</image:loc></image:image>" for k in list(dict.fromkeys(page_imgs.get(p, [])))[:1000] if k)
 
+    # 수정 날짜: 마지막 커밋과 비교해 내용이 바뀐 페이지만 오늘 날짜, 나머지는 전에 적힌 날짜를 그대로 둔다
+    page_file = {p: (p + ("index.html" if p.endswith("/") else "")).lstrip("/") for p in PAGES}
+    before = committed(ROOT, ["sitemap.xml"] + list(page_file.values())) or {}
+    old_mod = dict(re.findall(r"<loc>" + re.escape(S["url"]) + r"([^<]*)</loc><lastmod>([^<]+)", before.get("sitemap.xml", "")))
+
+    def lastmod(p):
+        f = page_file[p]
+        if p in old_mod and f in before and signature(before[f]) == signature(open(os.path.join(ROOT, f), encoding="utf-8").read()):
+            return old_mod[p]
+        return TODAY_KST
+
     urls = "".join(
-        f"<url><loc>{S['url']}{p}</loc><lastmod>{TODAY}</lastmod><priority>{'1.0' if p == '/' else '0.8' if p.count('/') == 2 and p.endswith('/') else '0.7'}</priority>{sm_imgs(p)}</url>\n"
+        f"<url><loc>{S['url']}{p}</loc><lastmod>{lastmod(p)}</lastmod><priority>{'1.0' if p == '/' else '0.8' if p.count('/') == 2 and p.endswith('/') else '0.7'}</priority>{sm_imgs(p)}</url>\n"
         for p in PAGES)
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n{urls}</urlset>\n')
