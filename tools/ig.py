@@ -7,8 +7,11 @@
 
 실행: python3 tools/ig.py   (build.py 와 별개, 새 글이 쌓이면 다시 실행)
 """
-import json, os, re, random
+import json, os, re, random, sys
 from PIL import Image, ImageOps
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pauses import pause_caption
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = "https://okastay.kr"
@@ -180,6 +183,7 @@ for q in queue:  # 직전 게시물들과 대표 사진이 겹치지 않게 순�
 REG = [c for c in json.load(open(os.path.join(ROOT, "data", "regions.json"), encoding="utf-8"))["cities"] if c.get("live")]
 for i, q in enumerate(queue):
     q["n"] = i
+    q["caption"] = pause_caption(q["caption"])  # 쉬는 부가상품 문구
     if REG:  # 지역 해시태그를 돌아가며 붙여 세종·대전·천안 등 근교 검색에도 노출
         c = REG[i % len(REG)]["name"].split("·")[0]
         q["caption"] += f" #{c}근교여행 #{c}아이랑 #{c}애견동반"

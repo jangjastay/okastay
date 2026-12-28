@@ -8,8 +8,11 @@ ig/queue.json(인스타 대기열)을 바탕으로 구글 게시물용으로 바
 
 build.py 마지막에 ig.py 다음으로 실행된다.
 """
-import json, os, re
+import json, os, re, sys
 from PIL import Image, ImageOps
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pauses import pause_caption
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = "https://okastay.kr"
@@ -61,7 +64,7 @@ for x in (json.load(open(_xp, encoding="utf-8"))["posts"] if os.path.exists(_xp)
         continue
     path = x.get("path", "/")
     sep = "&" if "?" in path else "?"
-    posts.append({"n": len(posts), "id": x["id"], "text": x["text"][:1450], "image": img,
+    posts.append({"n": len(posts), "id": x["id"], "text": pause_caption(x["text"][:1300]), "image": img,
                   "image_file": "assets/gbp/" + img.rsplit("/", 1)[1],
                   "link": f"{URL}{path}{sep}utm_source=google&utm_medium=gbp&utm_campaign=post"})
 os.makedirs(os.path.join(ROOT, "gbp"), exist_ok=True)
