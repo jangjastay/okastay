@@ -166,6 +166,14 @@ def jsonld_business():
         j["telephone"] = S["phone"]
     if S["lat"] and S["lng"]:
         j["geo"] = {"@type": "GeoCoordinates", "latitude": S["lat"], "longitude": S["lng"]}
+    # 결제 방법: 계좌이체 = 홈페이지 예약 신청, 카드·네이버페이·포인트 = 네이버 예약
+    j["paymentAccepted"] = "계좌이체(홈페이지 예약), 신용카드·네이버페이·네이버 포인트(네이버 예약)"
+    acts = [{"@type": "ReserveAction", "name": "홈페이지 예약 신청 (계좌이체)",
+             "target": {"@type": "EntryPoint", "urlTemplate": f'{S["url"]}/reserve.html', "inLanguage": "ko"}}]
+    if S.get("naver_booking"):
+        acts.append({"@type": "ReserveAction", "name": "네이버 예약 (카드·네이버페이·포인트 즉시 결제)",
+                     "target": {"@type": "EntryPoint", "urlTemplate": S["naver_booking"], "inLanguage": "ko"}})
+    j["potentialAction"] = acts
     same = [x for x in [S["instagram"], S["instagram_kids"], S.get("youtube_channel"), S.get("kakao_channel_home")] if x]
     if same:
         j["sameAs"] = same
@@ -319,7 +327,7 @@ PAUSED_PATTERNS = {"private": ("독채 1·2호", r"독채 ?[12]|독채 1·2"), "
 PAUSED_WORDS = [PAUSED_PATTERNS[g] for g in ("private", "camp") if any(r.get("paused") and r["group"] == g for r in D["rooms"])]
 
 
-def naver_btn(cls="btn ghost block", label="네이버로 바로 예약 · 결제"):
+def naver_btn(cls="btn ghost block", label="네이버 예약 · 카드/네이버페이 결제"):
     """네이버 예약(N페이 결제·즉시 확정) 버튼. site.naver_booking 이 비면 표시 안 함."""
     u = S.get("naver_booking")
     return f'<a class="{cls}" href="{e(u)}" target="_blank" rel="noopener" data-naver-booking>{label}</a>' if u else ""
@@ -1486,7 +1494,7 @@ def room_detail(r):
   {'<p class="note center"><b>현재 운영을 쉬고 있는 객실이에요.</b> 다른 객실은 바로 예약 신청할 수 있어요.</p><a class="btn lg block" href="' + BASE + '/rooms/">예약 가능한 객실 보기</a>' if r.get("paused") else f'<a class="btn lg block" href="{BASE}/reserve.html?type=stay&room={r["slug"]}">날짜 고르고 예약 문의</a>' + naver_btn()}
   <a class="btn ghost block" href="tel:{e(S['phone'])}">전화 {e(S['phone'])}</a>
   {f'<a class="btn ghost block" href="{e(S["kakao_channel"])}" target="_blank" rel="noopener">카카오톡 상담</a>' if S.get("kakao_channel") else ""}
-  <p class="note center">홈페이지 신청은 확인 연락 후 계좌이체로 확정돼요.{" 네이버 예약은 바로 결제·확정돼요." if S.get("naver_booking") else ""}</p>
+  <p class="note center">계좌이체는 홈페이지 신청 후 확인 연락을 받고 입금하면 확정돼요.{" 카드·네이버페이·포인트는 네이버 예약에서 바로 결제·확정돼요." if S.get("naver_booking") else ""}</p>
 </div>"""
     body = f"""<section class="room-head"><div class="wrap">
 <nav class="crumb"><a href="{BASE}/">홈</a> › <a href="{BASE}/rooms/">객실</a> › {e(nm)}</nav>
@@ -1735,7 +1743,7 @@ def build_reserve():
     day_opts = "".join(f'<option value="{p["slug"]}">{e(p["name"])} ({e(p["price_text"])})</option>' for p in D["day_products"] if p["slug"] != "warm-pool")
     addons = "".join(f'<label class="check"><input type="checkbox" name="addons" value="{a["id"]}"><span>{e(a["name"])} <em>{won(a["price"])}</em></span></label>' for a in D["addons"])
     body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">RESERVATION</p><h1>예약 신청</h1>
-<p>신청 → 숙소 확인 연락 → 입금하면 확정. 결제는 확인 연락 후에 합니다.</p>{('<p>바로 결제하고 확정하려면 네이버 예약을 이용하세요. ' + naver_btn("btn sm") + '</p>') if S.get("naver_booking") else ""}</div></section>
+<p><b>계좌이체</b>: 이 페이지에서 신청 → 숙소 확인 연락 → 입금하면 확정돼요.</p>{('<p><b>카드·네이버페이·포인트</b>: 네이버 예약에서 바로 결제하면 즉시 확정돼요. ' + naver_btn("btn sm") + '</p>') if S.get("naver_booking") else ""}</div></section>
 <section class="sec pt0"><div class="wrap split reserve">
 <form id="rsv" novalidate>
   <div class="step"><h2>1. 이용 방식</h2>
