@@ -169,7 +169,7 @@ def jsonld_business():
     # 결제 방법: 계좌이체 = 홈페이지 예약 신청, 카드·네이버페이·포인트 = 네이버 예약
     j["paymentAccepted"] = "계좌이체(홈페이지 예약), 신용카드·네이버페이·네이버 포인트(네이버 예약)"
     acts = [{"@type": "ReserveAction", "name": "홈페이지 예약 신청 (계좌이체)",
-             "target": {"@type": "EntryPoint", "urlTemplate": f'{S["url"]}/reserve.html', "inLanguage": "ko"}}]
+             "target": {"@type": "EntryPoint", "urlTemplate": f'{S["url"]}/reserve.html?room={{room}}&checkin={{checkinDate}}&checkout={{checkoutDate}}&adults={{adults}}&dogs={{dogs}}', "inLanguage": "ko"}}]
     if S.get("naver_booking"):
         acts.append({"@type": "ReserveAction", "name": "네이버 예약 (카드·네이버페이·포인트 즉시 결제)",
                      "target": {"@type": "EntryPoint", "urlTemplate": S["naver_booking"], "inLanguage": "ko"}})

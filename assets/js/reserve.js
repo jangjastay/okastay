@@ -29,6 +29,27 @@
   if (q.get('room')) $('room').value = q.get('room');
   if (q.get('product')) $('product').value = q.get('product');
   if (q.get('with') === 'kids') { $('dogs').value = 0; $('kids').value = 1; }
+  // 인원·반려견 수와 날짜 (예: ?room=301&checkin=2027-01-09&checkout=2027-01-10&adults=2&dogs=1)
+  ['adults', 'kids', 'infants', 'dogs', 'bigdogs'].forEach(function (k) {
+    var v = q.get(k); if (v !== null && /^\d{1,2}$/.test(v)) $(k).value = v;
+  });
+  var okDate = function (s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? parse(s) : null; };
+  var qin = okDate(q.get('checkin') || q.get('date')), qout = okDate(q.get('checkout'));
+  if (qin && qin >= today && qin <= maxDay) {
+    state.start = qin; state.view = new Date(qin.getFullYear(), qin.getMonth(), 1);
+    if (qout && qout > qin && qout <= addDays(maxDay, 1)) state.end = qout;
+  }
+  // 불러온 마감일과 겹치면 날짜 선택을 풀고 알려 줌
+  function dropBlockedPrefill() {
+    if (!state.start) return;
+    var bl = blockedSet(), last = state.end ? addDays(state.end, -1) : state.start, hit = false;
+    for (var x = new Date(state.start); x <= last; x = addDays(x, 1)) if (bl.has(iso(x))) hit = true;
+    if (hit) {
+      state.start = state.end = null;
+      var dt = document.getElementById('dateText');
+      setTimeout(function () { if (dt) dt.textContent = '요청하신 날짜는 마감이에요. 달력에서 다른 날짜를 골라주세요.'; }, 0);
+    }
+  }
 
   var mode = function () { return form.querySelector('input[name=type]:checked').value; };
   var room = function () { return C.rooms.filter(function (r) { return r.slug === $('room').value; })[0]; };
@@ -37,7 +58,7 @@
   // ---- 예약 불가 날짜 불러오기 (구글 시트) ----
   if (C.appsScriptUrl) {
     fetch(C.appsScriptUrl + '?action=avail').then(function (r) { return r.json(); })
-      .then(function (j) { state.blocked = j; drawCal(); })
+      .then(function (j) { state.blocked = j; dropBlockedPrefill(); drawCal(); calc(); })
       .catch(function () { /* 실패해도 신청은 받음 — 숙소가 확인 후 연락 */ });
   }
   var blockedSet = function () {
