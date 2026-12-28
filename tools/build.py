@@ -2213,6 +2213,15 @@ def build_misc():
     open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{e(S["name"])} — 청주 애견동반 펜션 이야기</title><link>{S["url"]}/</link><description>{e(S["description"])}</description><language>ko</language>\n{rss}</channel></rss>\n')
     open(os.path.join(ROOT, ".nojekyll"), "w").write("")
+    # 개인 AI 비서(피클 등) 표준 '포피(Personal Agent Protocol) 1.0' 발견 문서.
+    # 로그인·API 없이 웹사이트만 알림 → 비서가 일반 방문자처럼 예약 페이지를 이용
+    os.makedirs(os.path.join(ROOT, ".well-known"), exist_ok=True)
+    poppy = {"protocol_version": "1.0",
+             "organization": {"name": S["name"], "domain": S["domain"],
+                              "logo_uri": f'{S["url"]}/favicon.svg'},
+             "web": {}}
+    open(os.path.join(ROOT, ".well-known", "poppy.json"), "w", encoding="utf-8").write(
+        json.dumps(poppy, ensure_ascii=False, indent=1) + "\n")
 
 
 # ---------- 캠핑예약 · 단체예약 ----------

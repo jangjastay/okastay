@@ -1,0 +1,9 @@
+{
+ "protocol_version": "1.0",
+ "organization": {
+  "name": "오카맨션",
+  "domain": "okastay.kr",
+  "logo_uri": "https://okastay.kr/favicon.svg"
+ },
+ "web": {}
+}
