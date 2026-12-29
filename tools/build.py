@@ -1702,11 +1702,11 @@ def embed_src(x, kind):
 
 
 def sns_tiles(n=8):
-    """메인 SNS 칸: 최근 60일 안에 올린 새 게시물이 먼저, 나머지는 골라 둔 게시물(site.json instagram_posts)."""
+    """메인 SNS 칸: 최근 60일 안에 올린 새 게시물이 먼저, 나머지는 골라 둔 게시물(site.json instagram_posts). 대표 화면이 어색한 영상은 items 의 cover 로 바꿈."""
     cut = (datetime.date.today() - datetime.timedelta(days=60)).isoformat()
     out = []
     for p in IG["posts"]:
-        keys = [i["key"] for i in p["items"] if not i.get("hidden") and os.path.exists(os.path.join(ROOT, "assets", "img", i["key"] + "-s.jpg"))]
+        keys = [k for k in (i.get("cover") or i["key"] for i in p["items"] if not i.get("hidden")) if os.path.exists(os.path.join(ROOT, "assets", "img", k + "-s.jpg"))]
         if p["date"] >= cut and not p.get("hidden") and keys and p.get("permalink"):
             t = re.sub(r"[^\w\s가-힣·,.!?~()-]", "", (p.get("caption") or "").split("\n")[0]).strip()[:40] or "새 게시물"
             out.append((p["permalink"], keys[0], t))
