@@ -1040,14 +1040,6 @@ html.m-lock{overscroll-behavior:none}body.m-lock{overflow:hidden}
   .ch-pay{font-size:.88rem;line-height:1.5;gap:8px}
   .ch-pay li{display:block}.ch-pay b{display:block}.ch-nv{display:inline-block;padding:4px 0;margin-left:8px}
 }
-/* 관리자 페이지 바로가기 아이콘 */
-.adm-ic{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:5px 8px;border:1px solid #e3dccf;border-radius:10px;background:#fff;color:#1d2a24;font-size:.8rem;font-weight:700;text-decoration:none;flex:none}
-.adm-ic img{border-radius:5px;display:block}
-@media(max-width:760px){.adm-ic{padding:6px;margin-left:4px}.adm-ic span{display:none}}
-.mm-adm{display:flex;align-items:center;gap:8px;margin:18px 0 8px;padding:12px 14px;border:1px solid #e3dccf;border-radius:12px;color:#1d2a24;font-weight:700;text-decoration:none}
-.mm-adm img,.foot-adm img{border-radius:4px;vertical-align:middle}
-.foot-adm{display:inline-flex;align-items:center;gap:5px}
-@media(max-width:760px){.m-ask-top{white-space:nowrap}.adm-ic{padding:3px;border-radius:8px;margin-left:2px}.adm-ic img{width:22px;height:22px}}
 @media(max-width:380px){.app-add span{display:none}}
 
 /* 방문 목적별 카테고리 (홈 타일 · /with/ 페이지) */

@@ -289,7 +289,6 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
     <nav class="nav" aria-label="주요 메뉴">{nav}</nav>
     <div class="top-r"><a class="top-tel" href="tel:{e(S['phone'])}" aria-label="전화 예약 {e(S['phone'])}">{e(S['phone'])}</a><a class="top-book" href="{BASE}/reserve.html">예약 신청</a></div>
     <a class="m-ask-top" href="{e(S['kakao_channel'])}" target="_blank" rel="noopener" aria-label="카카오톡 상담">카톡 상담</a>
-    <a class="adm-ic" href="{BASE}/admin/" rel="nofollow" aria-label="관리자 페이지" title="관리자 페이지"><img src="{BASE}/admin/icon-192.png" alt="" width="20" height="20"><span>관리자</span></a>
     <button class="m-burger" type="button" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="m-menu"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -307,7 +306,6 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
     <div class="foot-links">
       <a href="{BASE}/day/">당일여행</a><a href="{BASE}/rooms/">객실·숙박</a><a href="{BASE}/camp/">캠핑예약</a><a href="{BASE}/group/">단체예약</a><a href="{BASE}/guide.html#refund">환불규정</a><a href="{BASE}/cheongju/">청주 펜션 찾기</a><a href="{BASE}/from/">지역별 오시는 길</a><a href="{BASE}/fun/">댕댕이 놀이터</a><a href="{BASE}/news/">소식</a><a href="{BASE}/story/">여행 가이드</a>
       {f'<a href="{e(S["instagram"])}" target="_blank" rel="noopener">인스타그램</a>' if S["instagram"] else ""}
-      <a class="foot-adm" href="{BASE}/admin/" rel="nofollow"><img src="{BASE}/admin/icon-192.png" alt="" width="16" height="16"> 관리자</a>
       {f'<a href="{e(S["youtube_channel"])}" target="_blank" rel="noopener">유튜브</a>' if S.get("youtube_channel") else ""}
     </div>
   </div>
@@ -384,7 +382,6 @@ def mobile_menu(path):
     <p class="mm-h">오카에서 하루</p>
     <nav class="mm-core" aria-label="핵심 메뉴">{core}</nav>
     <div class="mm-groups">{groups}</div>
-    <a class="mm-adm" href="{BASE}/admin/" rel="nofollow"><img src="{BASE}/admin/icon-192.png" alt="" width="22" height="22"> 관리자 페이지</a>
     <p class="m-addr">{e(S['address'])} · ☎ <a href="tel:{e(S['phone'])}">{e(S['phone'])}</a></p>
   </div>
 </div>
