@@ -21,7 +21,7 @@ from pauses import RULES
 INBOX = os.path.join(ROOT, "data", "social_inbox.json")
 DB = os.path.join(ROOT, "data", "social.json")
 OUT = os.path.join(ROOT, "assets", "img", "social")
-SAME = 28  # 256칸 중 이만큼까지 달라도 같은 사진으로 봄
+SAME = 45  # 256칸 중 이만큼까지 달라도 같은 사진으로 봄(글자를 얹은 홈페이지 사진이 31~43 나옴, 무관한 사진은 70 이상)
 AUTO = "자세히 보기·예약: 프로필 링크"
 
 
@@ -113,7 +113,7 @@ def main():
                 continue
             lib.add(it["id"], im)
             a = np.array(im)
-            faces = mosaic_faces(a)
+            faces = 0 if it.get("faces_ok") else mosaic_faces(a)  # 강아지 얼굴을 잘못 가렸을 때 faces_ok 로 다시 가져옴
             im = Image.fromarray(a)
             for w, suf, q in ((1600, "", 82), (720, "-s", 78)):
                 x = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS) if im.width > w else im

@@ -16,6 +16,10 @@ D = json.load(open(os.path.join(ROOT, "data/site.json"), encoding="utf-8"))
 # ---------- 인스타그램(@stay_oka) 사진·영상 → 해당 갤러리·상품 사진에 자동 배치 ----------
 _igp = os.path.join(ROOT, "data", "instagram.json")
 IG = json.load(open(_igp, encoding="utf-8")) if os.path.exists(_igp) else {"posts": []}
+# 페이스북 등 다른 SNS에 올린 것 (tools/social_import.py 가 중복을 걸러 저장) — 인스타 게시물과 똑같이 배치
+_socp = os.path.join(ROOT, "data", "social.json")
+if os.path.exists(_socp):
+    IG["posts"] = sorted(IG["posts"] + json.load(open(_socp, encoding="utf-8"))["posts"], key=lambda p: p["date"], reverse=True)
 # 사진별 설명문(alt) — GPT가 사진을 보고 쓴 설명을 Claude가 반영 (data/photo_alt.json: {"g/키": "설명"})
 _pap = os.path.join(ROOT, "data", "photo_alt.json")
 PHOTO_ALT = json.load(open(_pap, encoding="utf-8")) if os.path.exists(_pap) else {}
@@ -60,6 +64,9 @@ def _ig_merge():
             if m:
                 t = _re.sub(r"[^\w\s가-힣·,.!?~()-]", "", cap.split("\n")[0]).strip()[:40] or "오카맨션 영상"
                 IG_VIDEOS.append((m.group(2), t, "reel" if m.group(1) != "p" else "p"))
+            elif "facebook.com/" in post["permalink"]:
+                t = _re.sub(r"[^\w\s가-힣·,.!?~()-]", "", cap.split("\n")[0]).strip()[:40] or "오카맨션 영상"
+                IG_VIDEOS.append((post["permalink"], t, "fb"))
 
 
 _ig_merge()
@@ -1317,8 +1324,8 @@ def build_index():
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="h-head row"><div><p class="eyebrow dark">INSTAGRAM</p><h2>@stay_oka</h2></div><a class="more" href="{e(S['instagram'])}" target="_blank" rel="noopener">팔로우하고 소식 받기 ›</a></div>
-  <div class="insta">{"".join(f'<a href="{e(u)}" target="_blank" rel="noopener" aria-label="인스타그램 게시물: {e(t)}">{img(k, "오카맨션 인스타그램 — " + t, sizes="(max-width:760px) 50vw, 25vw")}</a>' for u, k, t in S.get("instagram_posts", []))}</div>
+  <div class="h-head row"><div><p class="eyebrow dark">INSTAGRAM · FACEBOOK</p><h2>SNS에 올라온 오카 소식</h2></div><a class="more" href="{e(S['instagram'])}" target="_blank" rel="noopener">팔로우하고 소식 받기 ›</a></div>
+  <div class="insta">{"".join(f'<a href="{e(u)}" target="_blank" rel="noopener" aria-label="{'페이스북' if 'facebook.com' in u else '인스타그램'} 게시물: {e(t)}">{img(k, "오카맨션 SNS — " + t, sizes="(max-width:760px) 50vw, 25vw")}</a>' for u, k, t in sns_tiles())}</div>
 </div></section>
 
 <section class="sec route tint"><div class="wrap split">
@@ -1687,9 +1694,28 @@ def own_videos_pick(files):
         globals()["VIDEOS"] = keep
 
 
+def embed_src(x, kind):
+    k = x[2] if len(x) > 2 else kind
+    if k == "fb":
+        return "https://www.facebook.com/plugins/video.php?show_text=false&amp;href=" + urllib.parse.quote(x[0], safe="")
+    return f"https://www.instagram.com/{k}/{e(x[0])}/embed/"
+
+
+def sns_tiles(n=8):
+    """메인 SNS 칸: 최근 60일 안에 올린 새 게시물이 먼저, 나머지는 골라 둔 게시물(site.json instagram_posts)."""
+    cut = (datetime.date.today() - datetime.timedelta(days=60)).isoformat()
+    out = []
+    for p in IG["posts"]:
+        keys = [i["key"] for i in p["items"] if not i.get("hidden") and os.path.exists(os.path.join(ROOT, "assets", "img", i["key"] + "-s.jpg"))]
+        if p["date"] >= cut and not p.get("hidden") and keys and p.get("permalink"):
+            t = re.sub(r"[^\w\s가-힣·,.!?~()-]", "", (p.get("caption") or "").split("\n")[0]).strip()[:40] or "새 게시물"
+            out.append((p["permalink"], keys[0], t))
+    return (out + [tuple(x) for x in S.get("instagram_posts", [])])[:n]
+
+
 def reel_grid(items, kind="reel"):
     return '<div class="reels">' + "".join(
-        f'<figure><iframe src="https://www.instagram.com/{(x[2] if len(x) > 2 else kind)}/{e(x[0])}/embed/" title="오카맨션 인스타그램 영상 — {e(x[1])}" loading="lazy" allowtransparency="true" scrolling="no"></iframe><figcaption>{e(x[1])}</figcaption></figure>'
+        f'<figure><iframe src="{embed_src(x, kind)}" title="오카맨션 {'페이스북' if x[-1] == 'fb' else '인스타그램'} 영상 — {e(x[1])}" loading="lazy" allowtransparency="true" scrolling="no"></iframe><figcaption>{e(x[1])}</figcaption></figure>'
         for x in items) + '</div>'
 
 GALLERY_CATS = [("노래방 · 크리스마스 · 겨울", ["노래방", "야외 노래방", "크리스마스", "사우나 텐트", "겨울 풍경"]),
@@ -1739,7 +1765,7 @@ def build_gallery():
 <section class="sec pt0"><div class="wrap">{tiles}</div></section>{ev_sec}
 <section class="sec" id="oka-videos"><div class="wrap"><h2>오카에서 찍은 영상</h2><p class="h-sub">직접 찍은 실제 영상이에요. 손님 얼굴은 모자이크했어요.</p>{own_videos()}</div></section>
 {('<section class="sec" id="shorts"><div class="wrap"><h2>유튜브 쇼츠</h2><p class="h-sub">매일 저녁 7시 새 영상이 올라와요. <a href="' + YT_CHANNEL + '" target="_blank" rel="noopener">채널 구독하기 ›</a></p>' + yt_grid(YT) + '</div></section>') if YT else ''}
-<section class="sec" id="videos"><div class="wrap"><h2>인스타그램 영상</h2>{reel_grid(ALL_REELS())}</div></section>
+<section class="sec" id="videos"><div class="wrap"><h2>인스타그램 · 페이스북 영상</h2>{reel_grid(ALL_REELS())}</div></section>
 {f'<section class="sec tint"><div class="wrap"><h2>손님이 올린 오카맨션</h2><p>@stay_oka를 태그해 주신 손님 게시물이에요. 인스타그램 원본 그대로 보여드려요.</p>{reel_grid(S["guest_posts"], "p")}</div></section>' if S.get("guest_posts") else ""}
 <section class="sec"><div class="wrap narrow center"><h2>영상으로 보기</h2>
 <div class="video" data-yt="{e(S['youtube_video'])}"><img src="https://i.ytimg.com/vi/{e(S['youtube_video'])}/hqdefault.jpg" alt="오카맨션 소개 영상" loading="lazy"><button class="play" aria-label="영상 재생">▶</button></div>
