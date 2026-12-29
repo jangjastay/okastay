@@ -57,9 +57,9 @@ function toast(t){var x=$('#toast');x.textContent=t;x.classList.add('on');setTim
 function api(body){body.key=key;return fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
 
 function login(msg){
-  $('#app').innerHTML='<div class="login"><h1>오카맨션 예약 관리</h1><p style="color:#66706a">사장님 전용 화면이에요.</p>'+
+  $('#app').innerHTML='<div class="login"><h1>오카맨션 예약 관리</h1><p style="color:#66706a">관계자 외 접근 금지 — 김세운·송영희 전용</p>'+
   '<input id="pw" type="password" placeholder="관리자 비밀번호" autocomplete="current-password"><button class="btn" id="go">들어가기</button><p class="msg">'+esc(msg||'')+'</p>'+
-  '<p style="color:#66706a;font-size:.82rem">사장님은 시트 설정 탭의 관리자 비밀번호, 직원은 사장님이 직원 탭에 정해 준 비밀번호로 들어와요.</p></div>';
+  '<p style="color:#66706a;font-size:.82rem">김세운·송영희 두 사람만 들어올 수 있어요.</p></div>';
   var go=function(){key=$('#pw').value.trim();load(true)};
   $('#go').onclick=go;$('#pw').onkeydown=function(e){if(e.key==='Enter')go()};
 }

@@ -357,18 +357,21 @@ function testKakao() {
 
 /* ===================== 휴대폰 관리자 화면 (okastay.kr/admin) ===================== */
 
+// 관리자 화면에 들어올 수 있는 사람 — 이 두 명 말고는 직원 탭에 비밀번호가 있어도 못 들어와요.
+var ADMIN_ALLOW = ['김세운', '송영희'];
+
 function adminAuth_(key) {
   var cache = CacheService.getScriptCache(), fails = Number(cache.get('admin_fail') || 0);
   if (fails >= 10) return { err: '잠시 잠겼어요. 10분 뒤 다시 시도하세요.' };
   key = String(key || '');
   var pw = String(settings_()['관리자 비밀번호'] || '').trim();
-  if (pw.length >= 8 && key === pw) return { who: '사장님', role: '전체' };
+  if (pw.length >= 8 && key === pw) return { who: '김세운', role: '전체' };
   var st = book_().getSheetByName(SHEET_STAFF);
   if (st && key.length >= 8) {
     var rows = st.getDataRange().getValues().slice(1);
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i], p = String(r[1] || '').trim();
-      if (p.length >= 8 && key === p && String(r[3] || 'Y').toUpperCase() !== 'N')
+      if (p.length >= 8 && key === p && String(r[3] || 'Y').toUpperCase() !== 'N' && ADMIN_ALLOW.indexOf(String(r[0] || '').replace(/\s/g, '')) >= 0)
         return { who: String(r[0] || '직원'), role: String(r[2]).indexOf('보기') >= 0 ? '보기' : '전체' };
     }
   }
