@@ -1,0 +1,48 @@
+{
+ "posts": [
+  {
+   "id": "1517239338147104_122100752613599530",
+   "source": "facebook",
+   "date": "2026-12-28",
+   "permalink": "https://www.facebook.com/122101801749599530/posts/122100752613599530",
+   "caption": "청주 애견펜션, 겨울에도 온수풀 가능해요. 객실 평일 100,000원부터.\n따뜻한 온수풀에서 놀고, 실내 바베큐장에서 먹고, 불멍으로 마무리하는 하루.\n소형견 1마리 무료, 대형견은 301호 단독 운동장에서 함께해요.",
+   "items": [
+    {
+     "key": "social/122100752361599530",
+     "video": false,
+     "faces": 0
+    },
+    {
+     "key": "social/122100752397599530",
+     "video": false,
+     "faces": 2
+    },
+    {
+     "key": "social/122100752577599530",
+     "video": false,
+     "faces": 0
+    }
+   ],
+   "skipped": [
+    "122100752445599530: 이미 있음(assets/img/g/okamansion-guest-photo-231-s.jpg, 차이 15)",
+    "122100752487599530: 이미 있음(assets/img/g/campfire-zone-02-s.jpg, 차이 16)",
+    "122100752529599530: 이미 있음(assets/img/g/cheongju-dog-playground-night-09-s.jpg, 차이 28)"
+   ]
+  },
+  {
+   "id": "1517239338147104_122100765135599530",
+   "source": "facebook",
+   "date": "2026-12-28",
+   "permalink": "https://www.facebook.com/reel/1729959958500998/",
+   "caption": "겨울밤, 따뜻한 온수풀과 불멍이 있는 청주 애견펜션 오카맨션.\n객실 평일 100,000원부터, 소형견 1마리 무료, 대형견은 301호에서 함께해요.",
+   "items": [
+    {
+     "key": "social/1729959958500998",
+     "video": true,
+     "faces": 2
+    }
+   ],
+   "skipped": []
+  }
+ ]
+}
