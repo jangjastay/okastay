@@ -1,0 +1,28 @@
+name: SNS media import (페이스북·인스타 새 게시물 가져오기)
+# Claude 정기 작업이 새 게시물 주소를 data/social_inbox.json 에 적어 claude/ 브랜치에 올리면
+# 사진을 내려받아 중복을 거르고 같은 브랜치에 저장한다. main 반영은 사진을 확인한 뒤에 한다.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['data/social_inbox.json']
+permissions:
+  contents: write
+concurrency: social-import-${{ github.ref_name }}
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow numpy opencv-python-headless
+      - run: python3 tools/social_import.py
+      - name: Commit to the same branch
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name jangjastay
+          git config user.email jangjastay@users.noreply.github.com
+          git add -A assets/img/social data/social.json data/social_inbox.json
+          git diff --cached --quiet && exit 0
+          git commit -m "SNS 새 사진·영상 가져오기"
+          git push origin "HEAD:$BRANCH"
