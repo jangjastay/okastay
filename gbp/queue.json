@@ -1,6 +1,6 @@
 {
  "note": "구글 비즈니스 프로필 게시물 대기열 — 하루 1개씩 순서대로, 올린 id는 gbp/posted.json",
- "count": 441,
+ "count": 442,
  "posts": [
   {
    "n": 0,
@@ -3529,6 +3529,14 @@
    "image": "https://okastay.kr/assets/gbp/site__aerial.jpg",
    "image_file": "assets/gbp/site__aerial.jpg",
    "link": "https://okastay.kr/?utm_source=google&utm_medium=gbp&utm_campaign=post"
+  },
+  {
+   "n": 441,
+   "id": "gpt-20261229-boardgame-winter-evening",
+   "text": "🎲 오카맨션 보드게임 대여로 즐기는 가족의 겨울 저녁\n\n겨울 여행 중 바깥에서 놀고 난 뒤에는 가족끼리 보드게임을 즐겨 보세요. 청주 미원 오카맨션에서는 공용 시설로 보드게임 대여를 안내하고 있어요. 방문일 이용 가능 여부는 미리 문의해 주세요.\n\n📍 충북 청주시 상당구 미원면 · 오카맨션\n💬 카카오톡 채널 '오카맨션'으로 문의",
+   "image": "https://okastay.kr/assets/gbp/cafe__boardgame.jpg",
+   "image_file": "assets/gbp/cafe__boardgame.jpg",
+   "link": "https://okastay.kr/rooms/201.html?utm_source=google&utm_medium=gbp&utm_campaign=post"
   }
  ]
 }
