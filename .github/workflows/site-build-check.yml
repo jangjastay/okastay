@@ -38,7 +38,7 @@ jobs:
                       self.links.append(a["href"])
           root = Path(".")
           home = (root / "index.html").read_text(encoding="utf-8")
-          assert "오카맨션·오카키즈" in re.search(r"<title>(.*?)</title>", home).group(1)
+          assert "오카맨션 공식 홈페이지" in re.search(r"<title>(.*?)</title>", home).group(1)
           assert "당일 가족여행" in home
           assert 'href="https://okastay.kr/"' in home
           for ld in re.findall(r'<script type="application/ld\+json">(.*?)</script>', home, re.S):

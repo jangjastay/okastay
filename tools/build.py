@@ -34,6 +34,12 @@ IG_RULES = [(r"반려견\s*수영장|강아지\s*수영|댕댕.*수영|도그\s*
             (r"객실|룸|침대|숙소|객실 내부|\d{3}호", "2층 객실", []),
             (r"벚꽃|노을|풍경|유채|산책", "주변 풍경", [])]
 IG_VIDEOS = []
+AI_MARK = "AI 연출 · "
+
+
+def ai_mark(post):
+    """실제 사진에 AI로 강아지 등을 넣은 영상(data/social.json items 의 "ai": true)에는 표시를 붙인다."""
+    return AI_MARK if any(i.get("ai") for i in post["items"]) else ""
 
 
 def _ig_merge():
@@ -63,9 +69,11 @@ def _ig_merge():
             m = _re.search(r"instagram\.com/(?:[^/]+/)?(reel|p|tv)/([^/?#]+)", post["permalink"])
             if m:
                 t = _re.sub(r"[^\w\s가-힣·,.!?~()-]", "", cap.split("\n")[0]).strip()[:40] or "오카맨션 영상"
+                t = ai_mark(post) + t
                 IG_VIDEOS.append((m.group(2), t, "reel" if m.group(1) != "p" else "p"))
             elif "facebook.com/" in post["permalink"]:
                 t = _re.sub(r"[^\w\s가-힣·,.!?~()-]", "", cap.split("\n")[0]).strip()[:40] or "오카맨션 영상"
+                t = ai_mark(post) + t
                 IG_VIDEOS.append((post["permalink"], t, "fb"))
 
 
@@ -1314,7 +1322,7 @@ def build_index():
 
 <section class="sec"><div class="wrap">
   <div class="h-head row"><div><p class="eyebrow dark">INSTAGRAM · FACEBOOK</p><h2>SNS에 올라온 오카 소식</h2></div><a class="more" href="{e(S['instagram'])}" target="_blank" rel="noopener">팔로우하고 소식 받기 ›</a></div>
-  <div class="insta">{"".join(f'<a href="{e(u)}" target="_blank" rel="noopener" aria-label="{'페이스북' if 'facebook.com' in u else '인스타그램'} 게시물: {e(t)}">{img(k, "오카맨션 SNS — " + t, sizes="(max-width:760px) 50vw, 25vw")}</a>' for u, k, t in sns_tiles())}</div>
+  <div class="insta">{"".join(f'<a href="{e(u)}" target="_blank" rel="noopener" aria-label="{'페이스북' if 'facebook.com' in u else '인스타그램'} 게시물: {e(t)}">{img(k, "오카맨션 SNS — " + t, sizes="(max-width:760px) 50vw, 25vw")}{"<span class=ai-tag>AI 연출</span>" if t.startswith(AI_MARK) else ""}</a>' for u, k, t in sns_tiles())}</div>
 </div></section>
 
 <section class="sec route tint"><div class="wrap split">
@@ -1699,8 +1707,11 @@ def sns_tiles(n=8):
         keys = [k for k in (i.get("cover") or i["key"] for i in p["items"] if not i.get("hidden")) if os.path.exists(os.path.join(ROOT, "assets", "img", k + "-s.jpg"))]
         if p["date"] >= cut and not p.get("hidden") and keys and p.get("permalink"):
             t = re.sub(r"[^\w\s가-힣·,.!?~()-]", "", (p.get("caption") or "").split("\n")[0]).strip()[:40] or "새 게시물"
-            out.append((p["permalink"], keys[0], t))
+            out.append((p["permalink"], keys[0], ai_mark(p) + t))
     return (out + [tuple(x) for x in S.get("instagram_posts", [])])[:n]
+
+
+SNS_AI_NOTE = '<p class="h-sub">"AI 연출"이라고 적힌 영상은 실제 사진에 강아지 등을 넣어 만든 홍보 영상이에요.</p>'
 
 
 def reel_grid(items, kind="reel"):
@@ -1755,7 +1766,7 @@ def build_gallery():
 <section class="sec pt0"><div class="wrap">{tiles}</div></section>{ev_sec}
 <section class="sec" id="oka-videos"><div class="wrap"><h2>오카에서 찍은 영상</h2><p class="h-sub">직접 찍은 실제 영상이에요. 손님 얼굴은 모자이크했어요.</p>{own_videos()}</div></section>
 {('<section class="sec" id="shorts"><div class="wrap"><h2>유튜브 쇼츠</h2><p class="h-sub">매일 저녁 7시 새 영상이 올라와요. <a href="' + YT_CHANNEL + '" target="_blank" rel="noopener">채널 구독하기 ›</a></p>' + yt_grid(YT) + '</div></section>') if YT else ''}
-<section class="sec" id="videos"><div class="wrap"><h2>인스타그램 · 페이스북 영상</h2>{reel_grid(ALL_REELS())}</div></section>
+<section class="sec" id="videos"><div class="wrap"><h2>인스타그램 · 페이스북 영상</h2>{SNS_AI_NOTE if any(x[1].startswith(AI_MARK) for x in IG_VIDEOS) else ""}{reel_grid(ALL_REELS())}</div></section>
 {f'<section class="sec tint"><div class="wrap"><h2>손님이 올린 오카맨션</h2><p>@stay_oka를 태그해 주신 손님 게시물이에요. 인스타그램 원본 그대로 보여드려요.</p>{reel_grid(S["guest_posts"], "p")}</div></section>' if S.get("guest_posts") else ""}
 <section class="sec"><div class="wrap narrow center"><h2>영상으로 보기</h2>
 <div class="video" data-yt="{e(S['youtube_video'])}"><img src="https://i.ytimg.com/vi/{e(S['youtube_video'])}/hqdefault.jpg" alt="오카맨션 소개 영상" loading="lazy"><button class="play" aria-label="영상 재생">▶</button></div>
