@@ -351,7 +351,8 @@ def paused_note(*texts):
     hit = [name for name, pat in PAUSED_WORDS if re.search(pat, blob)]
     if not hit:
         return ""
-    return (f'<p class="note paused-note"><b>{"와 ".join(hit)}는 현재 운영을 쉬고 있어요.</b> '
+    msg = " ".join(f"{n}는 현재 {'임시 휴무 중' if n.startswith('독채') else '운영을 쉬고 있어'}{'이에요' if n.startswith('독채') else '요'}." for n in hit)
+    return (f'<p class="note paused-note"><b>{msg}</b> '
             f'지금 예약할 수 있는 곳은 <a href="{BASE}/rooms/">2층 객실 201~207호와 단독 애견운동장이 딸린 독채 301호</a>, '
             f'그리고 <a href="{BASE}/camp/">텐트를 가져오는 캠핑사이트</a>예요.</p>')
 
@@ -1515,7 +1516,7 @@ def room_detail(r):
     book = f"""<div class="bk-card">
   {price_line}
   <ul class="bk-facts"><li><span>입실</span><b>{ci}</b></li><li><span>퇴실</span><b>{co}</b></li><li><span>인원</span><b>{e(people_text(r))}</b></li><li><span>반려견</span><b>{"대형견 가능" if r["large_dog"] else "소형견 2마리"}</b></li></ul>
-  {'<p class="note center"><b>현재 운영을 쉬고 있는 객실이에요.</b> 다른 객실은 바로 예약 신청할 수 있어요.</p><a class="btn lg block" href="' + BASE + '/rooms/">예약 가능한 객실 보기</a>' if r.get("paused") else f'<a class="btn lg block" href="{BASE}/reserve.html?type=stay&room={r["slug"]}">날짜 고르고 예약 문의</a>' + naver_btn()}
+  {'<p class="note center"><b>현재 ' + r.get("pause_label", "운영 중단") + ' 중인 객실이에요.</b> 다른 객실은 바로 예약 신청할 수 있어요.</p><a class="btn lg block" href="' + BASE + '/rooms/">예약 가능한 객실 보기</a>' if r.get("paused") else f'<a class="btn lg block" href="{BASE}/reserve.html?type=stay&room={r["slug"]}">날짜 고르고 예약 문의</a>' + naver_btn()}
   <a class="btn ghost block" href="tel:{e(S['phone'])}">전화 {e(S['phone'])}</a>
   {f'<a class="btn ghost block" href="{e(S["kakao_channel"])}" target="_blank" rel="noopener">카카오톡 상담</a>' if S.get("kakao_channel") else ""}
   <p class="note center">계좌이체는 홈페이지 신청 후 확인 연락을 받고 입금하면 확정돼요.{" 카드·네이버페이·포인트는 네이버 예약에서 바로 결제·확정돼요." if S.get("naver_booking") else ""}</p>
@@ -1523,7 +1524,7 @@ def room_detail(r):
     body = f"""<section class="room-head"><div class="wrap">
 <nav class="crumb"><a href="{BASE}/">홈</a> › <a href="{BASE}/rooms/">객실</a> › {e(nm)}</nav>
 <h1>{e(nm)} <small>{e(r['summary'])}</small></h1>
-{'<p class="note"><b>현재 운영 중단</b> · ' + e(nm) + '은(는) 지금 예약을 받지 않아요. <a href="' + BASE + '/rooms/">예약 가능한 객실 8개 보기</a></p>' if r.get("paused") else ''}
+{'<p class="note"><b>현재 ' + r.get("pause_label", "운영 중단") + '</b> · ' + e(nm) + '은(는) 지금 예약을 받지 않아요. <a href="' + BASE + '/rooms/">예약 가능한 객실 8개 보기</a></p>' if r.get("paused") else ''}
 <p class="room-sub">청주 미원 · 반려견 동반 · <a href="#reviews">후기 {len(rvs)}개</a>{" · 대형견 가능" if r["large_dog"] else ""}</p>
 {mosaic(photos, nm)}{'<p class="note">201~207호는 구조가 같아 2층 객실 실제 사진을 함께 보여드려요.</p>' if r['slug'] in STD else ''}
 </div></section>

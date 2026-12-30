@@ -597,7 +597,8 @@
     "rooms/dokchae1-bbq",
     "g/cheongju-private-pension-dokchae-01",
     "g/private-bbq-dokchae-01"
-   ]
+   ],
+   "pause_label": "임시 휴무"
   },
   {
    "slug": "dokchae2",
@@ -626,7 +627,8 @@
     "객실 전용 개별 수영장",
     "단독 사용 독채"
    ],
-   "photos": []
+   "photos": [],
+   "pause_label": "임시 휴무"
   },
   {
    "slug": "campstay1",
