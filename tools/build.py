@@ -1340,7 +1340,7 @@ def build_index():
 {home_news()}
 <section class="sec tint"><div class="wrap">
   <div class="h-head row"><div><p class="eyebrow dark">DOG PLAYGROUND</p><h2>댕댕이 놀이터</h2><p class="h-sub">보호자를 위한 무료 도구 — 나이 계산, 여행 타입 테스트, 오늘의 산책 지수</p></div><a class="more" href="{BASE}/fun/">전체 보기 ›</a></div>
-  <div class="home-fun">{"".join(f'<a class="fun-card" href="{BASE}/fun/{p}"><i>{ic}</i><b>{e(t)}</b><span>{e(d)}</span></a>' for p, ic, t, d in FUN_PAGES)}</div>
+  <div class="home-fun">{"".join(f'<a class="fun-card" href="{BASE}/fun/{p}">{fun_photo(p, t)}<i>{ic}</i><b>{e(t)}</b><span>{e(d)}</span></a>' for p, ic, t, d in FUN_PAGES)}</div>
 </div></section>
 
 <section class="sec"><div class="wrap narrow about-oka">
@@ -1473,7 +1473,8 @@ def room_reviews(r):
 
 def mosaic(keys, label):
     if not keys:
-        return f'<div class="mosaic none"><div class="ph wide"><span>{e(label)} 실제 사진 준비 중 — 공용 시설 사진은 아래에서 볼 수 있어요</span></div></div>'
+        return (f'<figure class="mosaic-site">{img("site/aerial-wide", "오카맨션 전경", eager=True, sizes="100vw")}'
+                f'<figcaption>오카맨션 전경 사진이에요. {e(label)} 객실 사진은 준비 중이에요.</figcaption></figure>')
     items = "".join(
         f'<button class="m{i}" data-full="{BASE}/assets/img/{k}.jpg" aria-label="{e(label)} 사진 {i + 1} 크게 보기">'
         f'{img(k, f"{label} 실제 사진 {i + 1}", eager=(i == 0), sizes="(max-width:760px) 88vw, " + ("50vw" if i == 0 else "25vw"))}</button>'
@@ -2032,6 +2033,16 @@ FUN_PAGES = [
 ]
 
 
+# 놀이터 카드 대표사진 (모두 오카맨션 실제 사진)
+FUN_PHOTO = {"dog-star.html": "pet/ig-photozone", "dog-age.html": "pet/dog1", "dog-type/": "pet/ig-yard-dog", "today.html": "pet/lawn",
+             "breed-check.html": "pet/ig-dogs-bed", "packing.html": "pet/ig-amenity-bed", "hall-of-fame.html": "site/ig-lobby-deco"}
+
+
+def fun_photo(p, t):
+    k = FUN_PHOTO.get(p)
+    return img(k, f"{t} - 오카맨션", sizes="(max-width:760px) 50vw, 25vw") if k else ""
+
+
 def fun_nav(cur=""):
     return '<div class="fun-nav">' + "".join(
         f'<a class="chip-link{" on" if p == cur else ""}" href="{BASE}/fun/{p}">{ic} {e(t)}</a>' for p, ic, t, _ in FUN_PAGES) + "</div>"
@@ -2075,7 +2086,7 @@ def build_dogstar():
 
 
 def build_fun():
-    cards = "".join(f'<a class="fun-card" href="{BASE}/fun/{p}"><i>{ic}</i><b>{e(t)}</b><span>{e(d)}</span></a>' for p, ic, t, d in FUN_PAGES)
+    cards = "".join(f'<a class="fun-card" href="{BASE}/fun/{p}">{fun_photo(p, t)}<i>{ic}</i><b>{e(t)}</b><span>{e(d)}</span></a>' for p, ic, t, d in FUN_PAGES)
     body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">DOG PLAYGROUND</p><h1>댕댕이 놀이터 — 강아지 보호자를 위한 재미있는 도구</h1>
 <p>강아지 나이 계산, 여행 타입 테스트, 오늘의 산책 지수까지. 오카맨션이 보호자들을 위해 만든 무료 도구예요.</p></div></section>
 <section class="sec pt0"><div class="wrap"><div class="fun-grid">{cards}</div></div></section>"""
@@ -2427,6 +2438,13 @@ def _km(a, b, c, d):
     return 6371 * 2 * math.asin(math.sqrt(h))
 
 
+# 지역 카드 대표사진 — 오카맨션 실제 사진. 새로 공개되는 지역은 REGION_SPARE에서 차례로 쓴다
+REGION_PHOTO = {"jincheon": "pet/lawn", "okcheon": "pet/ig-yard-dog", "sejong": "kids/ig-kidspool-3", "daejeon": "site/aerial",
+                "chungju": "day/deck", "cheonan": "pet/ig-agility-dog", "gyeryong-nonsan": "day/fire2"}
+REGION_SPARE = ["day/pool", "pet/yard", "rooms/ig-room-1", "kids/air-slide", "day/deck-night", "pet/ig-yard-sky", "kids/overview",
+                "site/ig-lobby", "day/parasol", "kids/sand", "rooms/301-yard", "day/ig-bigpool", "pet/ig-dog-lounger", "site/ig-front"]
+
+
 def build_regions():
     live = [c for c in REGIONS if c.get("live")]
     for c in REGIONS:
@@ -2476,10 +2494,11 @@ def build_regions():
         layout(f"/from/{c['slug']}.html", f"{nm}에서 가까운 애견동반·키즈 펜션 {tier} | {S['name']} (청주 미원)",
                f"{nm}에서 직선거리 약 {km}km, 청주 미원 오카맨션. 아이 물놀이·키즈시설, 애견운동장, 바베큐·불멍까지 {nm} 가족을 위한 {tier} 추천 일정과 실제 후기.",
                body, og_img=S["hero_photo"], jsonld=ld)
-    cards = "".join(f'<a class="sp-card" href="{BASE}/from/{c["slug"]}.html"><b>{e(c["name"])}에서</b><span>직선거리 약 {c["km"]}km · {"당일치기 가능" if c["km"] <= 45 else "1박2일 추천"}</span></a>' for c in live)
+    pics = [REGION_PHOTO.get(c["slug"]) or REGION_SPARE[i % len(REGION_SPARE)] for i, c in enumerate(live)]
+    cards = "".join(f'<a class="sp-card" href="{BASE}/from/{c["slug"]}.html">{img(k, c["name"] + "에서 가는 오카맨션", sizes="(max-width:760px) 50vw, 25vw")}<b>{e(c["name"])}에서</b><span>직선거리 약 {c["km"]}km · {"당일치기 가능" if c["km"] <= 45 else "1박2일 추천"}</span></a>' for c, k in zip(live, pics))
     body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">HOW TO COME</p><h1>지역별 오카맨션 오시는 길</h1>
 <p>청주 미원면 옥화 계곡 근처에 있어요. 사는 곳을 고르면 거리와 추천 일정을 보여드려요.</p></div></section>
-<section class="sec pt0"><div class="wrap"><div class="lp-grid">{cards}<a class="sp-card" href="{BASE}/cheongju/"><b>청주에서</b><span>청주 시내 · 오창 · 오송</span></a></div>
+<section class="sec pt0"><div class="wrap"><div class="lp-grid">{cards}<a class="sp-card" href="{BASE}/cheongju/">{img("site/insta-front", "청주 오카맨션 건물", sizes="(max-width:760px) 50vw, 25vw")}<b>청주에서</b><span>청주 시내 · 오창 · 오송</span></a></div>
 <p class="note">{e(S['address'])}</p></div></section>"""
     layout("/from/", f"지역별 오시는 길 — 세종·대전·천안에서 가까운 애견동반 키즈 펜션 | {S['name']}",
            "세종, 대전, 천안 등 지역별로 청주 미원 오카맨션까지의 거리와 당일치기·1박2일 추천 일정을 정리했어요.", body)
