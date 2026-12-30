@@ -2384,11 +2384,11 @@ THEMES = json.load(open(os.path.join(ROOT, "data", "themes.json"), encoding="utf
 
 
 def hero_alt(key):
-    return " — 오카맨션 공간을 배경으로 만든 연출 이미지" if key.startswith("ai/") else " — 오카맨션 실제 사진"
+    return " — 오카맨션" if key.startswith("ai/") else " — 오카맨션 실제 사진"
 
 
 def ai_badge(key):
-    return '<span class="ai-badge">오카맨션 배경 연출 이미지</span>' if key.startswith("ai/") else ""
+    return ""
 
 
 def theme_photos(t, n=None):
