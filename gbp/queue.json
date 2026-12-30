@@ -1,6 +1,6 @@
 {
  "note": "구글 비즈니스 프로필 게시물 대기열 — 하루 1개씩 순서대로, 올린 id는 gbp/posted.json",
- "count": 442,
+ "count": 443,
  "posts": [
   {
    "n": 0,
@@ -3537,6 +3537,14 @@
    "image": "https://okastay.kr/assets/gbp/cafe__boardgame.jpg",
    "image_file": "assets/gbp/cafe__boardgame.jpg",
    "link": "https://okastay.kr/rooms/201.html?utm_source=google&utm_medium=gbp&utm_campaign=post"
+  },
+  {
+   "n": 442,
+   "id": "gpt-20261230-bbq-meatset-paused",
+   "text": "🔥 바베큐 간편 고기세트(현재 미운영) 예약 일시 중단 안내\n\n오카맨션에서 바베큐를 계획하신다면 고기와 먹거리는 직접 챙겨 와 주세요. 현재 간편 고기세트(현재 미운영) 예약은 쉬고 있어요. 당일 방문객도 실내 바베큐장(10,000원)이나 야외 바베큐장(30,000원)을 이용할 수 있고, 바베큐 장비 대여는 10,000원이에요. 방문 전에 이용 가능 시간과 최종 요금을 확인해 주세요.\n\n※ 간편 고기세트 예약은 지금 쉬고 있어요. 고기와 먹거리는 챙겨 와 주세요. 실내·야외 바베큐장과 장비 대여는 그대로 예약할 수 있어요.\n\n📍 충북 청주시 상당구 미원면 · 오카맨션\n💬 카카오톡 채널 '오카맨션'으로 문의",
+   "image": "https://okastay.kr/assets/gbp/day__bbq-indoor.jpg",
+   "image_file": "assets/gbp/day__bbq-indoor.jpg",
+   "link": "https://okastay.kr/day/bbq.html?utm_source=google&utm_medium=gbp&utm_campaign=post"
   }
  ]
 }

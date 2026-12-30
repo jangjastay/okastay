@@ -1431,7 +1431,7 @@ def build_rooms():
 <li>기준 인원 초과 시 1인 {won(POL['extra_person_fee'])} · {e(POL['infant_rule'])}</li></ul></div>
 {price_table()}
 </div></section>"""
-    layout("/rooms/", f"객실 요금·안내 | {S['name']} 청주 애견동반 펜션", "오카맨션 객실 요금표와 안내 — 2층 애견동반 객실 평일 100,000원부터, 대형견 가능한 301호(단독 애견운동장)까지 객실 8개.", body,
+    layout("/rooms/", f"객실 요금·안내 | {S['name']} 청주 애견동반 펜션", "오카맨션 객실 8개 요금표예요. 2층 애견동반 객실은 평일 100,000원·주말 150,000원부터, 단독 루프탑 애견운동장이 딸린 대형견 가능 301호는 평일 250,000원·주말 280,000원이에요. 인원과 사진도 비교해 보세요.", body,
            jsonld=breadcrumb([("홈", "/"), ("객실", "/rooms/")]))
 
     for r in D["rooms"]:
@@ -1597,7 +1597,7 @@ def build_day():
 <li><b>13:00</b>도착 · 데크존 자리 잡기</li><li><b>14:00</b>수영장 / 온수풀 2시간</li>
 <li><b>17:00</b>바베큐 세트로 저녁</li><li><b>19:00</b>노을 보고 불멍</li><li><b>20:30</b>귀가 — 또는 숙박으로 전환</li></ol></div>
 </div></section>"""
-    layout("/day/", f"당일 이용 | 청주 당일 수영장 · 바베큐 · 불멍 — {S['name']}", "청주 미원 오카맨션 당일 이용: 온수풀 대여, 대형수영장, 데크·파라솔존, 바베큐, 불멍존. 숙박 없이 아이·반려견과 하루 놀다 가세요.", body,
+    layout("/day/", f"당일 이용 | 청주 당일 수영장 · 바베큐 · 불멍 — {S['name']}", "숙박 없이 즐기는 청주 미원 오카맨션 당일 이용이에요. 2시간 단독 온수풀·사우나 텐트 70,000원, 오카키즈 오후권 15,000원, 실내 바베큐장 10,000원, 불멍세트 15,000원. 대형 야외수영장은 여름에 운영해요.", body,
            jsonld=breadcrumb([("홈", "/"), ("당일 이용", "/day/")]))
     for p in D["day_products"]:
         det = "".join(f"<li>{e(x)}</li>" for x in p["detail"])
@@ -1771,7 +1771,7 @@ def build_gallery():
 <section class="sec"><div class="wrap narrow center"><h2>영상으로 보기</h2>
 <div class="video" data-yt="{e(S['youtube_video'])}"><img src="https://i.ytimg.com/vi/{e(S['youtube_video'])}/hqdefault.jpg" alt="오카맨션 소개 영상" loading="lazy"><button class="play" aria-label="영상 재생">▶</button></div>
 <div class="btn-row center">{f'<a class="btn ghost" href="{e(S["youtube_channel"])}" target="_blank" rel="noopener">유튜브 채널</a>' if S.get("youtube_channel") else ""}<a class="btn ghost" href="{e(S['instagram'])}" target="_blank" rel="noopener">인스타그램 @stay_oka</a></div></div></section>"""
-    layout("/gallery.html", f"사진 · 영상 | {S['name']}", "오카맨션 실제 사진 — 객실, 애견운동장, 온수풀, 대형수영장, 데크존, 바베큐, 불멍존.", body)
+    layout("/gallery.html", f"사진 · 영상 | {S['name']}", "청주 미원 애견동반·키즈 펜션 오카맨션의 실제 사진과 영상이에요. 2층 객실과 301호 루프탑 애견운동장, 반려견 수영장, 온수풀, 키즈 놀이터, 실내·야외 바베큐장, 불멍존을 예약 전에 둘러보세요.", body)
 
 
 # ---------- 이용안내 ----------
@@ -1792,7 +1792,7 @@ def build_guide():
 <div class="box" id="pay"><h2>예약 · 결제</h2>{steps()}<p>입금 전에는 예약이 확정되지 않습니다. 확인 연락 후 안내드린 시간 안에 입금해 주세요.</p>{bank}</div>
 <div class="box" id="refund"><h2>환불 규정</h2><table class="kv">{refund}</table><p class="note">{e(POL['refund_note'])}</p></div>
 </div></section>"""
-    layout("/guide.html", f"이용안내 · 환불규정 | {S['name']}", "오카맨션 입퇴실 시간, 반려견 동반 규정, 추가 인원 요금, 부대시설 요금, 예약·결제 방법, 환불 규정.", body)
+    layout("/guide.html", f"이용안내 · 환불규정 | {S['name']}", "오카맨션 이용안내예요. 입실 오후 3시·퇴실 오전 11시, 소형견 1마리 무료(2마리째부터 30,000원), 추가 인원 20,000원, 이용 6일 전까지 100% 환불. 부대시설 요금과 예약·결제 방법도 확인하세요.", body)
 
 
 # ---------- 예약 ----------
@@ -1849,7 +1849,7 @@ def build_reserve():
   <p class="note"><a href="{BASE}/guide.html#refund">환불 규정 보기</a></p>
 </aside>
 </div></section>"""
-    layout("/reserve.html", f"예약 신청 | {S['name']}", "오카맨션 직접 예약 신청 — 숙박·당일 이용, 반려견·인원·옵션 요금 자동 계산.", body, scripts=("reserve.js",))
+    layout("/reserve.html", f"예약 신청 | {S['name']}", "오카맨션 객실 8개와 온수풀·바베큐·키즈 놀이터 당일 이용을 날짜별 요금으로 바로 계산하고 예약 신청하세요. 인원·반려견·옵션 요금까지 한 번에 확인되고, 카드 결제는 네이버 예약에서 할 수 있어요.", body, scripts=("reserve.js",))
 
 
 NAVER_RV = sorted(json.load(open(os.path.join(ROOT, "data", "naver_reviews.json"), encoding="utf-8")), key=lambda r: (bool(r["photos"]), r["date"]), reverse=True)
