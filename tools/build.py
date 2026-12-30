@@ -229,7 +229,10 @@ def layout(path, title, desc, body, og_img=None, jsonld=None, scripts=(), noinde
             f'<div class="dd-menu wide">{dd}</div></details>')
     lds = [jsonld_business()] + (jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else []))
     if path == "/":
-        lds[0]["sameAs"] = list(dict.fromkeys(lds[0].get("sameAs", []) + [OFFICIAL_NAVER[0][1], OFFICIAL_NAVER[2][1]]))
+        lds[0]["sameAs"] = list(dict.fromkeys(lds[0].get("sameAs", []) + [YT_CHANNEL, OFFICIAL_NAVER[0][1], OFFICIAL_NAVER[2][1]]))
+        # 구글 검색결과의 사이트 이름(오카맨션) 표시용
+        lds.append({"@context": "https://schema.org", "@type": "WebSite", "name": S["name"],
+                    "alternateName": ["청주 오카맨션", "오카멘션", "Okamansion", "okastay.kr"], "url": S["url"] + "/", "inLanguage": "ko"})
     for p in D["day_products"]:
         if p["slug"] in AI_BOOKING_SLUGS and path == f'/day/{p["slug"]}.html':
             for ld in lds:
@@ -938,7 +941,7 @@ def hero_slides():
         out.append(f"""<div class="hs-slide" role="group" aria-roledescription="slide" aria-label="{i + 1} / {n}" id="hs-{i + 1}">
     <picture class="hm-pic"><source media="(max-width:760px)" srcset="{BASE}/assets/img/{x['mobile']}-s.jpg 720w, {BASE}/assets/img/{x['mobile']}.jpg 900w" sizes="100vw" width="{mw}" height="{mh}">
     <img class="hm-img" src="{BASE}/assets/img/{x['pc']}.jpg" srcset="{BASE}/assets/img/{x['pc']}-s.jpg 720w, {BASE}/assets/img/{x['pc']}.jpg 1600w" sizes="100vw" width="{pw}" height="{ph}" alt="{e(x['alt'])}" {load} decoding="async"></picture>{vid}
-    <div class="wrap hm-in"><p class="hm-t">{title}</p>{"<h1 class=sr-only>청주 미원 · 옥화 오카맨션·오카키즈 — 당일 가족여행과 애견동반 펜션</h1>" if i == 0 else ""}
+    <div class="wrap hm-in"><p class="hm-t">{title}</p>{"<h1 class=sr-only>오카맨션 — 청주 미원·옥화 애견동반 펜션 · 오카키즈 당일 가족여행</h1>" if i == 0 else ""}
     <a class="hm-cta" href="{href}"{' tabindex="-1"' if i else ''}><span>{e(t['cta'])}</span></a></div>
   </div>""")
         dots.append(f'<button type="button" class="hs-dot" aria-label="{i + 1}번째 장면"{" aria-current=true" if i == 0 else ""}></button>')
@@ -1379,8 +1382,8 @@ def build_index():
 </div></section>
 """
     body = winter_home(reorder_home(body))
-    layout("/", f"{S['name']}·오카키즈 | 청주 애견동반 펜션 · 당일 가족여행 · 키즈·캠핑",
-           "청주 미원·옥화 오카맨션 공식 홈페이지. 숙박 없이 즐기는 키즈 체험, 반려견 운동장, 바베큐·불멍, 공간대여와 캠핑·숙박의 요금 및 이용 조건을 확인하고 예약 신청하세요.", body,
+    layout("/", f"{S['name']} 공식 홈페이지 | 청주 애견동반·키즈 펜션 · 당일여행·캠핑",
+           "오카맨션 공식 홈페이지예요. 청주 미원·옥화에서 숙박 없이 즐기는 키즈 체험, 반려견 운동장, 바베큐·불멍, 공간대여와 캠핑·숙박의 요금 및 이용 조건을 확인하고 예약 신청하세요.", body,
            jsonld=faq_ld)
 
 
