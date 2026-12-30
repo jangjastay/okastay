@@ -1,5 +1,41 @@
 [
  {
+  "file": "christmas-v1",
+  "title": "크리스마스 야외영상",
+  "cat": "fire",
+  "added": "2026-12-30"
+ },
+ {
+  "file": "cheongju-campsite-v1",
+  "title": "캠핑장 텐트",
+  "cat": "night",
+  "added": "2026-12-30"
+ },
+ {
+  "file": "indoor-bbq-v2",
+  "title": "실내바베큐장 영상2",
+  "cat": "bbq",
+  "added": "2026-12-30"
+ },
+ {
+  "file": "indoor-bbq-v1",
+  "title": "실내바베큐장 영상1",
+  "cat": "bbq",
+  "added": "2026-12-30"
+ },
+ {
+  "file": "sauna-tent-v1",
+  "title": "사우나텐트 영상",
+  "cat": "warm-pool",
+  "added": "2026-12-30"
+ },
+ {
+  "file": "cheongju-dog-friendly-pension-v1",
+  "title": "반려견과함께 산책영상",
+  "cat": "pet",
+  "added": "2026-12-30"
+ },
+ {
   "file": "parasol-zone-v2",
   "title": "파라솔데크a",
   "cat": "night",
