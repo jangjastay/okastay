@@ -2383,16 +2383,24 @@ def build_group():
 THEMES = json.load(open(os.path.join(ROOT, "data", "themes.json"), encoding="utf-8"))["themes"]
 
 
+def hero_alt(key):
+    return " — 오카맨션 공간을 배경으로 만든 연출 이미지" if key.startswith("ai/") else " — 오카맨션 실제 사진"
+
+
+def ai_badge(key):
+    return '<span class="ai-badge">오카맨션 배경 연출 이미지</span>' if key.startswith("ai/") else ""
+
+
 def theme_photos(t, n=None):
     """그 카테고리 실제 사진: 대표 사진 먼저, 그다음 해당 분류 최신순 (겨울엔 겨울 분류를 앞으로)."""
     ls = t["labels"]; g = D["gallery"][::-1]
-    out = [t["hero"]] + [k for l, k in g if l in ls]
+    out = ([] if t["hero"].startswith("ai/") else [t["hero"]]) + [k for l, k in g if l in ls]
     seen = set(); out = [k for k in out if not (k in seen or seen.add(k)) and os.path.exists(os.path.join(ROOT, "assets", "img", k + "-s.jpg"))]
     return out[:n] if n else out
 
 
 def theme_tiles():
-    tiles = "".join(f'<a class="wt" href="{BASE}/with/{t["slug"]}.html">{img(t["hero"], t["name"] + " — 오카맨션 실제 사진", sizes="(max-width:760px) 100vw, 33vw")}'
+    tiles = "".join(f'<a class="wt" href="{BASE}/with/{t["slug"]}.html">{img(t["hero"], t["name"] + hero_alt(t["hero"]), sizes="(max-width:760px) 100vw, 33vw")}{ai_badge(t["hero"])}'
                     f'<span class="wt-b"><b>{t["emoji"]} {e(t["name"])}</b><small>{e(t["sub"])}</small></span></a>' for t in THEMES)
     return f"""<section class="sec with-sec" id="with"><div class="wrap">
   <div class="h-head"><p class="eyebrow dark">OKA</p><h2>청주 숲속에서 보내는 우리만의 하루</h2><p class="h-sub">누구와 함께 오세요? 고르시면 딱 맞는 사진과 상품만 모아 보여드려요.</p></div>
@@ -2414,7 +2422,7 @@ def build_themes():
                                (f"/reserve.html?type=day&product={sl}" if p.get("bookable", True) else f"/day/{sl}.html#info"), "family", note)
         pts = "".join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in t["points"])
         others = "".join(f'<a class="chip" href="{BASE}/with/{o["slug"]}.html">{o["emoji"]} {e(o["name"])}</a>' for o in THEMES if o is not t)
-        body = f"""<section class="wh"><div class="wh-img">{img(t["hero"], t["h1"] + " — 오카맨션 실제 사진", eager=True, sizes="100vw")}</div>
+        body = f"""<section class="wh"><div class="wh-img">{img(t["hero"], t["h1"] + hero_alt(t["hero"]), eager=True, sizes="100vw")}{ai_badge(t["hero"])}</div>
 <div class="wrap wh-in"><p class="eyebrow dark">{t["emoji"]} {e(t["name"])}</p><h1>{e(t["h1"])}</h1><p class="wh-lead">{e(t["lead"])}</p>
 <div class="hero-cta"><a class="btn" href="{BASE}{t["book"]}">{e(t["book_label"])}</a>{_ask_btns("카카오톡 문의", short=True)}</div></div></section>
 <section class="sec pt0"><div class="wrap narrow"><ul class="wh-pts">{pts}</ul></div></section>
