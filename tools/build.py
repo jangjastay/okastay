@@ -731,7 +731,7 @@ def build_spaces():
 # ---------- 검색어 랜딩 페이지 ----------
 LANDINGS = json.load(open(os.path.join(ROOT, "data", "landings.json"), encoding="utf-8"))
 _rp = os.path.join(ROOT, "data", "landing_redirects.json")
-REDIRECTS = json.load(open(_rp, encoding="utf-8")) if os.path.exists(_rp) else {}
+REDIRECTS = json.load(open(_rp, encoding="utf-8")) if os.path.exists(_rp) else {}  # 2026-12-30 비슷한 페이지 242개 합침. 원본은 data/landings_merged.json (되돌리려면 landings.json으로 옮기고 여기서 뺀다)
 
 
 # Priority search landing pages: connect visitors to relevant existing products.
@@ -798,7 +798,7 @@ def build_landings():
         merged_html = (f'<h2>이렇게 찾아오셔도 오카맨션이에요</h2><div class="faq">'
                        + "".join(f"<details><summary>{e(m['kw'])}</summary><p>{e(m['intro'])}</p></details>" for m in mg)
                        + "</div>") if mg else ""
-        phone_label = "온수풀·사우나 전화 문의" if L["slug"] == "cheongju-christmas-kids-pension" else "☎ 전화 예약"
+        phone_label = "☎ 전화 예약"
         body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">{e(L['kw'])}</p><h1>{e(L['h1'])}</h1>{paused_note(L)}<p class="lp-intro">{e(L['intro'])}</p>
 <div class="hero-cta">{landing_primary_cta(L["slug"])}<a class="btn lg ghost" href="tel:{e(S['phone'])}">{e(phone_label)} {e(S['phone'])}</a></div></div></section>
 {landing_booking_links(L)}
@@ -822,12 +822,12 @@ def build_landings():
         layout(f"/cheongju/{L['slug']}.html", L["title"], L["desc"], body, og_img=L["photos"][0], jsonld=ld)
     # 합쳐진 예전 검색어 페이지 → 대표 페이지로 이동 (사이트맵에는 넣지 않음)
     for old, new in REDIRECTS.items():
-        to = f"{S['url']}/cheongju/{new}.html"
+        to = f"{S['url']}/{new}.html" if new.startswith("dog/") else f"{S['url']}/cheongju/{new}.html"  # 견종 검색어 → 견종 안내
         fp = os.path.join(ROOT, "cheongju", old + ".html")
         open(fp, "w", encoding="utf-8").write(
             f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>{e(S["name"])}</title>'
             f'<link rel="canonical" href="{to}"><meta http-equiv="refresh" content="0; url={to}">'
-            f'<script>location.replace("{to}")</script></head><body><a href="{to}">이동하기</a></body></html>\n')
+            f'<script>location.replace("{to}"+location.search+location.hash)</script></head><body><a href="{to}">이동하기</a></body></html>\n')
     cards = "".join(f'<a class="sp-card" href="{BASE}/cheongju/{o["slug"]}.html">{img(o["photos"][0], o["h1"], sizes="240px")}<b>{e(o["kw"])}</b><span>{e(o["h1"])}</span></a>' for o in LANDINGS)
     body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow dark">SEARCH GUIDE</p><h1>청주 애견펜션 · 키즈펜션 · 수영장 펜션 한눈에</h1>
 <p>찾는 조건별로 오카맨션을 정리했어요.</p></div></section>
@@ -1140,7 +1140,7 @@ def trip_finder():
 </div></section>"""
 
 
-XMAS_LINKS = [("🎄 강아지랑 크리스마스", "/cheongju/cheongju-christmas-dog-pension.html"), ("아이랑 크리스마스", "/cheongju/cheongju-christmas-kids-pension.html"), ("연말 가족여행", "/cheongju/cheongju-year-end-family-trip.html")]
+XMAS_LINKS = [("🎄 강아지랑 크리스마스", "/cheongju/cheongju-dog-winter-trip.html"), ("아이랑 크리스마스", "/cheongju/cheongju-kids-pension.html"), ("연말 가족여행", "/cheongju/cheongju-family-trip.html")]
 
 
 KARAOKE = {"spring": "봄엔 실내 바베큐장 노래방에서 고기 굽고 노래까지", "summer": "여름밤엔 야외 노래방에서 신나게",
@@ -1880,7 +1880,7 @@ RV_TOPICS = [
      lambda r: "kids" in r["topics"], ["/cheongju/cheongju-kids-pension.html", "/day/kids.html", "/cheongju/cheongju-kids-with-dog.html"]),
     ("pool", "수영장·물놀이 후기", "청주 수영장 펜션 후기 — 대형 수영장·온수풀 실제 이용 이야기",
      "대형 야외수영장, 온수풀, 물놀이장을 이용한 손님들의 실제 후기예요.",
-     lambda r: "pool" in r["topics"] or "warm-pool" in r["topics"], ["/cheongju/cheongju-pool-pension.html", "/day/pool.html", "/cheongju/cheongju-day-pool.html"]),
+     lambda r: "pool" in r["topics"] or "warm-pool" in r["topics"], ["/cheongju/cheongju-pool-pension.html", "/day/pool.html"]),
     ("bbq", "바베큐·데크 후기", "청주 바베큐 펜션 후기 — 바베큐·데크존·불멍 실제 이용 이야기",
      "바베큐장, 데크·파라솔존, 불멍을 즐긴 손님들의 실제 후기예요.",
      lambda r: "bbq" in r["topics"] or "deck" in r["topics"], ["/cheongju/cheongju-bbq-pension.html", "/day/bbq.html", "/day/deck.html"]),
@@ -2339,7 +2339,7 @@ def build_camp():
     mix_html = "".join(f'<a class="cat" href="{BASE}{h}">{img(ph, t, sizes="(max-width:760px) 50vw, 16vw")}<div class="cat-t"><b>{e(t)}</b></div></a>' for t, h, ph in mix)
     lslugs = {l["slug"] for l in LANDINGS}
     rel = [(t, h) for t, h in [("청주 캠핑", "/cheongju/cheongju-camping-stay.html"), ("청주 캠프닉", "/cheongju/cheongju-campnic.html"), ("청주 글램핑", "/cheongju/cheongju-glamping.html"),
-                               ("청주 불멍", "/cheongju/cheongju-winter-fire.html"), ("청주 겨울 캠핑", "/cheongju/cheongju-winter-camping.html"), ("청주 차박", "/cheongju/cheongju-car-camping.html")]
+                               ("청주 불멍", "/cheongju/cheongju-winter-fire.html"), ("청주 겨울 캠핑", "/cheongju/cheongju-winter-camping.html")]
            if h.split("/")[-1][:-5] in lslugs]
     rel += [(t["title"].split(" — ")[0], f"/story/{t['slug']}.html") for t in STORIES if t["slug"] in ("cheongju-kids-camping-stay", "dog-camping-first-time", "kids-campfire-safety", "dog-campfire-safety")]
     gal = [k for l, k in D["gallery"] if l in ("캠핑장", "캠핑스테이", "불멍존")][:12]

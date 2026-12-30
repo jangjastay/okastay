@@ -19,7 +19,7 @@
   "points": [["가족별 독립 객실", "2층 객실 7개를 한 일행이 나눠 쓰면 가족마다 따로 자고, 아침엔 다 같이 모여요."], ["함께 모이는 1층 라운지", "식사와 놀이를 함께하는 넓은 라운지예요. 전용으로 쓸 수 있는 날짜는 문의 때 확인해 드려요."], ["아이도 강아지도", "아이는 오카키즈, 강아지는 애견운동장, 어른은 바베큐와 불멍. 한 단지 안에서 다 해결돼요."]],
   "labels": ["2층 객실", "로비", "보드게임", "실내 바베큐장"],
   "day": ["bbq", "fire", "kids"], "book": "/group/", "book_label": "가족모임 · 단체 문의",
-  "rel": [["단체예약 안내", "/group/"], ["객실 보기", "/rooms/"], ["청주 단체 펜션", "/cheongju/cheongju-group-pension.html"], ["청주 가족 펜션", "/cheongju/cheongju-family-pension.html"]],
+  "rel": [["단체예약 안내", "/group/"], ["객실 보기", "/rooms/"], ["청주 단체 펜션", "/cheongju/cheongju-group-pension.html"], ["청주 가족 펜션", "/cheongju/cheongju-kids-pension.html"]],
   "kw": "단체|가족모임|대가족|모임|여러가족|대관|단체숙박|family|group"},
  {"slug": "bbq", "emoji": "🔥", "name": "바비큐 · 불멍", "sub": "당일 식사 · 공간대여", "hero": "g/indoor-bbq-02",
   "h1": "바비큐 · 불멍, 장작 난로 곁에서 우리끼리", "lead": "추운 날에도 따뜻하게. 장작 난로 실내 바베큐장에서 고기 굽고, 불 앞에서 하루를 마무리해요.",
