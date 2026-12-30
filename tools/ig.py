@@ -18,6 +18,18 @@ URL = "https://okastay.kr"
 D = json.load(open(os.path.join(ROOT, "data", "site.json"), encoding="utf-8"))
 STORIES = json.load(open(os.path.join(ROOT, "data", "stories.json"), encoding="utf-8"))
 LANDINGS = json.load(open(os.path.join(ROOT, "data", "landings.json"), encoding="utf-8"))
+# 합쳐진 검색어 페이지도 게시물로는 계속 쓰고(대기열 유지), 링크만 대표 페이지로 보낸다
+_mp = os.path.join(ROOT, "data", "landings_merged.json")
+if os.path.exists(_mp):
+    for _l in sorted(json.load(open(_mp, encoding="utf-8")), key=lambda x: x["pos"]):
+        LANDINGS.insert(_l["pos"], _l)  # 원래 순서 그대로 (게시 순서가 바뀌지 않게)
+MOVED = json.load(open(os.path.join(ROOT, "data", "landing_redirects.json"), encoding="utf-8"))
+
+
+def landing_path(slug):
+    to = MOVED.get(slug, slug)
+    return f"/{to}.html" if to.startswith("dog/") else f"/cheongju/{to}.html"
+
 SPACES = json.load(open(os.path.join(ROOT, "data", "spaces.json"), encoding="utf-8"))
 OUT_IMG = os.path.join(ROOT, "assets", "ig")
 os.makedirs(OUT_IMG, exist_ok=True)
@@ -145,7 +157,7 @@ for L in LANDINGS:
         continue
     pts = [f"✔️ {h} — {clip(t, 60)}" for h, t in L.get("points", [])[:4]]
     posts["landing"].append({"id": f"landing-{L['slug']}", "images": im, "caption": caption(
-        f"🔎 {L['kw']} — {L['h1']}", [clip(L.get("intro", ""), 180), ""] + pts, f"/cheongju/{L['slug']}.html",
+        f"🔎 {L['kw']} — {L['h1']}", [clip(L.get("intro", ""), 180), ""] + pts, landing_path(L['slug']),
         ["#" + L["kw"].replace(" ", "")])})
 
 camp = [r for r in D["rooms"] if r["group"] == "camp"]
