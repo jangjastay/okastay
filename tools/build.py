@@ -2366,8 +2366,8 @@ def build_camp():
            "address": {"@type": "PostalAddress", "streetAddress": "미원면 운암옥화길 186-16", "addressLocality": "청주시 상당구", "addressRegion": "충청북도", "addressCountry": "KR"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in guide]},
           breadcrumb([("홈", "/"), ("캠핑예약", "/camp/")])]
-    layout("/camp/", f"청주 캠핑장 · 미원 옥화 캠핑 예약 | {S['name']} 캠핑사이트·캠핑스테이·캠프닉",
-           "청주 미원 오카맨션 캠핑장 — 개인 텐트 야영사이트와 숙박 없는 당일 캠프닉. 반려견 동반, 키즈시설·바베큐·불멍 함께.",
+    layout("/camp/", f"청주 캠핑장 · 미원 옥화 캠핑 예약 | {S['name']} 캠핑사이트·당일 캠프닉",
+           "청주 미원 오카맨션 캠핑장이에요. 텐트를 가져와 묵는 캠핑사이트는 평일 40,000원·주말 60,000원, 기준 4인·최대 6인이고 전기를 쓸 수 있어요. 숙박 없는 당일 캠프닉도 있고, 바베큐장과 불멍존은 단지 안에 있어요.",
            body, og_img="g/cheongju-campsite-03", jsonld=ld)
 
 
@@ -2447,7 +2447,7 @@ def build_themes():
 <div class="hero-cta"><a class="btn" href="{BASE}{t["book"]}">{e(t["book_label"])}</a>{_ask_btns()}</div>
 <h3>더 보기</h3>{_links([tuple(x) for x in t["rel"]])}
 <h3>다른 카테고리</h3><nav class="g-tabs">{others}</nav></div></section>"""
-        layout(f"/with/{t['slug']}.html", f"{t['h1']} | {S['name']}", f"{t['lead']} 청주 미원 오카맨션 — {t['sub']}.",
+        layout(f"/with/{t['slug']}.html", f"{t['h1']} | {S['name']}", t.get("desc") or f"{t['lead']} 청주 미원 오카맨션 — {t['sub']}.",
                body, og_img=t["hero"], jsonld=[breadcrumb([("홈", "/"), (t["name"], f"/with/{t['slug']}.html")])])
 
 

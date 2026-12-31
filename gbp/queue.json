@@ -1,6 +1,6 @@
 {
  "note": "구글 비즈니스 프로필 게시물 대기열 — 하루 1개씩 순서대로, 올린 id는 gbp/posted.json",
- "count": 446,
+ "count": 447,
  "posts": [
   {
    "n": 0,
@@ -3569,6 +3569,14 @@
    "image": "https://okastay.kr/assets/gbp/day__bbq-indoor.jpg",
    "image_file": "assets/gbp/day__bbq-indoor.jpg",
    "link": "https://okastay.kr/day/bbq.html?utm_source=google&utm_medium=gbp&utm_campaign=post"
+  },
+  {
+   "n": 446,
+   "id": "gpt-20261231-room201-netflix-movie",
+   "text": "🎬 반려견과 함께 쉬는 오카맨션 201호 넷플릭스 영화 시간\n\n겨울 나들이를 마친 뒤 강아지와 함께 객실에서 영화 한 편 보며 쉬어 보세요. 청주 미원 오카맨션 201호에는 넷플릭스와 냉난방이 갖춰져 있고, 12kg 미만 소형견을 최대 두 마리까지 동반할 수 있어요. 예약 날짜와 이용 조건은 객실 안내에서 확인해 주세요.\n\n📍 충북 청주시 상당구 미원면 · 오카맨션\n💬 카카오톡 채널 '오카맨션'으로 문의",
+   "image": "https://okastay.kr/assets/gbp/rooms__2f-dog.jpg",
+   "image_file": "assets/gbp/rooms__2f-dog.jpg",
+   "link": "https://okastay.kr/rooms/201.html?utm_source=google&utm_medium=gbp&utm_campaign=post"
   }
  ]
 }
