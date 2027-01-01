@@ -10,22 +10,11 @@
     {
      "key": "social/1890910078614997",
      "video": true,
-     "faces": 0
-    },
-    {
-     "key": "social/tmpframe2",
-     "video": true,
-     "faces": 4
-    },
-    {
-     "key": "social/tmpframe3",
-     "video": true,
-     "faces": 0
+     "faces": 0,
+     "ai": true
     }
    ],
-   "skipped": [
-    "tmpframe1: 이미 있음(1890910078614997, 차이 23)"
-   ]
+   "skipped": []
   },
   {
    "id": "1517239338147104_122102998569599530",
