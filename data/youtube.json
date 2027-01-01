@@ -1,31 +1,38 @@
 [
  {
+  "id": "IqTjSk6FPCE",
+  "title": "연말 여행, 펑 소리에 놀라는 강아지를 위해 미리 준비할 것",
+  "published": "2027-01-01",
+  "short": true,
+  "views": 205
+ },
+ {
   "id": "0rfANfunsdo",
   "title": "청주 애견펜션 오카맨션 객실 평일 100,000원부터 소형견 1마리 무료 대형견 301호 #청주애견펜션",
   "published": "2027-01-01",
   "short": true,
-  "views": 2
+  "views": 3
  },
  {
   "id": "4eS2eL_4ZE8",
   "title": "청주 애견펜션 강아지랑 새해 전날 따뜻하게 | 객실 평일 100,000원부터 소형견 1마리 무료 대형견 301호 오카맨션",
   "published": "2026-12-31",
   "short": true,
-  "views": 175
+  "views": 178
  },
  {
   "id": "f_L8egCs6oo",
   "title": "강아지 두 마리와 함께 떠나는 1박 2일",
   "published": "2026-12-31",
   "short": true,
-  "views": 292
+  "views": 294
  },
  {
   "id": "KUIHRIJzc2U",
   "title": "청주 애견펜션 강아지랑 포근한 겨울밤 | 객실 평일 100,000원부터 소형견 1마리 무료 대형견 301호 오카맨션",
   "published": "2026-12-30",
   "short": true,
-  "views": 145
+  "views": 146
  },
  {
   "id": "tFwKCU-bxLY",
@@ -96,12 +103,5 @@
   "published": "2026-12-22",
   "short": true,
   "views": 6
- },
- {
-  "id": "IvTnWM2dTE0",
-  "title": "바베큐 — 장보기·설거지 없는 바베큐",
-  "published": "2026-12-21",
-  "short": true,
-  "views": 84
  }
 ]
