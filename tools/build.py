@@ -1521,7 +1521,8 @@ def room_detail(r):
     others = [o for o in others if o["group"] != r["group"]][:2] + [o for o in others if o["group"] == r["group"]][:1]
     faq = [(f"{nm}에 반려견 몇 마리까지 함께 묵을 수 있나요?", pet + "."),
            (f"{nm} 입실·퇴실 시간은요?", f"입실 {ci}, 퇴실 {co}이에요."),
-           (f"{nm} 요금은 얼마인가요?", "날짜별로 달라요. 예약 문의를 남겨 주시면 확인 후 안내드려요." if not has_price else "평일·주말·성수기 요금은 페이지의 요금표를 확인해 주세요."),
+           ((f"{nm} 지금 예약할 수 있나요?", "아니요, 지금은 쉬고 있어 예약을 받지 않아요. 2층 201~207호와 301호는 예약할 수 있어요.") if r.get("paused") else
+            (f"{nm} 요금은 얼마인가요?", "날짜별로 달라요. 예약 문의를 남겨 주시면 확인 후 안내드려요." if not has_price else "평일·주말·성수기 요금은 페이지의 요금표를 확인해 주세요.")),
            ("반려견 수영장은 숙박하면 쓸 수 있나요?", "네, 반려견 전용 수영장을 이용할 수 있고 구명조끼도 빌려 드려요. 대형 야외수영장은 반려견 입수가 안 돼요.")]
     faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)
     book = f"""<div class="bk-card">
@@ -1581,8 +1582,8 @@ def room_detail(r):
         ld["image"] = [f"{S['url']}/assets/img/{k}.jpg" for k in r["photos"]]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
-    layout(f"/rooms/{r['slug']}.html", f"청주 {title_kw} {nm} — {r['summary']} | {S['name']}",
-           f"청주 미원 {title_kw} 오카맨션 {nm}: {r['summary']}. 입실 {ci} · 퇴실 {co}. {pet}. 실제 후기 {len(rvs)}개.", body,
+    layout(f"/rooms/{r['slug']}.html", r.get("seo_title") or f"청주 {title_kw} {nm} — {r['summary']} | {S['name']}",
+           r.get("seo_desc") or f"청주 미원 {title_kw} 오카맨션 {nm}: {r['summary']}. 입실 {ci} · 퇴실 {co}. {pet}. 실제 후기 {len(rvs)}개.", body,
            og_img=photos[0] if photos else None,
            jsonld=[ld, faq_ld, breadcrumb([("홈", "/"), ("객실", "/rooms/"), (nm, f"/rooms/{r['slug']}.html")])])
 
