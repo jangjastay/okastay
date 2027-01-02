@@ -1,31 +1,6 @@
 {
  "posts": [
   {
-   "id": "1517239338147104_122105695563599530",
-   "source": "facebook",
-   "date": "2027-01-02",
-   "permalink": "https://www.facebook.com/reel/1954948339009056/",
-   "caption": "청주 애견펜션 오카맨션 | 객실 평일 100,000원부터\n2027 첫 여행, 강아지랑 따뜻하게 1박 어때요? 🐶\n소형견 1마리 무료 · 대형견은 301호에서 함께해요",
-   "items": [
-    {
-     "key": "social/1954948339009056",
-     "video": true,
-     "faces": 2
-    },
-    {
-     "key": "social/tmpframe1",
-     "video": true,
-     "faces": 4
-    },
-    {
-     "key": "social/tmpframe2",
-     "video": true,
-     "faces": 2
-    }
-   ],
-   "skipped": []
-  },
-  {
    "id": "1517239338147104_122104042485599530",
    "source": "facebook",
    "date": "2026-12-31",
