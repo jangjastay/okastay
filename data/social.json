@@ -9,6 +9,7 @@
    "items": [
     {
      "key": "social/1954948339009056",
+     "ai": true,
      "video": true,
      "faces": 0
     }
